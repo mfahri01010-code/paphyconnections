@@ -261,6 +261,23 @@ nav a {
     margin-bottom: 18px;
 }
 
+/* CHECKBOX */
+.payment-confirm {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    text-align: left;
+    font-size: 11px;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    cursor: pointer;
+}
+
+.payment-confirm input {
+    margin-top: 2px;
+}
+
+/* BUTTON */
 .paid-btn {
     width: 100%;
     padding: 15px;
@@ -272,6 +289,13 @@ nav a {
     font-weight: 700;
     cursor: pointer;
     margin-bottom: 10px;
+}
+
+.paid-btn:disabled {
+    background: #999;
+    color: #eee;
+    cursor: not-allowed;
+    opacity: 0.6;
 }
 
 .close-btn {
@@ -376,28 +400,35 @@ footer {
         <img
             src="qris.jpg"
             alt="QRIS Payment"
-            class="qris.jpg"
+            class="qris-image"
         >
 
         <div class="payment-total">
-
             <p>TOTAL PAYMENT</p>
-
             <h3 id="payment-total">Rp 0</h3>
-
         </div>
 
         <div class="payment-instruction">
-
             1. Buka aplikasi pembayaran.<br>
             2. Scan QRIS di atas.<br>
             3. Masukkan nominal sesuai total pembayaran.<br>
             4. Selesaikan pembayaran.<br>
-            5. Lanjutkan konfirmasi melalui WhatsApp.
-
+            5. Centang konfirmasi setelah membayar.
         </div>
 
-        <button class="paid-btn" id="paid-button">
+        <!-- PAYMENT CHECKBOX -->
+        <label class="payment-confirm">
+
+            <input type="checkbox" id="payment-check">
+
+            <span>
+                Saya sudah menyelesaikan pembayaran QRIS.
+            </span>
+
+        </label>
+
+        <!-- WHATSAPP BUTTON -->
+        <button class="paid-btn" id="paid-button" disabled>
             SUDAH BAYAR - LANJUT WHATSAPP
         </button>
 
@@ -457,6 +488,14 @@ const products = [
 
 let cart = [];
 
+/* ELEMENTS */
+
+const paymentModal = document.getElementById("payment-modal");
+
+const paymentCheck = document.getElementById("payment-check");
+
+const paidButton = document.getElementById("paid-button");
+
 /* FORMAT RUPIAH */
 
 /** @param {number} value */
@@ -505,12 +544,10 @@ function showProducts(category = "all") {
                 </p>
 
                 <select class="size-select">
-
                     <option value="S">Size S</option>
                     <option value="M">Size M</option>
                     <option value="L">Size L</option>
                     <option value="XL">Size XL</option>
-
                 </select>
 
                 <button class="add-btn">
@@ -546,27 +583,15 @@ function showProducts(category = "all") {
 
 function addCart(id, size) {
 
-    let selectedProduct = null;
+    const product = products.find(item => item.id === id);
 
-    for (const product of products) {
-
-        if (product.id === id) {
-
-            selectedProduct = product;
-
-            break;
-
-        }
-
-    }
-
-    if (!selectedProduct) return;
+    if (!product) return;
 
     cart.push({
 
-        id: selectedProduct.id,
-        name: selectedProduct.name,
-        price: selectedProduct.price,
+        id: product.id,
+        name: product.name,
+        price: product.price,
         size: size
 
     });
@@ -604,168 +629,4 @@ function showCart() {
 
         const row = document.createElement("div");
 
-        row.className = "cart-item";
-
-        row.innerHTML = `
-
-            <div>
-
-                <strong>${item.name}</strong><br>
-
-                Size: ${item.size}<br>
-
-                ${formatRupiah(item.price)}
-
-            </div>
-
-            <button class="remove-btn">
-                REMOVE
-            </button>
-
-        `;
-
-        row.querySelector(".remove-btn").addEventListener(
-            "click",
-            function() {
-
-                removeCart(i);
-
-            }
-        );
-
-        container.appendChild(row);
-
-    }
-
-    totalElement.textContent = formatRupiah(total);
-
-}
-
-/* REMOVE CART */
-
-/** @param {number} index */
-
-function removeCart(index) {
-
-    cart.splice(index, 1);
-
-    showCart();
-
-}
-
-/* CATEGORY FILTER */
-
-document.querySelectorAll(".category button").forEach(function(button) {
-
-    button.addEventListener("click", function() {
-
-        document.querySelectorAll(".category button").forEach(function(btn) {
-
-            btn.classList.remove("active");
-
-        });
-
-        button.classList.add("active");
-
-        showProducts(button.dataset.category);
-
-    });
-
-});
-
-/* OPEN PAYMENT */
-
-document.getElementById("checkout").addEventListener("click", function() {
-
-    if (cart.length === 0) {
-
-        alert("Your cart is empty!");
-
-        return;
-
-    }
-
-    let total = 0;
-
-    for (const item of cart) {
-
-        total += item.price;
-
-    }
-
-    document.getElementById("payment-total").textContent =
-        formatRupiah(total);
-
-    document.getElementById("payment-modal").style.display = "flex";
-
-});
-
-/* CLOSE PAYMENT */
-
-document.getElementById("close-payment").addEventListener("click", function() {
-
-    document.getElementById("payment-modal").style.display = "none";
-
-});
-
-/* WHATSAPP CONFIRMATION */
-
-document.getElementById("paid-button").addEventListener("click", function() {
-
-    if (cart.length === 0) {
-
-        alert("Your cart is empty!");
-
-        return;
-
-    }
-
-    let message = "HALO, THE.PHAPHYSCONNECTION!\n";
-
-    message += "Saya ingin konfirmasi pesanan QRIS.\n\n";
-
-    let total = 0;
-
-    for (let i = 0; i < cart.length; i++) {
-
-        const item = cart[i];
-
-        message +=
-            (i + 1) + ". " +
-            item.name +
-            "\nSize: " + item.size +
-            "\nHarga: " + formatRupiah(item.price) +
-            "\n\n";
-
-        total += item.price;
-
-    }
-
-    message += "TOTAL PEMBAYARAN: " + formatRupiah(total);
-
-    message += "\n\nSaya sudah melakukan pembayaran QRIS.";
-
-    message += "\nMohon periksa pembayaran saya. Terima kasih.";
-
-    const phone = "6283176523902";
-
-    const whatsappURL =
-        "https://wa.me/" +
-        phone +
-        "?text=" +
-        encodeURIComponent(message);
-
-    window.location.href = whatsappURL;
-
-});
-
-/* INITIAL DISPLAY */
-
-showProducts();
-
-showCart();
-
-</script>
-
-</body>
-</html>
+        row.className = "cart
