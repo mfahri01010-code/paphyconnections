@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>The.Phaphysconnection Store</title>
+<title>THE.PHAPHYSCONNECTION STORE</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -24,15 +24,14 @@ body {
 header {
     background: #111;
     color: white;
-    padding: 22px 6%;
+    padding: 20px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    gap: 15px;
 }
 
 .logo {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 800;
 }
 
@@ -40,7 +39,7 @@ header {
     background: white;
     color: black;
     border: none;
-    padding: 11px 18px;
+    padding: 11px 16px;
     font-weight: 700;
     cursor: pointer;
 }
@@ -69,7 +68,7 @@ header {
 }
 
 .section-title {
-    font-size: 24px;
+    font-size: 23px;
     margin-bottom: 22px;
 }
 
@@ -105,9 +104,10 @@ header {
 
 .product img {
     width: 100%;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 1/1;
     object-fit: cover;
     display: block;
+    cursor: pointer;
 }
 
 .product h3 {
@@ -123,20 +123,30 @@ header {
 
 .product select {
     width: 100%;
-    padding: 10px;
+    padding: 11px;
     border: 1px solid #ddd;
     margin-bottom: 10px;
     font-family: inherit;
 }
 
-.add-button {
+.add-button,
+.detail-button {
     width: 100%;
     padding: 12px;
     border: none;
-    background: #111;
-    color: white;
     font-weight: 700;
     cursor: pointer;
+    margin-bottom: 8px;
+}
+
+.add-button {
+    background: #111;
+    color: white;
+}
+
+.detail-button {
+    background: #eee;
+    color: #111;
 }
 
 .cart-section {
@@ -179,13 +189,13 @@ header {
     cursor: pointer;
 }
 
-/* MODAL CHECKOUT */
+/* MODAL */
 
 .modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,.7);
+    background: rgba(0,0,0,.75);
     z-index: 1000;
     justify-content: center;
     align-items: center;
@@ -195,48 +205,87 @@ header {
 .modal-content {
     background: white;
     width: 100%;
-    max-width: 400px;
-    padding: 25px;
+    max-width: 430px;
+    padding: 23px;
+    max-height: 90vh;
+    overflow-y: auto;
 }
 
 .modal-content h2 {
     font-size: 21px;
-    margin-bottom: 10px;
+    margin-bottom: 12px;
 }
 
 .modal-content p {
     font-size: 13px;
     color: #666;
-    margin-bottom: 20px;
+    margin-bottom: 15px;
 }
 
-.modal-content label {
-    display: block;
-    font-size: 13px;
-    font-weight: 700;
-    margin-bottom: 9px;
+/* DETAIL PRODUK */
+
+.detail-image {
+    width: 100%;
+    max-height: 300px;
+    object-fit: contain;
+    margin-bottom: 15px;
 }
 
-.modal-content input {
+.detail-price {
+    font-size: 19px;
+    font-weight: 800;
+    margin: 12px 0;
+}
+
+.close-button {
     width: 100%;
     padding: 13px;
+    background: #111;
+    color: white;
+    border: none;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+/* FORM PEMBELI */
+
+.form-group {
+    margin-bottom: 15px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    margin-bottom: 7px;
+}
+
+.form-group input,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
     border: 1px solid #ccc;
     font-family: inherit;
-    font-size: 14px;
-    margin-bottom: 18px;
+    font-size: 13px;
     outline: none;
 }
 
-.modal-content input:focus {
+.form-group textarea {
+    resize: vertical;
+    min-height: 85px;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
     border-color: black;
 }
 
-.modal-actions {
+.form-actions {
     display: flex;
     gap: 10px;
 }
 
-.modal-actions button {
+.form-actions button {
     flex: 1;
     padding: 13px;
     border: none;
@@ -244,14 +293,68 @@ header {
     cursor: pointer;
 }
 
-.cancel-button {
+.back-button {
     background: #ddd;
-    color: black;
 }
 
-.whatsapp-button {
+.next-button {
     background: #111;
     color: white;
+}
+
+/* INVOICE */
+
+.invoice-box {
+    border: 1px solid #ddd;
+    padding: 17px;
+    margin: 15px 0;
+}
+
+.invoice-header {
+    text-align: center;
+    border-bottom: 1px dashed #aaa;
+    padding-bottom: 15px;
+    margin-bottom: 15px;
+}
+
+.invoice-header h3 {
+    font-size: 17px;
+}
+
+.invoice-number {
+    font-size: 11px;
+    color: #777;
+    margin-top: 7px;
+}
+
+.invoice-info {
+    font-size: 12px;
+    line-height: 1.8;
+    margin-bottom: 15px;
+    overflow-wrap: anywhere;
+}
+
+.invoice-product {
+    font-size: 12px;
+    padding: 10px 0;
+    border-bottom: 1px dashed #ddd;
+    line-height: 1.8;
+}
+
+.invoice-total {
+    display: flex;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 15px;
+    margin-top: 17px;
+}
+
+.invoice-note {
+    background: #f2f2f2;
+    padding: 12px;
+    font-size: 11px;
+    line-height: 1.6;
+    margin: 15px 0;
 }
 
 footer {
@@ -275,7 +378,7 @@ footer {
 
 @media (max-width: 380px) {
     .logo {
-        font-size: 13px;
+        font-size: 12px;
     }
 
     .banner h1 {
@@ -305,17 +408,26 @@ footer {
     <h2 class="section-title">OUR PRODUCTS</h2>
 
     <div class="categories">
-        <button class="active" onclick="filterProducts('all', this)">ALL</button>
-        <button onclick="filterProducts('tshirt', this)">T-SHIRT</button>
+        <button class="active" onclick="filterProducts('all',this)">
+            ALL
+        </button>
+
+        <button onclick="filterProducts('tshirt',this)">
+            T-SHIRT
+        </button>
     </div>
 
     <div class="products">
 
-        <!-- PRODUK 1 -->
+        <!-- PRODUK BLACK -->
 
         <div class="product" data-category="tshirt">
 
-            <img src="IMG-20261208-WA0130(1).jpg" alt="T-Shirt Black">
+            <img
+                src="IMG-20261208-WA0130(1).jpg"
+                alt="T-Shirt Black"
+                onclick="showDetail(0)"
+            >
 
             <h3>T-Shirt BDG PSB Black</h3>
 
@@ -323,24 +435,33 @@ footer {
 
             <select class="size">
                 <option value="">Pilih Ukuran</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
             </select>
 
             <button class="add-button"
-                onclick="addToCart('T-Shirt BDG PSB Black',135000,this)">
+                onclick="addToCart(0,this)">
                 ADD TO CART +
+            </button>
+
+            <button class="detail-button"
+                onclick="showDetail(0)">
+                PRODUCT DETAIL
             </button>
 
         </div>
 
-        <!-- PRODUK 2 -->
+        <!-- PRODUK WHITE -->
 
         <div class="product" data-category="tshirt">
 
-            <img src="IMG-20261208-WA0131(2).jpg" alt="T-Shirt White">
+            <img
+                src="IMG-20261208-WA0131(2).jpg"
+                alt="T-Shirt White"
+                onclick="showDetail(1)"
+            >
 
             <h3>T-Shirt BDG PSB White</h3>
 
@@ -348,15 +469,20 @@ footer {
 
             <select class="size">
                 <option value="">Pilih Ukuran</option>
-                <option>S</option>
-                <option>M</option>
-                <option>L</option>
-                <option>XL</option>
+                <option value="S">S</option>
+                <option value="M">M</option>
+                <option value="L">L</option>
+                <option value="XL">XL</option>
             </select>
 
             <button class="add-button"
-                onclick="addToCart('T-Shirt BDG PSB White',135000,this)">
+                onclick="addToCart(1,this)">
                 ADD TO CART +
+            </button>
+
+            <button class="detail-button"
+                onclick="showDetail(1)">
+                PRODUCT DETAIL
             </button>
 
         </div>
@@ -370,7 +496,7 @@ footer {
         <h2 class="section-title">YOUR CART</h2>
 
         <div id="cart-items">
-            <p style="font-size:13px;color:#777;">
+            <p style="font-size:13px;color:#777">
                 Keranjang masih kosong.
             </p>
         </div>
@@ -391,41 +517,87 @@ footer {
     © 2026 THE.PHAPHYSCONNECTION STORE
 </footer>
 
-<!-- FORM ATAS NAMA -->
+
+<!-- MODAL DETAIL PRODUK -->
+
+<div class="modal" id="detail-modal">
+
+    <div class="modal-content">
+
+        <img id="detail-image" class="detail-image" src="" alt="">
+
+        <h2 id="detail-name"></h2>
+
+        <div class="detail-price" id="detail-price"></div>
+
+        <p id="detail-description"></p>
+
+        <button class="close-button" onclick="closeDetail()">
+            CLOSE
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- FORM CHECKOUT -->
 
 <div class="modal" id="checkout-modal">
 
     <div class="modal-content">
 
-        <h2>CHECKOUT</h2>
+        <h2>INFORMASI PEMBELI</h2>
 
-        <p>
-            Silakan masukkan nama pembeli sebelum melanjutkan pesanan ke WhatsApp.
-        </p>
+        <p>Lengkapi data berikut sebelum melanjutkan.</p>
 
-        <form onsubmit="sendWhatsApp(event)">
+        <form id="checkout-form">
 
-            <label for="customer-name">ATAS NAMA</label>
+            <div class="form-group">
+                <label>NAMA LENGKAP</label>
 
-            <input
-                type="text"
-                id="customer-name"
-                placeholder="Masukkan nama lengkap"
-                required
-                maxlength="60"
-            >
+                <input
+                    type="text"
+                    id="customer-name"
+                    placeholder="Masukkan nama lengkap"
+                    maxlength="60"
+                    required
+                >
+            </div>
 
-            <div class="modal-actions">
+            <div class="form-group">
+                <label>NOMOR WHATSAPP</label>
 
-                <button
-                    type="button"
-                    class="cancel-button"
+                <input
+                    type="tel"
+                    id="customer-phone"
+                    placeholder="Contoh: 08123456789"
+                    maxlength="16"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label>ALAMAT LENGKAP</label>
+
+                <textarea
+                    id="customer-address"
+                    placeholder="Masukkan alamat lengkap pengiriman"
+                    maxlength="300"
+                    required
+                ></textarea>
+            </div>
+
+            <div class="form-actions">
+
+                <button type="button"
+                    class="back-button"
                     onclick="closeCheckout()">
                     BATAL
                 </button>
 
-                <button type="submit" class="whatsapp-button">
-                    LANJUT KE WHATSAPP
+                <button type="submit" class="next-button">
+                    LIHAT INVOICE
                 </button>
 
             </div>
@@ -436,17 +608,118 @@ footer {
 
 </div>
 
+
+<!-- MODAL INVOICE -->
+
+<div class="modal" id="invoice-modal">
+
+    <div class="modal-content">
+
+        <div class="invoice-box" id="invoice-content">
+
+            <div class="invoice-header">
+                <h3>THE.PHAPHYSCONNECTION</h3>
+                <p>ORDER INVOICE</p>
+
+                <div class="invoice-number" id="invoice-number"></div>
+            </div>
+
+            <div class="invoice-info" id="invoice-customer"></div>
+
+            <h3 style="font-size:13px;margin-bottom:10px;">
+                DETAIL PESANAN
+            </h3>
+
+            <div id="invoice-products"></div>
+
+            <div class="invoice-total">
+                <span>TOTAL</span>
+                <span id="invoice-total"></span>
+            </div>
+
+            <div class="invoice-note">
+                Invoice ini merupakan ringkasan pesanan.
+                Pesanan belum dikonfirmasi oleh toko sampai
+                pihak toko menghubungi pembeli.
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+
+            <button class="back-button" onclick="backToForm()">
+                KEMBALI
+            </button>
+
+            <button class="next-button" onclick="sendWhatsApp()">
+                LANJUT KE WA
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+
 <script>
+// @ts-nocheck
+
+// DATA PRODUK
+
+const products = [
+    {
+        name: "T-Shirt BDG PSB Black",
+        price: 135000,
+        image: "IMG-20261208-WA0130(1).jpg",
+        description: "T-Shirt BDG PSB Black. Simple style with a different identity."
+    },
+    {
+        name: "T-Shirt BDG PSB White",
+        price: 135000,
+        image: "IMG-20261208-WA0131(2).jpg",
+        description: "T-Shirt BDG PSB White. Simple style with a different identity."
+    }
+];
 
 let cart = [];
+let currentInvoice = "";
+
+const shopNumber = "6283176523902";
+
+
+// FORMAT RUPIAH
 
 function formatRupiah(number) {
     return "Rp" + number.toLocaleString("id-ID");
 }
 
-// TAMBAH PRODUK
 
-function addToCart(name, price, button) {
+// DETAIL PRODUK
+
+function showDetail(index) {
+
+    const product = products[index];
+
+    document.getElementById("detail-image").src = product.image;
+    document.getElementById("detail-name").textContent = product.name;
+    document.getElementById("detail-price").textContent =
+        formatRupiah(product.price);
+
+    document.getElementById("detail-description").textContent =
+        product.description;
+
+    document.getElementById("detail-modal").style.display = "flex";
+}
+
+function closeDetail() {
+    document.getElementById("detail-modal").style.display = "none";
+}
+
+
+// TAMBAH KERANJANG
+
+function addToCart(index, button) {
 
     const product = button.closest(".product");
 
@@ -458,8 +731,8 @@ function addToCart(name, price, button) {
     }
 
     cart.push({
-        name: name,
-        price: price,
+        name: products[index].name,
+        price: products[index].price,
         size: size
     });
 
@@ -468,88 +741,74 @@ function addToCart(name, price, button) {
     alert("Produk berhasil ditambahkan!");
 }
 
+
 // TAMPILKAN KERANJANG
 
 function renderCart() {
 
     const cartItems = document.getElementById("cart-items");
 
-    const totalElement = document.getElementById("total");
-
-    const countElement = document.getElementById("cart-count");
-
     cartItems.innerHTML = "";
 
-    if (cart.length === 0) {
-
-        cartItems.innerHTML =
-        '<p style="font-size:13px;color:#777;">Keranjang masih kosong.</p>';
-
-    }
-
     let total = 0;
+
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+        '<p style="font-size:13px;color:#777">Keranjang masih kosong.</p>';
+    }
 
     cart.forEach((item, index) => {
 
         total += item.price;
 
-        cartItems.innerHTML += `
+        const div = document.createElement("div");
 
-            <div class="cart-item">
+        div.className = "cart-item";
 
-                <div>
-                    <b>${item.name}</b><br>
-                    Ukuran: ${item.size}<br>
-                    ${formatRupiah(item.price)}
-                </div>
-
-                <button class="remove-button"
-                    onclick="removeItem(${index})">
-                    HAPUS
-                </button>
-
+        div.innerHTML = `
+            <div>
+                <b>${escapeHTML(item.name)}</b><br>
+                Ukuran: ${escapeHTML(item.size)}<br>
+                ${formatRupiah(item.price)}
             </div>
 
+            <button class="remove-button"
+                onclick="removeItem(${index})">
+                HAPUS
+            </button>
         `;
+
+        cartItems.appendChild(div);
 
     });
 
-    totalElement.textContent = formatRupiah(total);
+    document.getElementById("total").textContent =
+        formatRupiah(total);
 
-    countElement.textContent = cart.length;
-
+    document.getElementById("cart-count").textContent =
+        cart.length;
 }
+
 
 // HAPUS PRODUK
 
 function removeItem(index) {
-
     cart.splice(index, 1);
-
     renderCart();
-
 }
+
 
 // FILTER PRODUK
 
 function filterProducts(category, button) {
 
-    const products = document.querySelectorAll(".product");
+    document.querySelectorAll(".product").forEach(product => {
 
-    products.forEach(product => {
-
-        if (
+        product.style.display =
             category === "all" ||
             product.dataset.category === category
-        ) {
-
-            product.style.display = "block";
-
-        } else {
-
-            product.style.display = "none";
-
-        }
+            ? "block"
+            : "none";
 
     });
 
@@ -558,8 +817,8 @@ function filterProducts(category, button) {
     });
 
     button.classList.add("active");
-
 }
+
 
 // SCROLL KERANJANG
 
@@ -571,63 +830,181 @@ function scrollToCart() {
 
 }
 
-// BUKA FORM CHECKOUT
+
+// BUKA CHECKOUT
 
 function openCheckout() {
 
     if (cart.length === 0) {
-
         alert("Keranjang masih kosong!");
-
         return;
-
     }
 
     document.getElementById("checkout-modal").style.display = "flex";
-
 }
 
-// TUTUP FORM
+
+// TUTUP CHECKOUT
 
 function closeCheckout() {
-
     document.getElementById("checkout-modal").style.display = "none";
-
 }
 
-// KIRIM KE WHATSAPP
 
-function sendWhatsApp(event) {
+// NOMOR INVOICE
+
+function generateInvoice() {
+
+    const date = new Date();
+
+    const datePart =
+        date.getFullYear().toString() +
+        String(date.getMonth() + 1).padStart(2, "0") +
+        String(date.getDate()).padStart(2, "0");
+
+    const randomPart = Math.floor(1000 + Math.random() * 9000);
+
+    return "TPC-" + datePart + "-" + randomPart;
+}
+
+
+// FORM CHECKOUT
+
+document.getElementById("checkout-form").addEventListener("submit", function(event) {
 
     event.preventDefault();
 
-    const name = document.getElementById("customer-name").value.trim();
-
-    if (!name) {
-
-        alert("Masukkan nama pembeli terlebih dahulu!");
-
-        return;
-
-    }
-
     if (cart.length === 0) {
-
         alert("Keranjang masih kosong!");
-
         closeCheckout();
-
         return;
-
     }
+
+    const customer = {
+        name: document.getElementById("customer-name").value.trim(),
+        phone: document.getElementById("customer-phone").value.trim(),
+        address: document.getElementById("customer-address").value.trim()
+    };
+
+    const phoneDigits = customer.phone.replace(/[\s-]/g, "");
+
+    if (!customer.name || !customer.address) {
+        alert("Lengkapi semua data!");
+        return;
+    }
+
+    if (!/^\+?[0-9]{9,16}$/.test(phoneDigits)) {
+        alert("Nomor WhatsApp tidak valid!");
+        return;
+    }
+
+    customer.phone = phoneDigits;
+
+    currentInvoice = generateInvoice();
+
+    showInvoice(customer);
+
+    document.getElementById("checkout-modal").style.display = "none";
+
+    document.getElementById("invoice-modal").style.display = "flex";
+
+});
+
+
+// TAMPILKAN INVOICE
+
+function showInvoice(customer) {
+
+    document.getElementById("invoice-number").textContent =
+        "INVOICE: " + currentInvoice;
+
+    document.getElementById("invoice-customer").innerHTML = `
+        <b>INFORMASI PEMBELI</b><br>
+        Nama: ${escapeHTML(customer.name)}<br>
+        WhatsApp: ${escapeHTML(customer.phone)}<br>
+        Alamat: ${escapeHTML(customer.address)}
+    `;
+
+    const productContainer =
+        document.getElementById("invoice-products");
+
+    productContainer.innerHTML = "";
+
+    let total = 0;
+
+    cart.forEach(item => {
+
+        total += item.price;
+
+        const div = document.createElement("div");
+
+        div.className = "invoice-product";
+
+        div.innerHTML = `
+            <b>${escapeHTML(item.name)}</b><br>
+            Ukuran: ${escapeHTML(item.size)}<br>
+            Harga: ${formatRupiah(item.price)}
+        `;
+
+        productContainer.appendChild(div);
+
+    });
+
+    document.getElementById("invoice-total").textContent =
+        formatRupiah(total);
+
+}
+
+
+// AMANKAN TEKS
+
+function escapeHTML(text) {
+
+    return String(text).replace(/[&<>"']/g, function(character) {
+
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[character];
+
+    });
+
+}
+
+
+// KEMBALI KE FORM
+
+function backToForm() {
+
+    document.getElementById("invoice-modal").style.display = "none";
+
+    document.getElementById("checkout-modal").style.display = "flex";
+}
+
+
+// KIRIM WHATSAPP
+
+function sendWhatsApp() {
+
+    const name = document.getElementById("customer-name").value.trim();
+    const phone = document.getElementById("customer-phone").value.trim();
+    const address = document.getElementById("customer-address").value.trim();
 
     let total = 0;
 
     let message = "HALO, SAYA INGIN MEMESAN PRODUK.\n\n";
 
-    message += "ATAS NAMA: " + name + "\n\n";
+    message += "INVOICE: " + currentInvoice + "\n\n";
 
-    message += "DETAIL PESANAN:\n";
+    message += "INFORMASI PEMBELI\n";
+    message += "Nama: " + name + "\n";
+    message += "WhatsApp: " + phone + "\n";
+    message += "Alamat: " + address + "\n\n";
+
+    message += "DETAIL PESANAN\n\n";
 
     cart.forEach((item, index) => {
 
@@ -643,19 +1020,10 @@ function sendWhatsApp(event) {
 
     message += "TOTAL: " + formatRupiah(total);
 
-    message += "\n\nTerima kasih.";
-
-    const phone = "6283176523902";
+    message += "\n\nMohon konfirmasi pesanan saya. Terima kasih.";
 
     const whatsappURL =
-        "https://wa.me/" + phone +
+        "https://wa.me/" + shopNumber +
         "?text=" + encodeURIComponent(message);
 
-    window.open(whatsappURL, "_blank");
-
-}
-
-</script>
-
-</body>
-</html>
+    window
