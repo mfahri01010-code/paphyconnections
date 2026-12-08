@@ -3,8 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>Shop | The.Phaphysconnection</title>
+<title>The.Phaphysconnection Store</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
@@ -17,138 +16,138 @@
 
 body {
     font-family: 'Montserrat', sans-serif;
-    background: white;
+    background: #f5f5f5;
     color: #111;
 }
 
-/* NAVBAR */
-nav {
+header {
+    background: #111;
+    color: white;
+    padding: 22px 6%;
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 20px 7%;
-    border-bottom: 1px solid #eee;
+    flex-wrap: wrap;
+    gap: 15px;
 }
 
 .logo {
-    font-size: 14px;
+    font-size: 19px;
     font-weight: 800;
     letter-spacing: 1px;
 }
 
-nav a {
-    text-decoration: none;
-    color: #111;
-    font-size: 12px;
-    font-weight: 700;
-}
-
-/* HEADER */
-.header {
-    text-align: center;
-    padding: 60px 20px 35px;
-}
-
-.header h1 {
-    font-size: 28px;
-    font-weight: 800;
-    letter-spacing: 2px;
-}
-
-.header p {
-    font-size: 12px;
-    color: #777;
-    margin-top: 10px;
-}
-
-/* CATEGORY */
-.category {
-    display: flex;
-    justify-content: center;
-    gap: 25px;
-    margin: 20px 0 35px;
-}
-
-.category button {
+.cart-button {
+    background: white;
+    color: black;
     border: none;
-    background: none;
-    font-family: inherit;
-    font-size: 12px;
+    padding: 11px 18px;
     font-weight: 700;
-    color: #999;
     cursor: pointer;
 }
 
-.category button.active {
-    color: #111;
-    border-bottom: 2px solid #111;
-    padding-bottom: 5px;
+.banner {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 65px 15px;
 }
 
-/* PRODUCTS */
-.products {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 15px;
-    padding: 0 7%;
-    max-width: 1000px;
-    margin: auto;
-}
-
-.product-card img {
-    width: 100%;
-    aspect-ratio: 3 / 4;
-    object-fit: cover;
-    background: #eee;
-}
-
-.product-info {
-    padding: 12px 0;
-}
-
-.product-info h3 {
-    font-size: 12px;
-    margin-bottom: 7px;
-}
-
-.price {
-    font-size: 12px;
-    color: #555;
+.banner h1 {
+    font-size: 32px;
     margin-bottom: 12px;
 }
 
-.size-select {
+.banner p {
+    font-size: 13px;
+    color: #ccc;
+}
+
+.container {
+    max-width: 1100px;
+    margin: auto;
+    padding: 35px 18px;
+}
+
+.section-title {
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.categories {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 25px;
+}
+
+.categories button {
+    padding: 10px 22px;
+    border: 1px solid #111;
+    background: white;
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.categories button.active {
+    background: #111;
+    color: white;
+}
+
+.products {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+}
+
+.product {
+    background: white;
+    padding: 12px;
+}
+
+.product img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    display: block;
+}
+
+.product h3 {
+    font-size: 14px;
+    margin: 13px 0 7px;
+}
+
+.price {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 13px;
+}
+
+.product select {
     width: 100%;
     padding: 10px;
     border: 1px solid #ddd;
-    background: white;
+    margin-bottom: 10px;
     font-family: inherit;
-    font-size: 11px;
-    margin-bottom: 9px;
 }
 
-.add-btn {
+.add-button {
     width: 100%;
     padding: 12px;
+    border: none;
     background: #111;
     color: white;
-    border: none;
-    font-family: inherit;
-    font-size: 11px;
     font-weight: 700;
     cursor: pointer;
 }
 
-/* CART */
-.cart-section {
-    margin: 60px 7% 40px;
-    padding: 25px;
-    background: #f7f7f7;
+.add-button:hover {
+    background: #444;
 }
 
-.cart-section h2 {
-    font-size: 20px;
-    margin-bottom: 20px;
+.cart-section {
+    background: white;
+    padding: 20px;
+    margin-top: 35px;
 }
 
 .cart-item {
@@ -156,206 +155,133 @@ nav a {
     justify-content: space-between;
     align-items: center;
     gap: 10px;
-    padding: 13px 0;
-    border-bottom: 1px solid #ddd;
-    font-size: 11px;
+    border-bottom: 1px solid #eee;
+    padding: 14px 0;
+    font-size: 13px;
 }
 
-.cart-item div {
-    line-height: 1.8;
-}
-
-.remove-btn {
-    border: none;
-    background: #111;
+.remove-button {
+    background: #c62828;
     color: white;
+    border: none;
     padding: 8px 10px;
-    font-size: 10px;
     cursor: pointer;
 }
 
-.cart-total {
-    display: flex;
-    justify-content: space-between;
-    font-size: 13px;
-    font-weight: 700;
+.total {
+    font-size: 17px;
+    font-weight: 800;
     margin: 20px 0;
 }
 
-.checkout-btn {
+.checkout-button {
     width: 100%;
-    padding: 15px;
+    padding: 14px;
     background: #111;
     color: white;
     border: none;
-    font-family: inherit;
     font-weight: 700;
-    font-size: 12px;
     cursor: pointer;
 }
 
-/* PAYMENT BACKGROUND */
-.payment-modal {
+footer {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 12px;
+}
+
+/* MODAL */
+.modal {
     display: none;
     position: fixed;
     inset: 0;
-    background: rgba(0,0,0,0.75);
-    z-index: 9999;
+    background: rgba(0,0,0,.7);
+    z-index: 1000;
     justify-content: center;
     align-items: center;
     padding: 15px;
-    overflow-y: auto;
 }
 
-/* PAYMENT BOX */
-.payment-box {
+.modal-content {
     background: white;
     width: 100%;
-    max-width: 350px;
+    max-width: 380px;
+    padding: 22px;
+    text-align: center;
     max-height: 90vh;
     overflow-y: auto;
-    padding: 20px;
-    text-align: center;
-    border-radius: 12px;
-    margin: auto;
 }
 
-.payment-box h2 {
+.modal-content h2 {
     font-size: 20px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
 }
 
-.payment-subtitle {
-    font-size: 11px;
-    color: #777;
-    margin-bottom: 15px;
+.modal-content p {
+    font-size: 13px;
+    margin-bottom: 12px;
 }
 
-/* QRIS IMAGE: UKURAN DIKUNCI */
-.payment-box img.qris-photo {
-    display: block !important;
-    width: 170px !important;
-    min-width: 0 !important;
-    max-width: 60vw !important;
-    height: auto !important;
-    max-height: 250px !important;
+/* UKURAN QRIS */
+.qris-frame {
+    width: 160px !important;
+    height: 160px !important;
+    max-width: 160px !important;
+    margin: 15px auto !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    overflow: hidden !important;
+}
+
+.qris-frame img {
+    width: 100% !important;
+    height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
     object-fit: contain !important;
-    margin: 10px auto 18px !important;
-    border: 1px solid #eee;
-    border-radius: 5px;
+    display: block !important;
 }
 
-/* TOTAL */
-.payment-total {
-    background: #f5f5f5;
-    padding: 14px;
-    margin-bottom: 15px;
-}
-
-.payment-total p {
-    font-size: 11px;
-    color: #777;
-    margin-bottom: 7px;
-}
-
-.payment-total h3 {
-    font-size: 22px;
-    font-weight: 800;
-}
-
-/* INSTRUCTIONS */
-.payment-instruction {
-    font-size: 11px;
-    line-height: 1.8;
-    color: #555;
-    margin-bottom: 15px;
-    text-align: left;
-}
-
-/* CHECKBOX */
-.payment-confirm {
-    display: flex;
-    align-items: flex-start;
-    gap: 8px;
-    text-align: left;
-    font-size: 11px;
+.confirm-check {
+    font-size: 12px;
+    display: block;
+    margin: 15px 0;
     line-height: 1.6;
-    margin-bottom: 15px;
-    cursor: pointer;
 }
 
-.payment-confirm input {
-    margin-top: 2px;
+.modal-actions {
+    display: flex;
+    gap: 10px;
 }
 
-/* BUTTON */
-.paid-btn {
-    width: 100%;
-    padding: 14px;
-    background: #111;
-    color: white;
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
     border: none;
-    font-family: inherit;
-    font-size: 11px;
+    cursor: pointer;
     font-weight: 700;
-    cursor: pointer;
-    margin-bottom: 10px;
 }
 
-.paid-btn:disabled {
-    background: #999;
-    color: #eee;
-    cursor: not-allowed;
-    opacity: 0.6;
+.cancel-button {
+    background: #ddd;
 }
 
-.close-btn {
-    width: 100%;
-    padding: 13px;
-    background: white;
-    color: #111;
-    border: 1px solid #ddd;
-    font-family: inherit;
-    font-size: 11px;
-    cursor: pointer;
-}
-
-/* FOOTER */
-footer {
-    text-align: center;
-    padding: 30px 15px;
+.pay-button {
     background: #111;
     color: white;
-    font-size: 10px;
-    letter-spacing: 1px;
-    margin-top: 50px;
 }
 
-/* MOBILE */
-@media (max-width: 480px) {
+@media (min-width: 700px) {
     .products {
-        padding: 0 5%;
-        gap: 10px;
+        grid-template-columns: repeat(3, 1fr);
     }
 
-    .product-info h3 {
-        font-size: 10px;
-    }
-
-    .cart-section {
-        margin-left: 5%;
-        margin-right: 5%;
-    }
-
-    .payment-box {
-        max-width: 340px;
-        padding: 18px;
-    }
-
-    .payment-box img.qris-photo {
-        width: 160px !important;
-        max-width: 55vw !important;
-        max-height: 230px !important;
+    .banner h1 {
+        font-size: 42px;
     }
 }
 </style>
@@ -363,361 +289,268 @@ footer {
 
 <body>
 
-<!-- NAVBAR -->
-<nav>
+<header>
     <div class="logo">THE.PHAPHYSCONNECTION</div>
-    <a href="index.html">HOME</a>
-</nav>
-
-<!-- HEADER -->
-<section class="header">
-    <h1>OUR COLLECTION</h1>
-    <p>Discover our latest collection.</p>
-</section>
-
-<!-- CATEGORY -->
-<div class="category">
-    <button class="active" data-category="all">ALL</button>
-    <button data-category="tshirt">T-SHIRT</button>
-</div>
-
-<!-- PRODUCTS -->
-<section class="products" id="product-list"></section>
-
-<!-- CART -->
-<section class="cart-section">
-
-    <h2>YOUR CART</h2>
-
-    <div id="cart-list">
-        <p>Your cart is empty.</p>
-    </div>
-
-    <div class="cart-total">
-        <span>TOTAL</span>
-        <span id="cart-total">Rp 0</span>
-    </div>
-
-    <button class="checkout-btn" id="checkout">
-        CHECKOUT
+    <button class="cart-button" onclick="scrollToCart()">
+        CART (<span id="cart-count">0</span>)
     </button>
+</header>
 
+<section class="banner">
+    <h1>OUR COLLECTION</h1>
+    <p>Simple Style. Different Identity.</p>
 </section>
 
-<!-- PAYMENT MODAL -->
-<div class="payment-modal" id="payment-modal">
+<main class="container">
 
-    <div class="payment-box">
+    <h2 class="section-title">OUR PRODUCTS</h2>
 
-        <h2>QRIS PAYMENT</h2>
+    <div class="categories">
+        <button class="active" onclick="filterProducts('all', this)">ALL</button>
+        <button onclick="filterProducts('tshirt', this)">T-SHIRT</button>
+    </div>
 
-        <p class="payment-subtitle">
-            Scan QRIS to complete your payment.
-        </p>
+    <div class="products" id="product-list">
 
-        <!-- QRIS IMAGE -->
-        <img
-            src="IMG-20261208-WA0131(3).jpg"
-            alt="QRIS Payment"
-            class="qris-photo"
-            width="170"
-            style="width:170px; max-width:60vw; height:auto;"
-        >
+        <div class="product" data-category="tshirt">
+            <img src="IMG-20261208-WA0130(1).jpg" alt="T-Shirt Black">
+            <h3>T-Shirt BDG PSB Black</h3>
+            <div class="price">Rp135.000</div>
 
-        <!-- TOTAL -->
-        <div class="payment-total">
-            <p>TOTAL PAYMENT</p>
-            <h3 id="payment-total">Rp 0</h3>
+            <select class="size">
+                <option value="">Pilih Ukuran</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
+
+            <button class="add-button"
+                onclick="addToCart('T-Shirt BDG PSB Black', 135000, this)">
+                ADD TO CART +
+            </button>
         </div>
 
-        <!-- INSTRUCTIONS -->
-        <div class="payment-instruction">
-            1. Buka aplikasi pembayaran.<br>
-            2. Scan QRIS di atas.<br>
-            3. Masukkan nominal sesuai total.<br>
-            4. Selesaikan pembayaran.<br>
-            5. Centang konfirmasi setelah membayar.
+        <div class="product" data-category="tshirt">
+            <img src="IMG-20261208-WA0131(2).jpg" alt="T-Shirt White">
+            <h3>T-Shirt BDG PSB White</h3>
+            <div class="price">Rp135.000</div>
+
+            <select class="size">
+                <option value="">Pilih Ukuran</option>
+                <option>S</option>
+                <option>M</option>
+                <option>L</option>
+                <option>XL</option>
+            </select>
+
+            <button class="add-button"
+                onclick="addToCart('T-Shirt BDG PSB White', 135000, this)">
+                ADD TO CART +
+            </button>
         </div>
-
-        <!-- CHECKBOX -->
-        <label class="payment-confirm">
-            <input type="checkbox" id="payment-check">
-            <span>
-                Saya sudah menyelesaikan pembayaran QRIS.
-            </span>
-        </label>
-
-        <!-- WHATSAPP -->
-        <button class="paid-btn" id="paid-button" disabled>
-            SUDAH BAYAR - LANJUT WHATSAPP
-        </button>
-
-        <button class="close-btn" id="close-payment">
-            KEMBALI KE TOKO
-        </button>
 
     </div>
-</div>
 
-<!-- FOOTER -->
+    <section class="cart-section" id="cart-section">
+        <h2 class="section-title">YOUR CART</h2>
+
+        <div id="cart-items">
+            <p style="font-size:13px;color:#777;">Keranjang masih kosong.</p>
+        </div>
+
+        <div class="total">
+            TOTAL: <span id="total">Rp0</span>
+        </div>
+
+        <button class="checkout-button" onclick="openPayment()">
+            CHECKOUT
+        </button>
+    </section>
+
+</main>
+
 <footer>
-    © 2026 THE.PHAPHYSCONNECTION
+    © 2026 THE.PHAPHYSCONNECTION STORE
 </footer>
 
+<!-- MODAL PEMBAYARAN -->
+<div class="modal" id="payment-modal">
+    <div class="modal-content">
+
+        <h2>PAYMENT</h2>
+        <p>Silakan scan QRIS di bawah ini.</p>
+
+        <div class="qris-frame">
+            <img src="qris.jpg" alt="QRIS Payment">
+        </div>
+
+        <p><b>Total: <span id="payment-total">Rp0</span></b></p>
+
+        <label class="confirm-check">
+            <input type="checkbox" id="payment-confirm">
+            Saya sudah melakukan pembayaran.
+        </label>
+
+        <div class="modal-actions">
+            <button class="cancel-button" onclick="closePayment()">
+                CANCEL
+            </button>
+
+            <button class="pay-button" onclick="checkoutWhatsApp()">
+                CONFIRM
+            </button>
+        </div>
+
+    </div>
+</div>
+
 <script>
-
-/* PRODUCT DATA */
-const products = [
-    {
-        id: 1,
-        name: "T-Shirt BDG PSB Black",
-        price: 135000,
-        image: "IMG-20261208-WA0130(1).jpg",
-        category: "tshirt"
-    },
-    {
-        id: 2,
-        name: "T-Shirt BDG PSB White",
-        price: 135000,
-        image: "IMG-20261208-WA0131(2).jpg",
-        category: "tshirt"
-    }
-];
-
-/* CART */
 let cart = [];
 
-/* ELEMENTS */
-const paymentModal = document.getElementById("payment-modal");
-const paymentCheck = document.getElementById("payment-check");
-const paidButton = document.getElementById("paid-button");
-
-/* RUPIAH */
-function formatRupiah(value) {
-    return "Rp " + value.toLocaleString("id-ID");
+function formatRupiah(number) {
+    return "Rp" + number.toLocaleString("id-ID");
 }
 
-/* SHOW PRODUCTS */
-function showProducts(category) {
+function addToCart(name, price, button) {
+    const product = button.closest(".product");
+    const size = product.querySelector(".size").value;
 
-    const container = document.getElementById("product-list");
-    container.innerHTML = "";
-
-    for (const product of products) {
-
-        if (category !== "all" && product.category !== category) {
-            continue;
-        }
-
-        const card = document.createElement("div");
-        card.className = "product-card";
-
-        card.innerHTML = `
-            <img src="${product.image}" alt="${product.name}">
-
-            <div class="product-info">
-                <h3>${product.name}</h3>
-
-                <p class="price">
-                    ${formatRupiah(product.price)}
-                </p>
-
-                <select class="size-select">
-                    <option value="S">Size S</option>
-                    <option value="M">Size M</option>
-                    <option value="L">Size L</option>
-                    <option value="XL">Size XL</option>
-                </select>
-
-                <button class="add-btn">
-                    ADD TO CART +
-                </button>
-            </div>
-        `;
-
-        card.querySelector(".add-btn").addEventListener("click", function() {
-
-            const size = card.querySelector(".size-select").value;
-
-            addCart(product.id, size);
-
-        });
-
-        container.appendChild(card);
+    if (!size) {
+        alert("Pilih ukuran terlebih dahulu!");
+        return;
     }
-}
-
-/* ADD CART */
-function addCart(id, size) {
-
-    const product = products.find(function(item) {
-        return item.id === id;
-    });
-
-    if (!product) return;
 
     cart.push({
-        id: product.id,
-        name: product.name,
-        price: product.price,
+        name: name,
+        price: price,
         size: size
     });
 
-    showCart();
-
-    alert("Product added to cart!");
+    renderCart();
+    alert("Produk berhasil ditambahkan!");
 }
 
-/* SHOW CART */
-function showCart() {
+function renderCart() {
+    const cartItems = document.getElementById("cart-items");
+    const totalElement = document.getElementById("total");
+    const countElement = document.getElementById("cart-count");
 
-    const container = document.getElementById("cart-list");
-    const totalElement = document.getElementById("cart-total");
+    cartItems.innerHTML = "";
 
-    container.innerHTML = "";
+    if (cart.length === 0) {
+        cartItems.innerHTML =
+            '<p style="font-size:13px;color:#777;">Keranjang masih kosong.</p>';
+    }
 
     let total = 0;
 
-    if (cart.length === 0) {
-        container.innerHTML = "<p>Your cart is empty.</p>";
-    }
-
-    for (let i = 0; i < cart.length; i++) {
-
-        const item = cart[i];
-
+    cart.forEach((item, index) => {
         total += item.price;
 
-        const row = document.createElement("div");
-        row.className = "cart-item";
+        cartItems.innerHTML += `
+            <div class="cart-item">
+                <div>
+                    <b>${item.name}</b><br>
+                    Ukuran: ${item.size}<br>
+                    ${formatRupiah(item.price)}
+                </div>
 
-        row.innerHTML = `
-            <div>
-                <strong>${item.name}</strong><br>
-                Size: ${item.size}<br>
-                ${formatRupiah(item.price)}
+                <button class="remove-button"
+                    onclick="removeItem(${index})">
+                    HAPUS
+                </button>
             </div>
-
-            <button class="remove-btn">REMOVE</button>
         `;
-
-        row.querySelector(".remove-btn").addEventListener("click", function() {
-            removeCart(i);
-        });
-
-        container.appendChild(row);
-    }
+    });
 
     totalElement.textContent = formatRupiah(total);
+    countElement.textContent = cart.length;
 }
 
-/* REMOVE CART */
-function removeCart(index) {
+function removeItem(index) {
     cart.splice(index, 1);
-    showCart();
+    renderCart();
 }
 
-/* CATEGORY */
-document.querySelectorAll(".category button").forEach(function(button) {
+function filterProducts(category, button) {
+    const products = document.querySelectorAll(".product");
 
-    button.addEventListener("click", function() {
-
-        document.querySelectorAll(".category button").forEach(function(btn) {
-            btn.classList.remove("active");
-        });
-
-        button.classList.add("active");
-
-        showProducts(button.dataset.category);
+    products.forEach(product => {
+        if (category === "all" ||
+            product.dataset.category === category) {
+            product.style.display = "block";
+        } else {
+            product.style.display = "none";
+        }
     });
-});
 
-/* CHECKOUT */
-document.getElementById("checkout").addEventListener("click", function() {
+    document.querySelectorAll(".categories button").forEach(btn => {
+        btn.classList.remove("active");
+    });
 
+    button.classList.add("active");
+}
+
+function scrollToCart() {
+    document.getElementById("cart-section").scrollIntoView({
+        behavior: "smooth"
+    });
+}
+
+function openPayment() {
     if (cart.length === 0) {
-        alert("Your cart is empty!");
+        alert("Keranjang masih kosong!");
+        return;
+    }
+
+    let total = cart.reduce((sum, item) => sum + item.price, 0);
+
+    document.getElementById("payment-total").textContent =
+        formatRupiah(total);
+
+    document.getElementById("payment-confirm").checked = false;
+
+    document.getElementById("payment-modal").style.display = "flex";
+}
+
+function closePayment() {
+    document.getElementById("payment-modal").style.display = "none";
+}
+
+function checkoutWhatsApp() {
+    const confirmation =
+        document.getElementById("payment-confirm").checked;
+
+    if (!confirmation) {
+        alert("Centang konfirmasi pembayaran terlebih dahulu!");
         return;
     }
 
     let total = 0;
+    let message = "HALO, SAYA INGIN MEMESAN PRODUK:\n\n";
 
-    for (const item of cart) {
-        total += item.price;
-    }
-
-    document.getElementById("payment-total").textContent = formatRupiah(total);
-
-    paymentCheck.checked = false;
-    paidButton.disabled = true;
-
-    paymentModal.style.display = "flex";
-});
-
-/* CHECKBOX */
-paymentCheck.addEventListener("change", function() {
-
-    paidButton.disabled = !paymentCheck.checked;
-
-});
-
-/* CLOSE PAYMENT */
-document.getElementById("close-payment").addEventListener("click", function() {
-
-    paymentModal.style.display = "none";
-
-});
-
-/* WHATSAPP */
-paidButton.addEventListener("click", function() {
-
-    if (!paymentCheck.checked) {
-        alert("Silakan selesaikan pembayaran QRIS terlebih dahulu!");
-        return;
-    }
-
-    if (cart.length === 0) {
-        alert("Your cart is empty!");
-        return;
-    }
-
-    let message = "HALO, THE.PHAPHYSCONNECTION!\n";
-    message += "Saya ingin konfirmasi pesanan QRIS.\n\n";
-
-    let total = 0;
-
-    for (let i = 0; i < cart.length; i++) {
-
-        const item = cart[i];
-
+    cart.forEach((item, index) => {
         message +=
-            (i + 1) + ". " +
-            item.name +
-            "\nSize: " + item.size +
+            (index + 1) + ". " + item.name +
+            "\nUkuran: " + item.size +
             "\nHarga: " + formatRupiah(item.price) +
             "\n\n";
 
         total += item.price;
-    }
+    });
 
-    message += "TOTAL PEMBAYARAN: " + formatRupiah(total);
+    message += "TOTAL: " + formatRupiah(total);
     message += "\n\nSaya sudah melakukan pembayaran QRIS.";
-    message += "\nMohon periksa pembayaran saya. Terima kasih.";
 
     const phone = "6283176523902";
 
-    const whatsappURL =
+    const url =
         "https://wa.me/" + phone +
         "?text=" + encodeURIComponent(message);
 
-    window.location.href = whatsappURL;
-
-});
-
-/* INITIAL */
-showProducts("all");
-showCart();
-
+    window.open(url, "_blank");
+}
 </script>
 
 </body>
