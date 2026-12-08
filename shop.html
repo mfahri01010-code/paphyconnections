@@ -31,7 +31,7 @@ nav {
 }
 
 .logo {
-    font-size: 17px;
+    font-size: 15px;
     font-weight: 800;
     letter-spacing: 1px;
 }
@@ -50,7 +50,7 @@ nav a {
 }
 
 .header h1 {
-    font-size: 32px;
+    font-size: 30px;
     font-weight: 800;
     letter-spacing: 2px;
 }
@@ -195,9 +195,94 @@ nav a {
     cursor: pointer;
 }
 
-.empty {
-    font-size: 12px;
-    color: #888;
+/* PAYMENT MODAL */
+.payment-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow-y: auto;
+}
+
+.payment-box {
+    background: white;
+    width: 100%;
+    max-width: 400px;
+    padding: 25px;
+    text-align: center;
+    border-radius: 10px;
+    margin: auto;
+}
+
+.payment-box h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.payment-subtitle {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 18px;
+}
+
+.qris-image {
+    width: 100%;
+    max-width: 280px;
+    display: block;
+    margin: 0 auto 18px;
+    border: 1px solid #eee;
+}
+
+.payment-total {
+    background: #f5f5f5;
+    padding: 15px;
+    margin-bottom: 15px;
+}
+
+.payment-total p {
+    font-size: 11px;
+    color: #777;
+    margin-bottom: 7px;
+}
+
+.payment-total h3 {
+    font-size: 23px;
+    font-weight: 800;
+}
+
+.payment-instruction {
+    font-size: 11px;
+    line-height: 1.8;
+    color: #555;
+    margin-bottom: 18px;
+}
+
+.paid-btn {
+    width: 100%;
+    padding: 15px;
+    background: #111;
+    color: white;
+    border: none;
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-bottom: 10px;
+}
+
+.close-btn {
+    width: 100%;
+    padding: 13px;
+    background: white;
+    color: #111;
+    border: 1px solid #ddd;
+    font-family: inherit;
+    font-size: 11px;
+    cursor: pointer;
 }
 
 /* FOOTER */
@@ -214,7 +299,7 @@ footer {
 /* MOBILE */
 @media (max-width: 480px) {
     .header h1 {
-        font-size: 26px;
+        font-size: 25px;
     }
 
     .products {
@@ -254,7 +339,7 @@ footer {
     <button data-category="tshirt">T-SHIRT</button>
 </div>
 
-<!-- PRODUCT LIST -->
+<!-- PRODUCTS -->
 <section class="products" id="product-list"></section>
 
 <!-- CART -->
@@ -263,7 +348,7 @@ footer {
     <h2>YOUR CART</h2>
 
     <div id="cart-list">
-        <p class="empty">Your cart is empty.</p>
+        <p>Your cart is empty.</p>
     </div>
 
     <div class="cart-total">
@@ -272,10 +357,57 @@ footer {
     </div>
 
     <button class="checkout-btn" id="checkout">
-        CHECKOUT VIA WHATSAPP
+        CHECKOUT
     </button>
 
 </section>
+
+<!-- PAYMENT MODAL -->
+<div class="payment-modal" id="payment-modal">
+
+    <div class="payment-box">
+
+        <h2>QRIS PAYMENT</h2>
+
+        <p class="payment-subtitle">
+            Scan QRIS to complete your payment.
+        </p>
+
+        <img
+            src="qris.jpg"
+            alt="QRIS Payment"
+            class="qris-image"
+        >
+
+        <div class="payment-total">
+
+            <p>TOTAL PAYMENT</p>
+
+            <h3 id="payment-total">Rp 0</h3>
+
+        </div>
+
+        <div class="payment-instruction">
+
+            1. Buka aplikasi pembayaran.<br>
+            2. Scan QRIS di atas.<br>
+            3. Masukkan nominal sesuai total pembayaran.<br>
+            4. Selesaikan pembayaran.<br>
+            5. Lanjutkan konfirmasi melalui WhatsApp.
+
+        </div>
+
+        <button class="paid-btn" id="paid-button">
+            SUDAH BAYAR - LANJUT WHATSAPP
+        </button>
+
+        <button class="close-btn" id="close-payment">
+            KEMBALI KE TOKO
+        </button>
+
+    </div>
+
+</div>
 
 <!-- FOOTER -->
 <footer>
@@ -284,9 +416,7 @@ footer {
 
 <script>
 
-/* =================================
-   PRODUCT DATA
-================================= */
+/* PRODUCT DATA */
 
 /** @type {Array<{
     id: number,
@@ -297,6 +427,7 @@ footer {
 }>} */
 
 const products = [
+
     {
         id: 1,
         name: "T-Shirt BDG PSB Black",
@@ -304,6 +435,7 @@ const products = [
         image: "IMG-20261208-WA0130(1).jpg",
         category: "tshirt"
     },
+
     {
         id: 2,
         name: "T-Shirt BDG PSB White",
@@ -311,11 +443,10 @@ const products = [
         image: "IMG-20261208-WA0131(2).jpg",
         category: "tshirt"
     }
+
 ];
 
-/* =================================
-   CART DATA
-================================= */
+/* CART DATA */
 
 /** @type {Array<{
     id: number,
@@ -326,17 +457,17 @@ const products = [
 
 let cart = [];
 
-/* =================================
-   FORMAT RUPIAH
-================================= */
+/* FORMAT RUPIAH */
+
+/** @param {number} value */
 
 function formatRupiah(value = 0) {
+
     return "Rp " + value.toLocaleString("id-ID");
+
 }
 
-/* =================================
-   SHOW PRODUCTS
-================================= */
+/* SHOW PRODUCTS */
 
 function showProducts(category = "all") {
 
@@ -344,20 +475,21 @@ function showProducts(category = "all") {
 
     container.innerHTML = "";
 
-    const filtered = products.filter(product => {
+    for (const product of products) {
 
-        return category === "all" ||
-               product.category === category;
-
-    });
-
-    filtered.forEach(product => {
+        if (
+            category !== "all" &&
+            product.category !== category
+        ) {
+            continue;
+        }
 
         const card = document.createElement("div");
 
         card.className = "product-card";
 
         card.innerHTML = `
+
             <img
                 src="${product.image}"
                 alt="${product.name}"
@@ -373,10 +505,12 @@ function showProducts(category = "all") {
                 </p>
 
                 <select class="size-select">
+
                     <option value="S">Size S</option>
                     <option value="M">Size M</option>
                     <option value="L">Size L</option>
                     <option value="XL">Size XL</option>
+
                 </select>
 
                 <button class="add-btn">
@@ -384,11 +518,12 @@ function showProducts(category = "all") {
                 </button>
 
             </div>
+
         `;
 
         const button = card.querySelector(".add-btn");
 
-        button.addEventListener("click", () => {
+        button.addEventListener("click", function() {
 
             const size = card.querySelector(".size-select").value;
 
@@ -398,13 +533,11 @@ function showProducts(category = "all") {
 
         container.appendChild(card);
 
-    });
+    }
 
 }
 
-/* =================================
-   ADD CART
-================================= */
+/* ADD CART */
 
 /**
  * @param {number} id
@@ -413,15 +546,29 @@ function showProducts(category = "all") {
 
 function addCart(id, size) {
 
-    const product = products.find(item => item.id === id);
+    let selectedProduct = null;
 
-    if (!product) return;
+    for (const product of products) {
+
+        if (product.id === id) {
+
+            selectedProduct = product;
+
+            break;
+
+        }
+
+    }
+
+    if (!selectedProduct) return;
 
     cart.push({
-        id: product.id,
-        name: product.name,
-        price: product.price,
+
+        id: selectedProduct.id,
+        name: selectedProduct.name,
+        price: selectedProduct.price,
         size: size
+
     });
 
     showCart();
@@ -430,9 +577,7 @@ function addCart(id, size) {
 
 }
 
-/* =================================
-   SHOW CART
-================================= */
+/* SHOW CART */
 
 function showCart() {
 
@@ -447,11 +592,13 @@ function showCart() {
     if (cart.length === 0) {
 
         container.innerHTML =
-            '<p class="empty">Your cart is empty.</p>';
+            '<p>Your cart is empty.</p>';
 
     }
 
-    cart.forEach((item, index) => {
+    for (let i = 0; i < cart.length; i++) {
+
+        const item = cart[i];
 
         total += item.price;
 
@@ -460,38 +607,43 @@ function showCart() {
         row.className = "cart-item";
 
         row.innerHTML = `
+
             <div>
+
                 <strong>${item.name}</strong><br>
+
                 Size: ${item.size}<br>
+
                 ${formatRupiah(item.price)}
+
             </div>
 
             <button class="remove-btn">
                 REMOVE
             </button>
+
         `;
 
-        row.querySelector(".remove-btn").addEventListener("click", () => {
+        row.querySelector(".remove-btn").addEventListener(
+            "click",
+            function() {
 
-            removeCart(index);
+                removeCart(i);
 
-        });
+            }
+        );
 
         container.appendChild(row);
 
-    });
+    }
 
     totalElement.textContent = formatRupiah(total);
 
 }
 
-/* =================================
-   REMOVE CART
-================================= */
+/* REMOVE CART */
 
-/**
- * @param {number} index
- */
+/** @param {number} index */
 
 function removeCart(index) {
 
@@ -501,15 +653,13 @@ function removeCart(index) {
 
 }
 
-/* =================================
-   CATEGORY FILTER
-================================= */
+/* CATEGORY FILTER */
 
-document.querySelectorAll(".category button").forEach(button => {
+document.querySelectorAll(".category button").forEach(function(button) {
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", function() {
 
-        document.querySelectorAll(".category button").forEach(btn => {
+        document.querySelectorAll(".category button").forEach(function(btn) {
 
             btn.classList.remove("active");
 
@@ -523,11 +673,9 @@ document.querySelectorAll(".category button").forEach(button => {
 
 });
 
-/* =================================
-   CHECKOUT WHATSAPP
-================================= */
+/* OPEN PAYMENT */
 
-document.getElementById("checkout").addEventListener("click", () => {
+document.getElementById("checkout").addEventListener("click", function() {
 
     if (cart.length === 0) {
 
@@ -537,14 +685,53 @@ document.getElementById("checkout").addEventListener("click", () => {
 
     }
 
-    let message = "Halo, saya ingin memesan produk berikut:\n\n";
+    let total = 0;
+
+    for (const item of cart) {
+
+        total += item.price;
+
+    }
+
+    document.getElementById("payment-total").textContent =
+        formatRupiah(total);
+
+    document.getElementById("payment-modal").style.display = "flex";
+
+});
+
+/* CLOSE PAYMENT */
+
+document.getElementById("close-payment").addEventListener("click", function() {
+
+    document.getElementById("payment-modal").style.display = "none";
+
+});
+
+/* WHATSAPP CONFIRMATION */
+
+document.getElementById("paid-button").addEventListener("click", function() {
+
+    if (cart.length === 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+
+    }
+
+    let message = "HALO, THE.PHAPHYSCONNECTION!\n";
+
+    message += "Saya ingin konfirmasi pesanan QRIS.\n\n";
 
     let total = 0;
 
-    cart.forEach((item, index) => {
+    for (let i = 0; i < cart.length; i++) {
+
+        const item = cart[i];
 
         message +=
-            (index + 1) + ". " +
+            (i + 1) + ". " +
             item.name +
             "\nSize: " + item.size +
             "\nHarga: " + formatRupiah(item.price) +
@@ -552,25 +739,27 @@ document.getElementById("checkout").addEventListener("click", () => {
 
         total += item.price;
 
-    });
+    }
 
-    message += "TOTAL: " + formatRupiah(total);
+    message += "TOTAL PEMBAYARAN: " + formatRupiah(total);
+
+    message += "\n\nSaya sudah melakukan pembayaran QRIS.";
+
+    message += "\nMohon periksa pembayaran saya. Terima kasih.";
 
     const phone = "6283176523902";
 
-    const url =
+    const whatsappURL =
         "https://wa.me/" +
         phone +
         "?text=" +
         encodeURIComponent(message);
 
-    window.open(url, "_blank");
+    window.location.href = whatsappURL;
 
 });
 
-/* =================================
-   INITIAL DISPLAY
-================================= */
+/* INITIAL DISPLAY */
 
 showProducts();
 
@@ -579,4 +768,4 @@ showCart();
 </script>
 
 </body>
-      </html>
+</html>
