@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Product Authentication</title>
+<title>Product Authentication | THE.PHAPHYSCONNECTION</title>
 
 <style>
 * {
@@ -49,6 +49,7 @@ body {
     color: #666;
     font-size: 15px;
     line-height: 2;
+    overflow-wrap: anywhere;
 }
 
 .footer {
@@ -84,17 +85,15 @@ body {
 
 <script>
 
+// APPS SCRIPT TERBARU
 const SCRIPT_URL =
-"https://script.google.com/macros/s/AKfycbxkPxy41W3PGwGaQTlfAxalw6eoz2Z_c8LpgJogzmNvZMz1wYOJbq0LlxKDAxMavbLP/exec";
-
-// Mengambil kode dari URL.
-// Jika tidak ada, gunakan PHAPHY01 untuk pengujian.
+"https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
 
 const params = new URLSearchParams(
     window.location.search
 );
 
-const code = params.get("code") || "PHAPHY01";
+const code = params.get("code");
 
 const statusBox = document.getElementById("status");
 const detailBox = document.getElementById("detail");
@@ -104,72 +103,98 @@ function showError(title, message) {
     detailBox.textContent = message;
 }
 
-const callback = "verifyProductResult";
-
-let script = document.createElement("script");
-
-window[callback] = function(data) {
-
-    if (data.status === "first" ||
-        data.status === "seen") {
-
-        statusBox.textContent = "AUTHENTIC PRODUCT";
-
-        detailBox.textContent =
-            "Product: " + data.product +
-            " | Variant: " + data.variant +
-            " | Code: " + code;
-
-    } else if (data.status === "not_found") {
-
-        showError(
-            "PRODUCT NOT FOUND",
-            "This product could not be verified."
-        );
-
-    } else {
-
-        showError(
-            "SERVER ERROR",
-            "The verification server returned an error."
-        );
-
-    }
-
-    clearTimeout(timeout);
-    script.remove();
-    delete window[callback];
-};
-
-script.src =
-    SCRIPT_URL +
-    "?code=" + encodeURIComponent(code) +
-    "&callback=" + callback;
-
-script.onerror = function() {
-
-    clearTimeout(timeout);
+// Pastikan kode produk tersedia
+if (!code) {
 
     showError(
-        "CONNECTION ERROR",
-        "Unable to connect to the verification server."
+        "INVALID PRODUCT",
+        "Product authentication code is missing."
     );
 
-};
+} else {
 
-const timeout = setTimeout(function() {
+    const callback = "verifyProductResult";
 
-    script.remove();
-    delete window[callback];
+    const script = document.createElement("script");
 
-    showError(
-        "SERVER NOT COMPATIBLE",
-        "The server may not support JSONP yet."
-    );
+    let finished = false;
 
-}, 15000);
+    const timeout = setTimeout(function() {
 
-document.body.appendChild(script);
+        if (finished) return;
+
+        finished = true;
+        script.remove();
+
+        delete window[callback];
+
+        showError(
+            "CONNECTION TIMEOUT",
+            "Unable to connect to the verification server."
+        );
+
+    }, 15000);
+
+    window[callback] = function(data) {
+
+        if (finished) return;
+
+        finished = true;
+        clearTimeout(timeout);
+
+        if (data.status === "first" ||
+            data.status === "seen") {
+
+            statusBox.textContent = "AUTHENTIC PRODUCT";
+
+            detailBox.textContent =
+                "Product: " + data.product +
+                " | Variant: " + data.variant +
+                " | Code: " + code;
+
+        } else if (data.status === "not_found") {
+
+            showError(
+                "PRODUCT NOT FOUND",
+                "This product could not be verified."
+            );
+
+        } else {
+
+            showError(
+                "SERVER ERROR",
+                data.message || "Verification failed."
+            );
+
+        }
+
+        script.remove();
+        delete window[callback];
+    };
+
+    script.onerror = function() {
+
+        if (finished) return;
+
+        finished = true;
+        clearTimeout(timeout);
+
+        showError(
+            "CONNECTION ERROR",
+            "Unable to connect to the verification server."
+        );
+
+        script.remove();
+        delete window[callback];
+    };
+
+    script.src =
+        SCRIPT_URL +
+        "?code=" + encodeURIComponent(code) +
+        "&callback=" + callback;
+
+    document.body.appendChild(script);
+}
 
 </script>
 
