@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin | THE.PHAPHYSCONNECTION</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px;
+  background: #111;
+  color: white;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 450px;
+  margin: 40px auto;
+  background: #1d1d1d;
+  padding: 25px;
+  border-radius: 12px;
+}
+
+h2 {
+  margin-top: 0;
+  letter-spacing: 2px;
+}
+
+label {
+  display: block;
+  margin-top: 18px;
+  font-size: 14px;
+}
+
+input {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #444;
+  background: #292929;
+  color: white;
+  border-radius: 6px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 22px;
+  background: white;
+  color: black;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+}
+
+#result {
+  display: none;
+  margin-top: 25px;
+  padding: 15px;
+  background: #292929;
+  border-radius: 8px;
+  overflow-wrap: anywhere;
+}
+
+#qr {
+  width: 200px;
+  display: block;
+  margin: 20px auto;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>PRODUCT ADMIN</h2>
+<p>THE.PHAPHYSCONNECTION</p>
+
+<form id="productForm">
+
+<label>Nama Produk</label>
+<input
+  type="text"
+  id="product"
+  placeholder="Contoh: Oversized T-Shirt"
+  required
+>
+
+<label>Varian Produk</label>
+<input
+  type="text"
+  id="variant"
+  placeholder="Contoh: Black / XL"
+  required
+>
+
+<button type="submit">BUAT PRODUK</button>
+
+</form>
+
+<div id="result"></div>
+
+</div>
+
+<script>
+document.getElementById("productForm")
+.addEventListener("submit", function(e) {
+
+  e.preventDefault();
+
+  alert("Tampilan admin berhasil dibuat. Penghubung database belum dipasang.");
+
+});
+</script>
+
+</body>
+</html>
