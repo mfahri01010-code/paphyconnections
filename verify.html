@@ -8,55 +8,124 @@
 
 <style>
 * {
+    margin: 0;
+    padding: 0;
     box-sizing: border-box;
 }
 
 body {
-    margin: 0;
     min-height: 100vh;
     display: flex;
     justify-content: center;
     align-items: center;
+    padding: 20px;
     font-family: Arial, sans-serif;
-    background: #f4f4f4;
+    background: #f3f3f3;
     color: #111;
 }
 
 .card {
-    width: 90%;
-    max-width: 420px;
-    padding: 45px 25px;
+    width: 100%;
+    max-width: 430px;
+    padding: 40px 25px;
     background: white;
-    border-radius: 18px;
+    border-radius: 15px;
     text-align: center;
-    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+    box-shadow: 0 5px 30px rgba(0,0,0,0.07);
 }
 
 .logo {
-    font-size: 21px;
+    font-size: 20px;
     font-weight: bold;
-    letter-spacing: 3px;
-    margin-bottom: 45px;
+    letter-spacing: 2px;
+    line-height: 1.5;
+    margin-bottom: 40px;
+}
+
+.icon {
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.loading {
+    background: #eee;
+    color: #777;
+    animation: pulse 1.2s infinite;
+}
+
+.success {
+    background: #e3f7e9;
+    color: #16833b;
+}
+
+.error {
+    background: #fde8e8;
+    color: #d62828;
+}
+
+.warning {
+    background: #fff3d6;
+    color: #b77900;
 }
 
 .status {
-    font-size: 21px;
+    font-size: 23px;
     font-weight: bold;
-    margin-bottom: 25px;
+    margin-bottom: 18px;
 }
 
 .detail {
+    font-size: 14px;
     color: #666;
-    font-size: 15px;
-    line-height: 2;
+    line-height: 1.8;
     overflow-wrap: anywhere;
 }
 
+.product-info {
+    margin-top: 20px;
+    padding: 15px;
+    background: #f7f7f7;
+    border-radius: 8px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 2;
+}
+
+.product-info strong {
+    color: #111;
+}
+
 .footer {
-    margin-top: 45px;
+    margin-top: 40px;
     font-size: 10px;
-    color: #999;
-    letter-spacing: 1px;
+    color: #aaa;
+    letter-spacing: 2px;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: .45;
+    }
+}
+
+@media(max-width: 400px) {
+    .logo {
+        font-size: 17px;
+    }
+
+    .status {
+        font-size: 20px;
+    }
 }
 </style>
 </head>
@@ -69,12 +138,20 @@ body {
         THE.PHAPHYSCONNECTION
     </div>
 
-    <div class="status" id="status">
-        VERIFYING PRODUCT...
+    <div id="icon" class="icon loading">
+        ...
     </div>
 
-    <div class="detail" id="detail">
+    <div id="status" class="status">
+        VERIFYING PRODUCT
+    </div>
+
+    <div id="detail" class="detail">
         Please wait while we verify your product.
+    </div>
+
+    <div id="productInfo" class="product-info"
+         style="display:none">
     </div>
 
     <div class="footer">
@@ -85,9 +162,27 @@ body {
 
 <script>
 
-// APPS SCRIPT TERBARU
+/* ===============================
+   CONFIGURATION
+================================ */
+
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
+
+
+/* ===============================
+   ELEMENTS
+================================ */
+
+const statusBox = document.getElementById("status");
+const detailBox = document.getElementById("detail");
+const iconBox = document.getElementById("icon");
+const productInfo = document.getElementById("productInfo");
+
+
+/* ===============================
+   URL PARAMETER
+================================ */
 
 const params = new URLSearchParams(
     window.location.search
@@ -95,25 +190,211 @@ const params = new URLSearchParams(
 
 const code = params.get("code");
 
-const statusBox = document.getElementById("status");
-const detailBox = document.getElementById("detail");
 
-function showError(title, message) {
-    statusBox.textContent = title;
-    detailBox.textContent = message;
+/* ===============================
+   DISPLAY FUNCTIONS
+================================ */
+
+function showLoading() {
+
+    iconBox.className = "icon loading";
+    iconBox.textContent = "...";
+
+    statusBox.textContent = "VERIFYING PRODUCT";
+
+    detailBox.textContent =
+        "Please wait while we verify your product.";
+
+    productInfo.style.display = "none";
+
 }
 
-// Pastikan kode produk tersedia
-if (!code) {
+
+function showSuccess(data) {
+
+    iconBox.className = "icon success";
+    iconBox.textContent = "✓";
+
+    statusBox.textContent = "AUTHENTIC PRODUCT";
+
+    detailBox.textContent =
+        "Produk asli terdaftar dalam sistem autentikasi THE.PHAPHYSCONNECTION.";
+
+    const product =
+        data.product || data.Product || "-";
+
+    const variant =
+        data.variant || data.Variant || "-";
+
+    const productCode =
+        data.code || data.Code || code;
+
+    productInfo.innerHTML = `
+        <div><strong>Product:</strong> ${escapeHTML(product)}</div>
+        <div><strong>Variant:</strong> ${escapeHTML(variant)}</div>
+        <div><strong>Code:</strong> ${escapeHTML(productCode)}</div>
+    `;
+
+    productInfo.style.display = "block";
+
+}
+
+
+function showError(title, message) {
+
+    iconBox.className = "icon error";
+    iconBox.textContent = "!";
+
+    statusBox.textContent = title;
+
+    detailBox.textContent = message;
+
+    productInfo.style.display = "none";
+
+}
+
+
+function showWarning(title, message) {
+
+    iconBox.className = "icon warning";
+    iconBox.textContent = "!";
+
+    statusBox.textContent = title;
+
+    detailBox.textContent = message;
+
+    productInfo.style.display = "none";
+
+}
+
+
+/* ===============================
+   ESCAPE HTML
+================================ */
+
+function escapeHTML(value) {
+
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+
+        return entities[char];
+
+    });
+
+}
+
+
+/* ===============================
+   CHECK RESPONSE
+================================ */
+
+function checkVerification(data) {
+
+    if (!data || typeof data !== "object") {
+
+        showError(
+            "SERVER ERROR",
+            "Invalid response from verification server."
+        );
+
+        return;
+
+    }
+
+    const resultStatus = String(
+        data.status || ""
+    ).toLowerCase();
+
+    const resultMessage = String(
+        data.message || ""
+    ).toLowerCase();
+
+    /*
+       Mengenali format respons lama
+       dan format respons baru.
+    */
+
+    const isAuthentic =
+        data.success === true ||
+        resultStatus === "first" ||
+        resultStatus === "seen" ||
+        resultStatus === "verified" ||
+        resultStatus === "valid" ||
+        resultStatus === "success" ||
+        resultMessage.includes("produk asli terdaftar");
+
+    if (isAuthentic) {
+
+        showSuccess(data);
+
+        return;
+
+    }
+
+    if (
+        resultStatus === "not_found" ||
+        resultStatus === "invalid"
+    ) {
+
+        showError(
+            "PRODUCT NOT FOUND",
+            "This product could not be verified."
+        );
+
+        return;
+
+    }
+
+    if (
+        resultStatus === "inactive" ||
+        resultStatus === "deactivated"
+    ) {
+
+        showWarning(
+            "PRODUCT INACTIVE",
+            "This product is no longer active."
+        );
+
+        return;
+
+    }
 
     showError(
-        "INVALID PRODUCT",
-        "Product authentication code is missing."
+        "SERVER ERROR",
+        data.message || "Verification failed. Please try again."
     );
 
-} else {
+}
 
-    const callback = "verifyProductResult";
+
+/* ===============================
+   VERIFY PRODUCT
+================================ */
+
+function verifyProduct() {
+
+    if (!code) {
+
+        showError(
+            "INVALID PRODUCT",
+            "Product authentication code is missing."
+        );
+
+        return;
+
+    }
+
+    showLoading();
+
+    const callbackName =
+        "verifyCallback_" + Date.now();
 
     const script = document.createElement("script");
 
@@ -124,77 +405,72 @@ if (!code) {
         if (finished) return;
 
         finished = true;
-        script.remove();
 
-        delete window[callback];
+        delete window[callbackName];
+
+        script.remove();
 
         showError(
             "CONNECTION TIMEOUT",
             "Unable to connect to the verification server."
         );
 
-    }, 15000);
+    }, 20000);
 
-    window[callback] = function(data) {
+
+    window[callbackName] = function(data) {
 
         if (finished) return;
 
         finished = true;
+
         clearTimeout(timeout);
 
-        if (data.status === "first" ||
-            data.status === "seen") {
-
-            statusBox.textContent = "AUTHENTIC PRODUCT";
-
-            detailBox.textContent =
-                "Product: " + data.product +
-                " | Variant: " + data.variant +
-                " | Code: " + code;
-
-        } else if (data.status === "not_found") {
-
-            showError(
-                "PRODUCT NOT FOUND",
-                "This product could not be verified."
-            );
-
-        } else {
-
-            showError(
-                "SERVER ERROR",
-                data.message || "Verification failed."
-            );
-
-        }
+        delete window[callbackName];
 
         script.remove();
-        delete window[callback];
+
+        checkVerification(data);
+
     };
+
 
     script.onerror = function() {
 
         if (finished) return;
 
         finished = true;
+
         clearTimeout(timeout);
+
+        delete window[callbackName];
+
+        script.remove();
 
         showError(
             "CONNECTION ERROR",
             "Unable to connect to the verification server."
         );
 
-        script.remove();
-        delete window[callback];
     };
+
 
     script.src =
         SCRIPT_URL +
         "?code=" + encodeURIComponent(code) +
-        "&callback=" + callback;
+        "&callback=" + encodeURIComponent(callbackName);
+
 
     document.body.appendChild(script);
+
 }
+
+
+/* ===============================
+   START
+================================ */
+
+verifyProduct();
 
 </script>
 
