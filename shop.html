@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>THE.PHAPHYSCONNECTION | Shop</title>
+
+<title>THE.PHAPHYSCONNECTION</title>
 
 <style>
 * {
@@ -30,7 +31,7 @@ header {
 }
 
 .logo {
-    font-size: 19px;
+    font-size: 18px;
     font-weight: bold;
     letter-spacing: 2px;
 }
@@ -39,7 +40,7 @@ header button {
     background: white;
     color: black;
     border: none;
-    padding: 10px 16px;
+    padding: 11px 16px;
     cursor: pointer;
     font-weight: bold;
 }
@@ -61,8 +62,93 @@ header button {
     color: #ccc;
 }
 
+/* AUTHENTICATION */
+
+.auth-section {
+    display: none;
+    padding: 35px 5% 10px;
+}
+
+.auth-card {
+    max-width: 650px;
+    margin: auto;
+    background: white;
+    border: 1px solid #e5e5e5;
+    padding: 25px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0,0,0,.04);
+}
+
+.auth-brand {
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: #888;
+    margin-bottom: 20px;
+}
+
+.auth-icon {
+    width: 65px;
+    height: 65px;
+    border-radius: 50%;
+    margin: 0 auto 15px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.auth-loading {
+    background: #eee;
+    color: #777;
+}
+
+.auth-success {
+    background: #e3f7e9;
+    color: #16833b;
+}
+
+.auth-error {
+    background: #fde8e8;
+    color: #d62828;
+}
+
+.auth-warning {
+    background: #fff3d6;
+    color: #b77900;
+}
+
+.auth-status {
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.auth-description {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.7;
+}
+
+.auth-details {
+    background: #f7f7f7;
+    padding: 15px;
+    margin-top: 20px;
+    text-align: left;
+    font-size: 13px;
+    line-height: 2;
+    overflow-wrap: anywhere;
+}
+
+.auth-code {
+    margin-top: 15px;
+    font-size: 11px;
+    color: #aaa;
+    letter-spacing: 1px;
+}
+
 .container {
-    padding: 30px 5%;
+    padding: 35px 5%;
 }
 
 .toolbar {
@@ -148,10 +234,6 @@ header button {
     background: #111;
     color: white;
     cursor: pointer;
-}
-
-.product-card button:hover {
-    background: #444;
 }
 
 .loading,
@@ -253,19 +335,6 @@ header button {
     margin-top: 20px;
 }
 
-/* INVOICE */
-
-.invoice {
-    background: white;
-    padding: 20px;
-    border: 1px solid #ddd;
-    margin-top: 15px;
-}
-
-.invoice h3 {
-    margin-bottom: 15px;
-}
-
 footer {
     background: #111;
     color: white;
@@ -297,6 +366,10 @@ footer {
     .hero h1 {
         font-size: 25px;
     }
+
+    .auth-status {
+        font-size: 19px;
+    }
 }
 </style>
 </head>
@@ -305,7 +378,10 @@ footer {
 
 <header>
     <div class="logo">THE.PHAPHYSCONNECTION</div>
-    <button onclick="openCart()">🛒 KERANJANG (<span id="cartCount">0</span>)</button>
+
+    <button onclick="openCart()">
+        🛒 KERANJANG (<span id="cartCount">0</span>)
+    </button>
 </header>
 
 <section class="hero">
@@ -313,9 +389,44 @@ footer {
     <p>Discover our latest collection.</p>
 </section>
 
+<!-- AUTHENTICATION PANEL -->
+
+<section class="auth-section" id="authSection">
+
+    <div class="auth-card">
+
+        <div class="auth-brand">
+            PRODUCT AUTHENTICATION SYSTEM
+        </div>
+
+        <div class="auth-icon auth-loading" id="authIcon">
+            ...
+        </div>
+
+        <div class="auth-status" id="authStatus">
+            VERIFYING PRODUCT
+        </div>
+
+        <div class="auth-description" id="authDescription">
+            Please wait while we verify your product.
+        </div>
+
+        <div class="auth-details" id="authDetails"
+             style="display:none">
+        </div>
+
+        <div class="auth-code" id="authCode"></div>
+
+    </div>
+
+</section>
+
+<!-- PRODUCT CATALOG -->
+
 <main class="container">
 
     <div class="toolbar">
+
         <input
             type="search"
             id="searchInput"
@@ -323,15 +434,24 @@ footer {
             oninput="renderProducts()"
         >
 
-        <select id="categoryFilter" onchange="renderProducts()">
+        <select
+            id="categoryFilter"
+            onchange="renderProducts()">
+
             <option value="">Semua kategori</option>
+
         </select>
+
     </div>
 
     <h2 class="section-title">OUR PRODUCTS</h2>
 
     <div class="product-grid" id="productGrid">
-        <div class="loading">Memuat produk...</div>
+
+        <div class="loading">
+            Memuat produk...
+        </div>
+
     </div>
 
 </main>
@@ -339,14 +459,22 @@ footer {
 <!-- DETAIL PRODUK -->
 
 <div class="modal" id="productModal">
-    <div class="modal-content">
-        <button class="close" onclick="closeModal('productModal')">×</button>
 
-        <img id="detailImage" class="modal-image" alt="Foto produk">
+    <div class="modal-content">
+
+        <button class="close"
+            onclick="closeModal('productModal')">×</button>
+
+        <img id="detailImage"
+             class="modal-image"
+             alt="Foto produk">
 
         <h2 id="detailName"></h2>
+
         <p id="detailCategory"></p>
+
         <p id="detailPrice"></p>
+
         <p id="detailDescription"></p>
 
         <label>Warna</label>
@@ -356,19 +484,27 @@ footer {
         <select id="detailSize"></select>
 
         <label>Jumlah</label>
-        <input type="number" id="detailQuantity" min="1" value="1">
+        <input type="number"
+               id="detailQuantity"
+               min="1"
+               value="1">
 
         <button class="main-btn" onclick="addToCart()">
             TAMBAH KE KERANJANG
         </button>
+
     </div>
+
 </div>
 
 <!-- KERANJANG -->
 
 <div class="modal" id="cartModal">
+
     <div class="modal-content">
-        <button class="close" onclick="closeModal('cartModal')">×</button>
+
+        <button class="close"
+            onclick="closeModal('cartModal')">×</button>
 
         <h2>KERANJANG</h2>
 
@@ -381,14 +517,19 @@ footer {
         <button class="main-btn" onclick="openCheckout()">
             LANJUT CHECKOUT
         </button>
+
     </div>
+
 </div>
 
 <!-- CHECKOUT -->
 
 <div class="modal" id="checkoutModal">
+
     <div class="modal-content">
-        <button class="close" onclick="closeModal('checkoutModal')">×</button>
+
+        <button class="close"
+            onclick="closeModal('checkoutModal')">×</button>
 
         <h2>CHECKOUT</h2>
 
@@ -407,26 +548,36 @@ footer {
         <button class="main-btn" onclick="createInvoice()">
             BUAT PESANAN
         </button>
+
     </div>
+
 </div>
 
 <!-- INVOICE -->
 
 <div class="modal" id="invoiceModal">
+
     <div class="modal-content">
-        <button class="close" onclick="closeModal('invoiceModal')">×</button>
+
+        <button class="close"
+            onclick="closeModal('invoiceModal')">×</button>
 
         <div id="invoiceContent"></div>
 
         <button class="main-btn" onclick="sendWhatsApp()">
             KIRIM PESANAN KE WHATSAPP
         </button>
+
     </div>
+
 </div>
 
 <footer>
+
     <h3>THE.PHAPHYSCONNECTION</h3>
+
     <p>© 2026 All Rights Reserved.</p>
+
 </footer>
 
 <script>
@@ -447,20 +598,285 @@ let currentInvoice = "";
 
 
 /* =================================
-   FORMAT RUPIAH
+   AUTHENTICATION
 ================================= */
 
-function formatRupiah(number) {
-    return new Intl.NumberFormat("id-ID", {
-        style: "currency",
-        currency: "IDR",
-        maximumFractionDigits: 0
-    }).format(Number(number) || 0);
+const urlParams = new URLSearchParams(
+    window.location.search
+);
+
+const scannedCode = urlParams.get("code");
+
+function startAuthentication() {
+
+    if (!scannedCode) return;
+
+    document.getElementById("authSection").style.display =
+        "block";
+
+    document.getElementById("authCode").textContent =
+        "PRODUCT CODE: " + scannedCode;
+
+    verifyScannedProduct();
+
+}
+
+
+function showAuthLoading() {
+
+    document.getElementById("authIcon").className =
+        "auth-icon auth-loading";
+
+    document.getElementById("authIcon").textContent = "...";
+
+    document.getElementById("authStatus").textContent =
+        "VERIFYING PRODUCT";
+
+    document.getElementById("authDescription").textContent =
+        "Please wait while we verify your product.";
+
+}
+
+
+function showAuthSuccess(data) {
+
+    document.getElementById("authIcon").className =
+        "auth-icon auth-success";
+
+    document.getElementById("authIcon").textContent = "✓";
+
+    document.getElementById("authStatus").textContent =
+        "AUTHENTIC PRODUCT";
+
+    document.getElementById("authDescription").textContent =
+        "Produk asli terdaftar dalam sistem autentikasi THE.PHAPHYSCONNECTION.";
+
+    const product =
+        data.product || data.Product || "-";
+
+    const variant =
+        data.variant || data.Variant || "-";
+
+    const code =
+        data.code || data.Code || scannedCode;
+
+    const details =
+        document.getElementById("authDetails");
+
+    details.innerHTML = `
+        <div><strong>Product:</strong> ${escapeHTML(product)}</div>
+        <div><strong>Variant:</strong> ${escapeHTML(variant)}</div>
+        <div><strong>Code:</strong> ${escapeHTML(code)}</div>
+    `;
+
+    details.style.display = "block";
+
+}
+
+
+function showAuthError(title, message) {
+
+    document.getElementById("authIcon").className =
+        "auth-icon auth-error";
+
+    document.getElementById("authIcon").textContent = "!";
+
+    document.getElementById("authStatus").textContent =
+        title;
+
+    document.getElementById("authDescription").textContent =
+        message;
+
+    document.getElementById("authDetails").style.display =
+        "none";
+
+}
+
+
+function showAuthWarning(title, message) {
+
+    document.getElementById("authIcon").className =
+        "auth-icon auth-warning";
+
+    document.getElementById("authIcon").textContent = "!";
+
+    document.getElementById("authStatus").textContent =
+        title;
+
+    document.getElementById("authDescription").textContent =
+        message;
+
+    document.getElementById("authDetails").style.display =
+        "none";
+
+}
+
+
+function handleAuthResponse(data) {
+
+    if (!data || typeof data !== "object") {
+
+        showAuthError(
+            "SERVER ERROR",
+            "Invalid response from verification server."
+        );
+
+        return;
+
+    }
+
+    const status = String(data.status || "").toLowerCase();
+
+    const message = String(data.message || "").toLowerCase();
+
+    const authentic =
+        data.success === true ||
+        status === "first" ||
+        status === "seen" ||
+        status === "verified" ||
+        status === "valid" ||
+        status === "success" ||
+        message.includes("produk asli terdaftar");
+
+    if (authentic) {
+
+        showAuthSuccess(data);
+
+        return;
+
+    }
+
+    if (
+        status === "not_found" ||
+        status === "invalid"
+    ) {
+
+        showAuthError(
+            "PRODUCT NOT FOUND",
+            "Produk tidak ditemukan dalam database autentikasi."
+        );
+
+        return;
+
+    }
+
+    if (
+        status === "inactive" ||
+        status === "deactivated"
+    ) {
+
+        showAuthWarning(
+            "PRODUCT INACTIVE",
+            "Produk ini sudah tidak aktif."
+        );
+
+        return;
+
+    }
+
+    showAuthError(
+        "SERVER ERROR",
+        data.message || "Verifikasi gagal. Silakan coba lagi."
+    );
+
+}
+
+
+function verifyScannedProduct() {
+
+    showAuthLoading();
+
+    const callbackName =
+        "authCallback_" + Date.now();
+
+    const script = document.createElement("script");
+
+    let completed = false;
+
+    const timeout = setTimeout(function() {
+
+        if (completed) return;
+
+        completed = true;
+
+        delete window[callbackName];
+
+        script.remove();
+
+        showAuthError(
+            "CONNECTION TIMEOUT",
+            "Tidak dapat terhubung ke server autentikasi."
+        );
+
+    }, 20000);
+
+
+    window[callbackName] = function(data) {
+
+        if (completed) return;
+
+        completed = true;
+
+        clearTimeout(timeout);
+
+        delete window[callbackName];
+
+        script.remove();
+
+        handleAuthResponse(data);
+
+    };
+
+
+    script.onerror = function() {
+
+        if (completed) return;
+
+        completed = true;
+
+        clearTimeout(timeout);
+
+        delete window[callbackName];
+
+        script.remove();
+
+        showAuthError(
+            "CONNECTION ERROR",
+            "Gagal menghubungkan website dengan server."
+        );
+
+    };
+
+
+    script.src =
+        API_URL +
+        "?code=" + encodeURIComponent(scannedCode) +
+        "&callback=" + encodeURIComponent(callbackName);
+
+    document.body.appendChild(script);
+
 }
 
 
 /* =================================
-   KONVERSI LINK FOTO
+   FORMAT RUPIAH
+================================= */
+
+function formatRupiah(number) {
+
+    return new Intl.NumberFormat("id-ID", {
+
+        style: "currency",
+        currency: "IDR",
+        maximumFractionDigits: 0
+
+    }).format(Number(number) || 0);
+
+}
+
+
+/* =================================
+   KONVERSI FOTO
 ================================= */
 
 function convertImageUrl(url) {
@@ -469,46 +885,31 @@ function convertImageUrl(url) {
 
     url = String(url).trim();
 
-    if (!url) return "";
-
-    // Google Drive format /file/d/ID/view
     let match = url.match(/\/file\/d\/([^/]+)/);
 
     if (match) {
+
         return "https://drive.google.com/thumbnail?id=" +
             match[1] + "&sz=w1000";
+
     }
 
-    // Google Drive format ?id=ID
     match = url.match(/[?&]id=([^&]+)/);
 
     if (
         match &&
-        (
-            url.includes("drive.google.com") ||
-            url.includes("docs.google.com")
-        )
+        url.includes("drive.google.com")
     ) {
+
         return "https://drive.google.com/thumbnail?id=" +
             match[1] + "&sz=w1000";
+
     }
 
-    // Google Drive open?id=ID
-    match = url.match(/open\?id=([^&]+)/);
-
-    if (match) {
-        return "https://drive.google.com/thumbnail?id=" +
-            match[1] + "&sz=w1000";
-    }
-
-    // URL gambar biasa
     return url;
+
 }
 
-
-/* =================================
-   GAMBAR PENGGANTI
-================================= */
 
 function imageFallback(img) {
 
@@ -519,14 +920,16 @@ function imageFallback(img) {
     const placeholder = document.createElement("div");
 
     placeholder.className = "no-image";
+
     placeholder.textContent = "Foto tidak tersedia";
 
     img.parentNode.appendChild(placeholder);
+
 }
 
 
 /* =================================
-   PARSE VARIAN LAMA
+   PILIHAN VARIAN
 ================================= */
 
 function parseOptions(product, type) {
@@ -535,20 +938,18 @@ function parseOptions(product, type) {
         ? product.colors
         : product.sizes;
 
-    if (Array.isArray(value)) {
-        return value;
-    }
+    if (Array.isArray(value)) return value;
 
     if (typeof value === "string" && value.trim()) {
+
         return value.split(/[|,;]/)
             .map(x => x.trim())
             .filter(Boolean);
+
     }
 
-    // Mendukung format Variant lama.
-    let variant = String(product.variant || "");
-
-    let parts = variant.split("/")
+    const parts = String(product.variant || "")
+        .split("/")
         .map(x => x.trim())
         .filter(Boolean);
 
@@ -563,11 +964,12 @@ function parseOptions(product, type) {
     return parts.filter(x =>
         /^(XS|S|M|L|XL|XXL|XXXL)$/i.test(x)
     );
+
 }
 
 
 /* =================================
-   AMBIL DATA PRODUK
+   DATABASE PRODUK
 ================================= */
 
 function loadProducts() {
@@ -577,16 +979,17 @@ function loadProducts() {
 
     const script = document.createElement("script");
 
-    const timeout = setTimeout(() => {
+    const timeout = setTimeout(function() {
 
         delete window[callbackName];
 
         script.remove();
 
         document.getElementById("productGrid").innerHTML =
-            '<div class="empty">Gagal memuat produk. Periksa koneksi Apps Script.</div>';
+            '<div class="empty">Gagal memuat produk.</div>';
 
     }, 15000);
+
 
     window[callbackName] = function(data) {
 
@@ -606,13 +1009,17 @@ function loadProducts() {
                 '<div class="empty">Data produk tidak ditemukan.</div>';
 
             return;
+
         }
 
         products = groupProducts(data.products);
 
         renderCategories();
+
         renderProducts();
+
     };
+
 
     script.src =
         API_URL +
@@ -626,11 +1033,12 @@ function loadProducts() {
         delete window[callbackName];
 
         document.getElementById("productGrid").innerHTML =
-            '<div class="empty">Koneksi ke database gagal.</div>';
+            '<div class="empty">Koneksi database gagal.</div>';
 
     };
 
     document.body.appendChild(script);
+
 }
 
 
@@ -644,13 +1052,17 @@ function groupProducts(data) {
 
     data.forEach(item => {
 
-        const name = item.product || item.Product || "Produk";
+        const name =
+            item.product || item.Product || "Produk";
 
-        const category = item.category || item.Category || "";
+        const category =
+            item.category || item.Category || "";
 
-        const price = item.price || item.Price || 0;
+        const price =
+            item.price || item.Price || 0;
 
-        const image = item.image || item.Image || "";
+        const image =
+            item.image || item.Image || "";
 
         const key = [
             name,
@@ -662,22 +1074,26 @@ function groupProducts(data) {
         if (!grouped[key]) {
 
             grouped[key] = {
+
                 name: name,
                 category: category,
                 price: Number(price),
                 image: image,
-                description: item.description || item.Description || "",
+
+                description:
+                    item.description || item.Description || "",
+
                 colors: [],
                 sizes: [],
-                variant: item.variant || item.Variant || ""
+
+                variant:
+                    item.variant || item.Variant || ""
+
             };
 
         }
 
-        const colors = parseOptions(item, "color");
-        const sizes = parseOptions(item, "size");
-
-        colors.forEach(color => {
+        parseOptions(item, "color").forEach(color => {
 
             if (!grouped[key].colors.includes(color)) {
                 grouped[key].colors.push(color);
@@ -685,7 +1101,7 @@ function groupProducts(data) {
 
         });
 
-        sizes.forEach(size => {
+        parseOptions(item, "size").forEach(size => {
 
             if (!grouped[key].sizes.includes(size)) {
                 grouped[key].sizes.push(size);
@@ -696,6 +1112,7 @@ function groupProducts(data) {
     });
 
     return Object.values(grouped);
+
 }
 
 
@@ -722,6 +1139,7 @@ function renderCategories() {
         const option = document.createElement("option");
 
         option.value = category;
+
         option.textContent = category;
 
         select.appendChild(option);
@@ -749,27 +1167,25 @@ function renderProducts() {
 
     const filtered = products.filter(product => {
 
-        const matchName =
-            product.name.toLowerCase().includes(search);
-
-        const matchCategory =
-            !category || product.category === category;
-
-        return matchName && matchCategory;
+        return (
+            product.name.toLowerCase().includes(search) &&
+            (!category || product.category === category)
+        );
 
     });
 
     grid.innerHTML = "";
 
-    if (filtered.length === 0) {
+    if (!filtered.length) {
 
         grid.innerHTML =
             '<div class="empty">Produk tidak ditemukan.</div>';
 
         return;
+
     }
 
-    filtered.forEach((product, index) => {
+    filtered.forEach(product => {
 
         const card = document.createElement("div");
 
@@ -779,21 +1195,27 @@ function renderProducts() {
 
         image.className = "product-image";
 
-        const img = document.createElement("img");
+        if (product.image) {
 
-        img.alt = product.name;
-        img.loading = "lazy";
-        img.src = convertImageUrl(product.image);
+            const img = document.createElement("img");
 
-        img.onerror = function() {
-            imageFallback(this);
-        };
+            img.src = convertImageUrl(product.image);
 
-        if (!product.image) {
+            img.alt = product.name;
+
+            img.loading = "lazy";
+
+            img.onerror = function() {
+                imageFallback(this);
+            };
+
+            image.appendChild(img);
+
+        } else {
+
             image.innerHTML =
                 '<div class="no-image">Foto tidak tersedia</div>';
-        } else {
-            image.appendChild(img);
+
         }
 
         const info = document.createElement("div");
@@ -801,30 +1223,32 @@ function renderProducts() {
         info.className = "product-info";
 
         const title = document.createElement("h3");
+
         title.textContent = product.name;
 
         const cat = document.createElement("div");
+
         cat.className = "category";
+
         cat.textContent = product.category || "Collection";
 
         const price = document.createElement("div");
+
         price.className = "price";
+
         price.textContent = formatRupiah(product.price);
 
         const button = document.createElement("button");
+
         button.textContent = "LIHAT PRODUK";
 
         button.onclick = function() {
-            openProduct(index, product);
+            openProduct(product);
         };
 
-        info.appendChild(title);
-        info.appendChild(cat);
-        info.appendChild(price);
-        info.appendChild(button);
+        info.append(title, cat, price, button);
 
-        card.appendChild(image);
-        card.appendChild(info);
+        card.append(image, info);
 
         grid.appendChild(card);
 
@@ -837,7 +1261,7 @@ function renderProducts() {
    DETAIL PRODUK
 ================================= */
 
-function openProduct(index, product) {
+function openProduct(product) {
 
     selectedProduct = product;
 
@@ -870,6 +1294,7 @@ function openProduct(index, product) {
         document.getElementById("detailSize");
 
     colorSelect.innerHTML = "";
+
     sizeSelect.innerHTML = "";
 
     const colors = product.colors.length
@@ -885,6 +1310,7 @@ function openProduct(index, product) {
         const option = document.createElement("option");
 
         option.value = color;
+
         option.textContent = color;
 
         colorSelect.appendChild(option);
@@ -896,6 +1322,7 @@ function openProduct(index, product) {
         const option = document.createElement("option");
 
         option.value = size;
+
         option.textContent = size;
 
         sizeSelect.appendChild(option);
@@ -924,11 +1351,10 @@ function addToCart() {
     const size =
         document.getElementById("detailSize").value;
 
-    const quantity =
-        Math.max(
-            1,
-            Number(document.getElementById("detailQuantity").value)
-        );
+    const quantity = Math.max(
+        1,
+        Number(document.getElementById("detailQuantity").value)
+    );
 
     cart.push({
 
@@ -964,7 +1390,7 @@ function openCart() {
 
     container.innerHTML = "";
 
-    if (cart.length === 0) {
+    if (!cart.length) {
 
         container.innerHTML =
             "<p>Keranjang masih kosong.</p>";
@@ -1022,11 +1448,12 @@ function removeCart(index) {
 
 function openCheckout() {
 
-    if (cart.length === 0) {
+    if (!cart.length) {
 
         alert("Keranjang masih kosong!");
 
         return;
+
     }
 
     closeModal("cartModal");
@@ -1038,7 +1465,7 @@ function openCheckout() {
 
 
 /* =================================
-   BUAT INVOICE
+   INVOICE
 ================================= */
 
 function createInvoice() {
@@ -1060,10 +1487,10 @@ function createInvoice() {
         alert("Lengkapi data checkout terlebih dahulu!");
 
         return;
+
     }
 
-    const invoiceNumber =
-        "PHC-" + Date.now();
+    const invoiceNumber = "PHC-" + Date.now();
 
     const total = cart.reduce((sum, item) => {
 
@@ -1071,13 +1498,14 @@ function createInvoice() {
 
     }, 0);
 
-    let message =
-        "THE.PHAPHYSCONNECTION\n";
+    let message = "THE.PHAPHYSCONNECTION\n";
 
     message += "INVOICE: " + invoiceNumber + "\n\n";
 
     message += "Nama: " + name + "\n";
+
     message += "WhatsApp: " + phone + "\n";
+
     message += "Alamat: " + address + "\n\n";
 
     message += "PESANAN:\n";
@@ -1105,17 +1533,23 @@ function createInvoice() {
     currentInvoice = message;
 
     document.getElementById("invoiceContent").innerHTML = `
+
         <h3>THE.PHAPHYSCONNECTION</h3>
+
         <p>Invoice: ${escapeHTML(invoiceNumber)}</p>
+
         <hr style="margin:15px 0">
 
         <p><strong>Nama:</strong> ${escapeHTML(name)}</p>
+
         <p><strong>WhatsApp:</strong> ${escapeHTML(phone)}</p>
+
         <p><strong>Alamat:</strong> ${escapeHTML(address)}</p>
 
         <hr style="margin:15px 0">
 
         ${cart.map(item => `
+
             <p>
                 <strong>${escapeHTML(item.name)}</strong><br>
                 Warna: ${escapeHTML(item.color)}<br>
@@ -1123,11 +1557,13 @@ function createInvoice() {
                 Jumlah: ${item.quantity}<br>
                 ${formatRupiah(item.price * item.quantity)}
             </p>
+
         `).join("<br>")}
 
         <hr style="margin:15px 0">
 
         <h3>Total: ${formatRupiah(total)}</h3>
+
     `;
 
     closeModal("checkoutModal");
@@ -1161,23 +1597,18 @@ function sendWhatsApp() {
    UTILITAS
 ================================= */
 
-function closeModal(id) {
+function escapeHTML(value) {
 
-    document.getElementById(id).style.display = "none";
-
-}
-
-
-function escapeHTML(text) {
-
-    return String(text ?? "").replace(/[&<>"']/g, char => {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
 
         const entities = {
+
             "&": "&amp;",
             "<": "&lt;",
             ">": "&gt;",
             '"': "&quot;",
             "'": "&#039;"
+
         };
 
         return entities[char];
@@ -1187,20 +1618,31 @@ function escapeHTML(text) {
 }
 
 
+function closeModal(id) {
+
+    document.getElementById(id).style.display = "none";
+
+}
+
+
 window.onclick = function(event) {
 
     if (event.target.classList.contains("modal")) {
+
         event.target.style.display = "none";
+
     }
 
 };
 
 
 /* =================================
-   JALANKAN WEBSITE
+   START WEBSITE
 ================================= */
 
 loadProducts();
+
+startAuthentication();
 
 </script>
 
