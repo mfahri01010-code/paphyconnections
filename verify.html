@@ -7,6 +7,8 @@
 <title>Product Authentication | THE.PHAPHYSCONNECTION</title>
 
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap');
+
 * {
     margin: 0;
     padding: 0;
@@ -14,43 +16,97 @@
 }
 
 body {
-    min-height: 100vh;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-    font-family: Arial, sans-serif;
-    background: #f3f3f3;
+    font-family: 'Montserrat', Arial, sans-serif;
+    background: #f5f5f5;
     color: #111;
 }
 
-.card {
-    width: 100%;
-    max-width: 430px;
-    padding: 40px 25px;
-    background: white;
-    border-radius: 15px;
-    text-align: center;
-    box-shadow: 0 5px 30px rgba(0,0,0,0.07);
+/* HEADER */
+
+header {
+    background: #080808;
+    color: white;
+    padding: 25px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .logo {
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 17px;
+    font-weight: 800;
     letter-spacing: 2px;
-    line-height: 1.5;
-    margin-bottom: 40px;
+}
+
+.header-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: #aaa;
+}
+
+/* HERO */
+
+.hero {
+    background: #111;
+    color: white;
+    text-align: center;
+    padding: 75px 20px;
+}
+
+.hero h1 {
+    font-size: 35px;
+    font-weight: 800;
+    letter-spacing: 5px;
+}
+
+.hero p {
+    margin-top: 15px;
+    font-size: 11px;
+    letter-spacing: 3px;
+    color: #aaa;
+}
+
+/* AUTH SECTION */
+
+.auth-section {
+    padding: 60px 20px;
+}
+
+.section-label {
+    text-align: center;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #999;
+    margin-bottom: 25px;
+}
+
+.card {
+    background: white;
+    max-width: 550px;
+    margin: auto;
+    padding: 45px 35px;
+    text-align: center;
+    border: 1px solid #e8e8e8;
+    box-shadow: 0 10px 35px rgba(0,0,0,.04);
+}
+
+.brand-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    margin-bottom: 35px;
 }
 
 .icon {
     width: 75px;
     height: 75px;
-    margin: 0 auto 20px;
+    margin: 0 auto 25px;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 38px;
+    font-size: 35px;
     font-weight: bold;
 }
 
@@ -61,7 +117,7 @@ body {
 }
 
 .success {
-    background: #e3f7e9;
+    background: #e4f5e9;
     color: #16833b;
 }
 
@@ -76,113 +132,173 @@ body {
 }
 
 .status {
-    font-size: 23px;
-    font-weight: bold;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
     margin-bottom: 18px;
 }
 
 .detail {
-    font-size: 14px;
-    color: #666;
-    line-height: 1.8;
-    overflow-wrap: anywhere;
+    font-size: 13px;
+    color: #777;
+    line-height: 1.9;
 }
 
 .product-info {
-    margin-top: 20px;
-    padding: 15px;
-    background: #f7f7f7;
-    border-radius: 8px;
+    margin-top: 30px;
+    padding: 22px;
+    background: #f6f6f6;
     text-align: left;
-    font-size: 13px;
-    line-height: 2;
+    font-size: 12px;
+    line-height: 2.5;
+    overflow-wrap: anywhere;
 }
 
 .product-info strong {
     color: #111;
 }
 
-.footer {
-    margin-top: 40px;
+.code-label {
+    margin-top: 25px;
     font-size: 10px;
     color: #aaa;
+    letter-spacing: 2px;
+    overflow-wrap: anywhere;
+}
+
+/* FOOTER */
+
+footer {
+    background: #080808;
+    color: white;
+    text-align: center;
+    padding: 40px 20px;
+}
+
+footer h3 {
+    font-size: 15px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
+}
+
+footer p {
+    font-size: 10px;
+    color: #888;
     letter-spacing: 2px;
 }
 
 @keyframes pulse {
-    0%, 100% {
-        opacity: 1;
-    }
-    50% {
-        opacity: .45;
-    }
+    0%, 100% { opacity: 1; }
+    50% { opacity: .4; }
 }
 
-@media(max-width: 400px) {
+/* MOBILE */
+
+@media(max-width: 600px) {
+
+    header {
+        padding: 22px 5%;
+    }
+
     .logo {
-        font-size: 17px;
+        font-size: 13px;
+    }
+
+    .header-label {
+        font-size: 8px;
+    }
+
+    .hero {
+        padding: 65px 15px;
+    }
+
+    .hero h1 {
+        font-size: 25px;
+        letter-spacing: 3px;
+    }
+
+    .hero p {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .auth-section {
+        padding: 45px 15px;
+    }
+
+    .card {
+        padding: 35px 20px;
     }
 
     .status {
-        font-size: 20px;
+        font-size: 19px;
     }
+
 }
 </style>
 </head>
 
 <body>
 
-<div class="card">
+<header>
+    <div class="logo">THE.PHAPHYSCONNECTION</div>
+    <div class="header-label">OFFICIAL BRAND</div>
+</header>
 
-    <div class="logo">
-        THE.PHAPHYSCONNECTION
-    </div>
+<section class="hero">
+    <h1>AUTHENTICATION</h1>
+    <p>VERIFY YOUR PRODUCT</p>
+</section>
 
-    <div id="icon" class="icon loading">
-        ...
-    </div>
+<section class="auth-section">
 
-    <div id="status" class="status">
-        VERIFYING PRODUCT
-    </div>
-
-    <div id="detail" class="detail">
-        Please wait while we verify your product.
-    </div>
-
-    <div id="productInfo" class="product-info"
-         style="display:none">
-    </div>
-
-    <div class="footer">
+    <div class="section-label">
         PRODUCT AUTHENTICATION SYSTEM
     </div>
 
-</div>
+    <div class="card">
+
+        <div class="brand-label">
+            THE.PHAPHYSCONNECTION
+        </div>
+
+        <div id="icon" class="icon loading">
+            ...
+        </div>
+
+        <div id="status" class="status">
+            VERIFYING PRODUCT
+        </div>
+
+        <div id="detail" class="detail">
+            Please wait while we verify your product.
+        </div>
+
+        <div id="productInfo" class="product-info"
+             style="display:none">
+        </div>
+
+        <div id="productCode" class="code-label"></div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h3>THE.PHAPHYSCONNECTION</h3>
+    <p>© 2026 ALL RIGHTS RESERVED.</p>
+</footer>
 
 <script>
 
-/* ===============================
-   CONFIGURATION
-================================ */
-
 const SCRIPT_URL =
 "https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
-
-
-/* ===============================
-   ELEMENTS
-================================ */
 
 const statusBox = document.getElementById("status");
 const detailBox = document.getElementById("detail");
 const iconBox = document.getElementById("icon");
 const productInfo = document.getElementById("productInfo");
-
-
-/* ===============================
-   URL PARAMETER
-================================ */
+const productCode = document.getElementById("productCode");
 
 const params = new URLSearchParams(
     window.location.search
@@ -190,10 +306,18 @@ const params = new URLSearchParams(
 
 const code = params.get("code");
 
-
-/* ===============================
-   DISPLAY FUNCTIONS
-================================ */
+function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function(char) {
+        const entities = {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        };
+        return entities[char];
+    });
+}
 
 function showLoading() {
 
@@ -207,8 +331,10 @@ function showLoading() {
 
     productInfo.style.display = "none";
 
-}
+    productCode.textContent =
+        code ? "PRODUCT CODE: " + code : "";
 
+}
 
 function showSuccess(data) {
 
@@ -226,19 +352,23 @@ function showSuccess(data) {
     const variant =
         data.variant || data.Variant || "-";
 
-    const productCode =
+    const productId =
         data.code || data.Code || code;
 
     productInfo.innerHTML = `
-        <div><strong>Product:</strong> ${escapeHTML(product)}</div>
-        <div><strong>Variant:</strong> ${escapeHTML(variant)}</div>
-        <div><strong>Code:</strong> ${escapeHTML(productCode)}</div>
+        <div><strong>PRODUCT</strong><br>
+        ${escapeHTML(product)}</div>
+
+        <div><strong>VARIANT</strong><br>
+        ${escapeHTML(variant)}</div>
+
+        <div><strong>AUTHENTICATION CODE</strong><br>
+        ${escapeHTML(productId)}</div>
     `;
 
     productInfo.style.display = "block";
 
 }
-
 
 function showError(title, message) {
 
@@ -246,13 +376,11 @@ function showError(title, message) {
     iconBox.textContent = "!";
 
     statusBox.textContent = title;
-
     detailBox.textContent = message;
 
     productInfo.style.display = "none";
 
 }
-
 
 function showWarning(title, message) {
 
@@ -260,40 +388,11 @@ function showWarning(title, message) {
     iconBox.textContent = "!";
 
     statusBox.textContent = title;
-
     detailBox.textContent = message;
 
     productInfo.style.display = "none";
 
 }
-
-
-/* ===============================
-   ESCAPE HTML
-================================ */
-
-function escapeHTML(value) {
-
-    return String(value ?? "").replace(/[&<>"']/g, function(char) {
-
-        const entities = {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        };
-
-        return entities[char];
-
-    });
-
-}
-
-
-/* ===============================
-   CHECK RESPONSE
-================================ */
 
 function checkVerification(data) {
 
@@ -305,21 +404,13 @@ function checkVerification(data) {
         );
 
         return;
-
     }
 
-    const resultStatus = String(
-        data.status || ""
-    ).toLowerCase();
+    const resultStatus =
+        String(data.status || "").toLowerCase();
 
-    const resultMessage = String(
-        data.message || ""
-    ).toLowerCase();
-
-    /*
-       Mengenali format respons lama
-       dan format respons baru.
-    */
+    const resultMessage =
+        String(data.message || "").toLowerCase();
 
     const isAuthentic =
         data.success === true ||
@@ -331,11 +422,8 @@ function checkVerification(data) {
         resultMessage.includes("produk asli terdaftar");
 
     if (isAuthentic) {
-
         showSuccess(data);
-
         return;
-
     }
 
     if (
@@ -349,7 +437,6 @@ function checkVerification(data) {
         );
 
         return;
-
     }
 
     if (
@@ -363,20 +450,14 @@ function checkVerification(data) {
         );
 
         return;
-
     }
 
     showError(
         "SERVER ERROR",
-        data.message || "Verification failed. Please try again."
+        data.message || "Verification failed."
     );
 
 }
-
-
-/* ===============================
-   VERIFY PRODUCT
-================================ */
 
 function verifyProduct() {
 
@@ -388,7 +469,6 @@ function verifyProduct() {
         );
 
         return;
-
     }
 
     showLoading();
@@ -417,7 +497,6 @@ function verifyProduct() {
 
     }, 20000);
 
-
     window[callbackName] = function(data) {
 
         if (finished) return;
@@ -433,7 +512,6 @@ function verifyProduct() {
         checkVerification(data);
 
     };
-
 
     script.onerror = function() {
 
@@ -454,21 +532,14 @@ function verifyProduct() {
 
     };
 
-
     script.src =
         SCRIPT_URL +
         "?code=" + encodeURIComponent(code) +
         "&callback=" + encodeURIComponent(callbackName);
 
-
     document.body.appendChild(script);
 
 }
-
-
-/* ===============================
-   START
-================================ */
 
 verifyProduct();
 
