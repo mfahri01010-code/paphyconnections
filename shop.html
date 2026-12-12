@@ -21,7 +21,7 @@ body {
 header {
     background: #111;
     color: white;
-    padding: 20px;
+    padding: 22px;
     text-align: center;
 }
 
@@ -162,9 +162,10 @@ nav a {
     grid-column: 1 / -1;
 }
 
-.cart-section {
+.cart-section,
+.checkout-section {
     background: white;
-    margin-top: 35px;
+    margin-top: 25px;
     padding: 20px;
     border-radius: 7px;
 }
@@ -192,13 +193,6 @@ nav a {
     justify-content: space-between;
     font-weight: bold;
     margin: 20px 0;
-}
-
-.checkout-section {
-    background: white;
-    padding: 20px;
-    margin-top: 20px;
-    border-radius: 7px;
 }
 
 .checkout-section input,
@@ -292,10 +286,6 @@ footer {
         padding: 11px;
     }
 
-    .product-info h3 {
-        font-size: 13px;
-    }
-
     .hero h2 {
         font-size: 24px;
     }
@@ -333,70 +323,59 @@ footer {
 
 <main class="container">
 
-    <section id="products">
-        <h2 class="section-title">OUR PRODUCTS</h2>
+<section id="products">
+    <h2 class="section-title">OUR PRODUCTS</h2>
 
-        <input
-            type="text"
-            class="search-box"
-            id="searchInput"
-            placeholder="Cari produk..."
-            oninput="searchProducts()"
-        >
+    <input
+        type="text"
+        class="search-box"
+        id="searchInput"
+        placeholder="Cari produk..."
+        oninput="searchProducts()"
+    >
 
-        <div class="products" id="productList">
-            <div class="loading">Memuat produk...</div>
-        </div>
-    </section>
+    <div class="products" id="productList">
+        <div class="loading">Memuat produk...</div>
+    </div>
+</section>
 
-    <section class="cart-section" id="cart">
-        <h2 class="section-title">KERANJANG BELANJA</h2>
+<section class="cart-section" id="cart">
+    <h2 class="section-title">KERANJANG BELANJA</h2>
 
-        <div id="cartItems">
-            <p>Keranjang masih kosong.</p>
-        </div>
+    <div id="cartItems">
+        <p>Keranjang masih kosong.</p>
+    </div>
 
-        <div class="cart-total">
-            <span>Total</span>
-            <span id="cartTotal">Rp0</span>
-        </div>
-    </section>
+    <div class="cart-total">
+        <span>Total</span>
+        <span id="cartTotal">Rp0</span>
+    </div>
+</section>
 
-    <section class="checkout-section">
-        <h2 class="section-title">CHECKOUT</h2>
+<section class="checkout-section">
+    <h2 class="section-title">CHECKOUT</h2>
 
-        <form id="checkoutForm">
+    <form id="checkoutForm">
 
-            <label>Nama lengkap</label>
-            <input
-                type="text"
-                id="customerName"
-                placeholder="Masukkan nama"
-                required
-            >
+        <label>Nama lengkap</label>
+        <input type="text" id="customerName"
+        placeholder="Masukkan nama" required>
 
-            <label>Nomor WhatsApp</label>
-            <input
-                type="tel"
-                id="customerPhone"
-                placeholder="08xxxxxxxxxx"
-                required
-            >
+        <label>Nomor WhatsApp</label>
+        <input type="tel" id="customerPhone"
+        placeholder="08xxxxxxxxxx" required>
 
-            <label>Alamat pengiriman</label>
-            <textarea
-                id="customerAddress"
-                rows="4"
-                placeholder="Masukkan alamat lengkap"
-                required
-            ></textarea>
+        <label>Alamat pengiriman</label>
+        <textarea id="customerAddress"
+        rows="4" placeholder="Masukkan alamat lengkap"
+        required></textarea>
 
-            <button type="submit" class="primary-btn">
-                BUAT PESANAN VIA WHATSAPP
-            </button>
+        <button type="submit" class="primary-btn">
+            BUAT PESANAN VIA WHATSAPP
+        </button>
 
-        </form>
-    </section>
+    </form>
+</section>
 
 </main>
 
@@ -405,26 +384,22 @@ footer {
     <p>AUTHENTICITY IS EVERYTHING.</p>
 </footer>
 
-<!-- MODAL DETAIL PRODUK -->
-
 <div class="modal" id="productModal">
     <div class="modal-content">
 
         <img id="modalImage" src="" alt="Foto produk">
 
         <h2 id="modalName"></h2>
-
         <p id="modalCategory" class="category"></p>
-
         <p id="modalPrice" class="price"></p>
-
         <p id="modalDescription" class="description"></p>
 
         <label>Pilih varian</label>
         <select id="variantSelect"></select>
 
         <label>Jumlah</label>
-        <input type="number" id="quantityInput" value="1" min="1">
+        <input type="number" id="quantityInput"
+        value="1" min="1">
 
         <button class="primary-btn" onclick="addToCart()">
             TAMBAHKAN KE KERANJANG
@@ -454,7 +429,7 @@ let selectedProduct = null;
 
 
 // =====================================
-// FORMAT RUPIAH
+// FORMAT HARGA
 // =====================================
 
 function formatRupiah(number) {
@@ -467,7 +442,7 @@ function formatRupiah(number) {
 
 
 // =====================================
-// URL GAMBAR GOOGLE DRIVE
+// KONVERSI GAMBAR GOOGLE DRIVE
 // =====================================
 
 function convertDriveImage(url) {
@@ -477,7 +452,10 @@ function convertDriveImage(url) {
     const match = url.match(/[-\w]{25,}/);
 
     if (url.includes("drive.google.com") && match) {
-        return "https://drive.google.com/uc?export=view&id=" + match[0];
+
+        return "https://drive.google.com/thumbnail?id="
+        + match[0] + "&sz=w1000";
+
     }
 
     return url;
@@ -485,13 +463,12 @@ function convertDriveImage(url) {
 
 
 // =====================================
-// MEMUAT PRODUK DARI GOOGLE SHEETS
+// MEMUAT KATALOG
 // =====================================
 
 function loadProducts() {
 
-    const callbackName =
-        "catalogCallback_" + Date.now();
+    const callbackName = "catalogCallback_" + Date.now();
 
     const script = document.createElement("script");
 
@@ -501,8 +478,10 @@ function loadProducts() {
         script.remove();
 
         if (!response || response.success !== true) {
+
             document.getElementById("productList").innerHTML =
-                '<div class="empty">Gagal memuat produk.</div>';
+            '<div class="empty">Gagal memuat produk.</div>';
+
             return;
         }
 
@@ -517,13 +496,11 @@ function loadProducts() {
         script.remove();
 
         document.getElementById("productList").innerHTML =
-            '<div class="empty">Koneksi katalog gagal. Coba muat ulang halaman.</div>';
+        '<div class="empty">Koneksi katalog gagal.</div>';
     };
 
-    script.src =
-        API_URL +
-        "?action=products&callback=" +
-        callbackName;
+    script.src = API_URL +
+    "?action=products&callback=" + callbackName;
 
     document.body.appendChild(script);
 }
@@ -535,12 +512,13 @@ function loadProducts() {
 
 function renderProducts(data) {
 
-    const container =
-        document.getElementById("productList");
+    const container = document.getElementById("productList");
 
     if (!data.length) {
+
         container.innerHTML =
-            '<div class="empty">Belum ada produk tersedia.</div>';
+        '<div class="empty">Belum ada produk tersedia.</div>';
+
         return;
     }
 
@@ -548,27 +526,21 @@ function renderProducts(data) {
 
     data.forEach((product, index) => {
 
-        const image =
-            convertDriveImage(product.image);
-
         const card = document.createElement("div");
-
         card.className = "product-card";
 
         const img = document.createElement("img");
 
-        img.src = image || "";
-
+        img.src = convertDriveImage(product.image);
         img.alt = product.product || "Produk";
-
         img.loading = "lazy";
 
         img.onerror = function() {
+            this.alt = "Foto produk tidak dapat dimuat";
             this.style.display = "none";
         };
 
         const info = document.createElement("div");
-
         info.className = "product-info";
 
         const name = document.createElement("h3");
@@ -588,6 +560,7 @@ function renderProducts(data) {
 
         const button = document.createElement("button");
         button.textContent = "LIHAT PRODUK";
+
         button.onclick = function() {
             openProduct(index);
         };
@@ -602,19 +575,20 @@ function renderProducts(data) {
         card.appendChild(info);
 
         container.appendChild(card);
+
     });
 }
 
 
 // =====================================
-// PENCARIAN PRODUK
+// PENCARIAN
 // =====================================
 
 function searchProducts() {
 
-    const keyword =
-        document.getElementById("searchInput")
-        .value.toLowerCase();
+    const keyword = document
+    .getElementById("searchInput")
+    .value.toLowerCase();
 
     const filtered = products.filter(product => {
 
@@ -641,33 +615,30 @@ function openProduct(index) {
     if (!selectedProduct) return;
 
     document.getElementById("modalImage").src =
-        convertDriveImage(selectedProduct.image);
+    convertDriveImage(selectedProduct.image);
 
     document.getElementById("modalName").textContent =
-        selectedProduct.product;
+    selectedProduct.product;
 
     document.getElementById("modalCategory").textContent =
-        selectedProduct.category || "PRODUCT";
+    selectedProduct.category || "PRODUCT";
 
     document.getElementById("modalPrice").textContent =
-        formatRupiah(selectedProduct.price);
+    formatRupiah(selectedProduct.price);
 
     document.getElementById("modalDescription").textContent =
-        selectedProduct.description || "";
+    selectedProduct.description || "";
 
-    const variantSelect =
-        document.getElementById("variantSelect");
+    const select = document.getElementById("variantSelect");
 
-    variantSelect.innerHTML = "";
+    select.innerHTML = "";
 
     const variants = (selectedProduct.variant || "")
-        .split("/")
-        .map(v => v.trim())
-        .filter(v => v);
+    .split("/")
+    .map(v => v.trim())
+    .filter(v => v);
 
-    if (variants.length === 0) {
-        variants.push("Default");
-    }
+    if (!variants.length) variants.push("Default");
 
     variants.forEach(variant => {
 
@@ -676,26 +647,25 @@ function openProduct(index) {
         option.value = variant;
         option.textContent = variant;
 
-        variantSelect.appendChild(option);
+        select.appendChild(option);
 
     });
 
     document.getElementById("quantityInput").value = 1;
 
-    document.getElementById("productModal").style.display =
-        "flex";
+    document.getElementById("productModal").style.display = "flex";
 }
 
 
 function closeModal() {
 
-    document.getElementById("productModal").style.display =
-        "none";
+    document.getElementById("productModal").style.display = "none";
+
 }
 
 
 // =====================================
-// TAMBAH KE KERANJANG
+// TAMBAH KERANJANG
 // =====================================
 
 function addToCart() {
@@ -703,13 +673,15 @@ function addToCart() {
     if (!selectedProduct) return;
 
     const variant =
-        document.getElementById("variantSelect").value;
+    document.getElementById("variantSelect").value;
 
     const quantity =
-        parseInt(document.getElementById("quantityInput").value);
+    parseInt(document.getElementById("quantityInput").value);
 
     if (!Number.isInteger(quantity) || quantity < 1) {
+
         alert("Jumlah produk tidak valid.");
+
         return;
     }
 
@@ -725,10 +697,12 @@ function addToCart() {
     } else {
 
         cart.push({
+
             product: selectedProduct.product,
             variant: variant,
             price: Number(selectedProduct.price) || 0,
             quantity: quantity
+
         });
 
     }
@@ -747,16 +721,13 @@ function addToCart() {
 
 function renderCart() {
 
-    const container =
-        document.getElementById("cartItems");
+    const container = document.getElementById("cartItems");
 
-    const totalElement =
-        document.getElementById("cartTotal");
+    const totalElement = document.getElementById("cartTotal");
 
     if (cart.length === 0) {
 
-        container.innerHTML =
-            "<p>Keranjang masih kosong.</p>";
+        container.innerHTML = "<p>Keranjang masih kosong.</p>";
 
         totalElement.textContent = formatRupiah(0);
 
@@ -774,27 +745,25 @@ function renderCart() {
         total += subtotal;
 
         const row = document.createElement("div");
-
         row.className = "cart-item";
 
         const details = document.createElement("div");
 
         details.textContent =
-            item.product +
-            " (" + item.variant + ")" +
-            " x " + item.quantity +
-            " | " + formatRupiah(subtotal);
+        item.product + " (" + item.variant + ")" +
+        " x " + item.quantity +
+        " | " + formatRupiah(subtotal);
 
-        const removeButton = document.createElement("button");
+        const remove = document.createElement("button");
 
-        removeButton.textContent = "Hapus";
+        remove.textContent = "Hapus";
 
-        removeButton.onclick = function() {
+        remove.onclick = function() {
             removeCartItem(index);
         };
 
         row.appendChild(details);
-        row.appendChild(removeButton);
+        row.appendChild(remove);
 
         container.appendChild(row);
 
@@ -805,7 +774,7 @@ function renderCart() {
 
 
 // =====================================
-// HAPUS PRODUK DARI KERANJANG
+// HAPUS KERANJANG
 // =====================================
 
 function removeCartItem(index) {
@@ -817,7 +786,7 @@ function removeCartItem(index) {
 
 
 // =====================================
-// CHECKOUT DAN INVOICE
+// CHECKOUT WHATSAPP
 // =====================================
 
 document.getElementById("checkoutForm")
@@ -826,66 +795,67 @@ document.getElementById("checkoutForm")
     event.preventDefault();
 
     if (cart.length === 0) {
+
         alert("Keranjang masih kosong!");
+
         return;
     }
 
     const name =
-        document.getElementById("customerName").value.trim();
+    document.getElementById("customerName").value.trim();
 
     const phone =
-        document.getElementById("customerPhone").value.trim();
+    document.getElementById("customerPhone").value.trim();
 
     const address =
-        document.getElementById("customerAddress").value.trim();
+    document.getElementById("customerAddress").value.trim();
 
     if (!name || !phone || !address) {
-        alert("Lengkapi data checkout terlebih dahulu.");
+
+        alert("Lengkapi data checkout.");
+
         return;
     }
 
     let total = 0;
 
     const invoiceNumber =
-        "PH-" + Date.now().toString().slice(-8);
+    "PH-" + Date.now().toString().slice(-8);
 
     let message =
-        "*THE.PHAPHYSCONNECTION*\n" +
-        "*INVOICE PEMESANAN*\n\n" +
+    "*THE.PHAPHYSCONNECTION*\n" +
+    "*INVOICE PEMESANAN*\n\n" +
 
-        "Invoice: " + invoiceNumber + "\n" +
-        "Nama: " + name + "\n" +
-        "WhatsApp: " + phone + "\n" +
-        "Alamat: " + address + "\n\n" +
+    "Invoice: " + invoiceNumber + "\n" +
+    "Nama: " + name + "\n" +
+    "WhatsApp: " + phone + "\n" +
+    "Alamat: " + address + "\n\n" +
 
-        "*DETAIL PESANAN*\n";
+    "*DETAIL PESANAN*\n";
 
     cart.forEach((item, index) => {
 
-        const subtotal =
-            item.price * item.quantity;
+        const subtotal = item.price * item.quantity;
 
         total += subtotal;
 
         message +=
-            "\n" + (index + 1) + ". " +
-            item.product + "\n" +
-            "Varian: " + item.variant + "\n" +
-            "Jumlah: " + item.quantity + "\n" +
-            "Harga: " + formatRupiah(item.price) + "\n" +
-            "Subtotal: " + formatRupiah(subtotal) + "\n";
+        "\n" + (index + 1) + ". " + item.product + "\n" +
+        "Varian: " + item.variant + "\n" +
+        "Jumlah: " + item.quantity + "\n" +
+        "Harga: " + formatRupiah(item.price) + "\n" +
+        "Subtotal: " + formatRupiah(subtotal) + "\n";
 
     });
 
     message +=
-        "\n*TOTAL: " + formatRupiah(total) + "*\n\n" +
-        "Mohon konfirmasi pesanan saya. Terima kasih.";
+    "\n*TOTAL: " + formatRupiah(total) + "*\n\n" +
+    "Mohon konfirmasi pesanan saya. Terima kasih.";
 
     const whatsappURL =
-        "https://wa.me/" +
-        WHATSAPP_NUMBER +
-        "?text=" +
-        encodeURIComponent(message);
+    "https://wa.me/" +
+    WHATSAPP_NUMBER +
+    "?text=" + encodeURIComponent(message);
 
     window.open(whatsappURL, "_blank");
 
@@ -893,7 +863,7 @@ document.getElementById("checkoutForm")
 
 
 // =====================================
-// MULAI WEBSITE
+// JALANKAN WEBSITE
 // =====================================
 
 loadProducts();
