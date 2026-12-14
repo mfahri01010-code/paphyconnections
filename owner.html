@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Owner Dashboard | PHC</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101010;
+  color:#fff;
+  font-family:Arial,sans-serif;
+}
+.container{
+  max-width:1000px;
+  margin:auto;
+  padding:22px;
+}
+h1{font-size:25px;margin-bottom:5px}
+.sub{color:#888;font-size:13px}
+.card{
+  background:#1b1b1b;
+  border:1px solid #303030;
+  border-radius:14px;
+  padding:18px;
+  margin-top:18px;
+}
+input,select{
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  background:#101010;
+  border:1px solid #383838;
+  border-radius:8px;
+  color:white;
+  outline:none;
+}
+button{
+  border:0;
+  padding:11px 15px;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+  margin:4px 3px 4px 0;
+}
+.primary{background:white;color:#111}
+.green{background:#16864a;color:white}
+.orange{background:#b87519;color:white}
+.red{background:#a52b2b;color:white}
+.gray{background:#333;color:white}
+.hidden{display:none}
+.order{
+  background:#191919;
+  border:1px solid #333;
+  padding:16px;
+  border-radius:12px;
+  margin:13px 0;
+}
+.row{
+  display:flex;
+  justify-content:space-between;
+  gap:12px;
+  padding:7px 0;
+  border-bottom:1px solid #292929;
+  font-size:13px;
+}
+.row span:first-child{color:#999}
+.row span:last-child{text-align:right;overflow-wrap:anywhere}
+.badge{
+  display:inline-block;
+  padding:6px 10px;
+  border-radius:20px;
+  background:#333;
+  font-size:11px;
+}
+.status{color:#ffc65c}
+.actions{margin-top:12px}
+#message{font-size:13px;color:#ffb45c;margin-top:12px}
+@media(max-width:500px){
+  .container{padding:14px}
+  .row{font-size:12px}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+  <header>
+    <h1>OWNER DASHBOARD</h1>
+    <div class="sub">PHC Store Management System</div>
+  </header>
+
+  <!-- LOGIN -->
+  <section id="loginBox" class="card">
+    <h3>Login Pemilik</h3>
+    <p class="sub">Masukkan kunci akses owner.</p>
+
+    <input
+      type="password"
+      id="ownerKey"
+      placeholder="OWNER KEY"
+    >
+
+    <button class="primary" onclick="login()">
+      LOGIN DASHBOARD
+    </button>
+
+    <div id="message"></div>
+  </section>
+
+  <!-- DASHBOARD -->
+  <section id="dashboard" class="hidden">
+
+    <div class="card">
+      <h3>Manajemen Pesanan</h3>
+      <p class="sub">Kelola pembayaran dan status pesanan pelanggan.</p>
+
+      <button class="primary" onclick="loadOrders()">
+        REFRESH PESANAN
+      </button>
+
+      <button class="gray" onclick="logout()">
+        LOGOUT
+      </button>
+
+      <div id="result"></div>
+    </div>
+
+  </section>
+
+</div>
+
+<script>
+const API =
+"https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
+
+let OWNER_KEY = sessionStorage.getItem("OWNER_KEY") || "";
+
+function api(params){
+  return new Promise((resolve,reject)=>{
+    const callback =
+      "phcCallback_" + Date.now() + "_" +
+      Math.floor(Math.random()*100000);
+
+    const script = document.createElement("script");
+
+    const timer = setTimeout(()=>{
+      cleanup();
+      reject(new Error("Koneksi API timeout."));
+    },15000);
+
+    function cleanup(){
+      clearTimeout(timer);
+      delete window[callback];
+      script.remove();
+    }
+
+    window[callback] = data=>{
+      cleanup();
+      resolve(data);
+    };
+
+    params.callback = callback;
+
+    script.src = API + "?" +
+      new URLSearchParams(params).toString();
+
+    script.onerror = ()=>{
+      cleanup();
+      reject(new Error("Gagal menghubungi Apps Script."));
+    };
+
+    document.body.appendChild(script);
+  });
+}
+
+function success(data){
+  return data &&
+    (data.sukses === true || data.success === true);
+}
+
+function message(text){
+  document.getElementById("message").textContent = text;
+}
+
+async function login(){
+  const key = document.getElementById("ownerKey").value.trim();
+
+  if(!key){
+    message("Masukkan OWNER KEY terlebih dahulu.");
+    return;
+  }
+
+  message("Memeriksa akses...");
+
+  try{
+    const data = await api({
+      action:"ownerLogin",
+      key:key
+    });
+
+    if(!success(data)){
+      message(data.pesan || data.message || "Kunci owner salah.");
+      return;
+    }
+
+    OWNER_KEY = key;
+    sessionStorage.setItem("OWNER_KEY",key);
+
+    document.getElementById("loginBox").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    loadOrders();
+
+  }catch(error){
+    message(error.message);
+  }
+}
+
+function logout(){
+  sessionStorage.removeItem("OWNER_KEY");
+  OWNER_KEY = "";
+
+  document.getElementById("dashboard").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+  document.getElementById("ownerKey").value = "";
+}
+
+function rupiah(value){
+  return "Rp" + Number(value || 0).toLocaleString("id-ID");
+}
+
+function esc(value){
+  return String(value ?? "").replace(/[&<>"']/g,c=>({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
+  })[c]);
+}
+
+function field(obj,...names){
+  for(const name of names){
+    if(obj[name] !== undefined && obj[name] !== null){
+      return obj[name];
+    }
+  }
+  return "";
+}
+
+function getOrders(data){
+  return data.orders ||
+    data.pesanan ||
+    data.data ||
+    [];
+}
+
+async function loadOrders(){
+  const result = document.getElementById("result");
+
+  result.innerHTML = "<p class='sub'>Memuat pesanan...</p>";
+
+  try{
+    const data = await api({
+      action:"ownerOrders",
+      key:OWNER_KEY
+    });
+
+    if(!success(data)){
+      result.innerHTML =
+        "<p style='color:#ff7777'>" +
+        esc(data.pesan || data.message || "Gagal memuat pesanan.") +
+        "</p>";
+      return;
+    }
+
+    const orders = getOrders(data);
+
+    if(!Array.isArray(orders) || orders.length === 0){
+      result.innerHTML = "<p class='sub'>Belum ada pesanan.</p>";
+      return;
+    }
+
+    result.innerHTML = orders.map(renderOrder).join("");
+
+  }catch(error){
+    result.innerHTML =
+      "<p style='color:#ff7777'>" + esc(error.message) + "</p>";
+  }
+}
+
+function renderOrder(order){
+  const invoice = field(order,"invoiceNo","InvoiceNo");
+  const name = field(order,"name","Name");
+  const phone = field(order,"phone","Phone");
+  const address = field(order,"address","Address");
+  const note = field(order,"note","Note");
+
+  const total = Number(field(order,"total","Total")) || 0;
+  const dp = Number(field(order,"firstPayment","FirstPayment")) || 0;
+  const paid = Number(field(order,"paidAmount","PaidAmount")) || 0;
+  const remaining = Number(field(order,"remaining","Remaining")) || 0;
+
+  const status = field(order,"paymentStatus","PaymentStatus") || "Menunggu";
+  const balanceEnabled = field(order,"balanceEnabled","BalanceEnabled");
+  const balanceMethod = field(order,"balancePaymentMethod","BalancePaymentMethod");
+
+  let items = field(order,"items","ItemsJSON");
+
+  if(typeof items === "string"){
+    try{items = JSON.parse(items)}catch(e){items=[]}
+  }
+
+  let itemText = "";
+
+  if(Array.isArray(items)){
+    itemText = items.map(item=>{
+      const product = field(item,"product","nama","name","Product");
+      const qty = field(item,"qty","jumlah","quantity","Qty");
+      return esc(product) + " × " + esc(qty);
+    }).join("<br>");
+  }
+
+  return `
+  <div class="order">
+
+    <h3>${esc(invoice)}</h3>
+    <span class="badge status">${esc(status)}</span>
+
+    <div class="row">
+      <span>Nama</span>
+      <span>${esc(name)}</span>
+    </div>
+
+    <div class="row">
+      <span>WhatsApp</span>
+      <span>${esc(phone)}</span>
+    </div>
+
+    <div class="row">
+      <span>Alamat</span>
+      <span>${esc(address)}</span>
+    </div>
+
+    <div class="row">
+      <span>Produk</span>
+      <span>${itemText || "-"}</span>
+    </div>
+
+    <div class="row">
+      <span>Total</span>
+      <span>${rupiah(total)}</span>
+    </div>
+
+    <div class="row">
+      <span>DP</span>
+      <span>${rupiah(dp)}</span>
+    </div>
+
+    <div class="row">
+      <span>Sudah dibayar</span>
+      <span>${rupiah(paid)}</span>
+    </div>
+
+    <div class="row">
+      <span>Sisa pembayaran</span>
+      <span>${rupiah(remaining)}</span>
+    </div>
+
+    <div class="row">
+      <span>Metode pelunasan</span>
+      <span>${esc(balanceMethod || "-")}</span>
+    </div>
+
+    <div class="row">
+      <span>Catatan</span>
+      <span>${esc(note || "-")}</span>
+    </div>
+
+    <div class="actions">
+
+      <button class="green"
+        onclick="updateOrder('${esc(invoice)}','confirm_dp')">
+        KONFIRMASI DP
+      </button>
+
+      <button class="primary"
+        onclick="updateOrder('${esc(invoice)}','enable_balance')">
+        BUKA PELUNASAN
+      </button>
+
+      <button class="orange"
+        onclick="chooseMethod('${esc(invoice)}')">
+        METODE PELUNASAN
+      </button>
+
+      <button class="red"
+        onclick="updateOrder('${esc(invoice)}','mark_paid')">
+        TANDAI LUNAS
+      </button>
+
+      <button class="gray"
+        onclick="updateOrder('${esc(invoice)}','disable_balance')">
+        TUTUP PELUNASAN
+      </button>
+
+    </div>
+  </div>`;
+}
+
+async function updateOrder(invoice,command,method=""){
+  if(!confirm("Jalankan tindakan " + command + " untuk " + invoice + "?")){
+    return;
+  }
+
+  try{
+    const data = await api({
+      action:"ownerUpdateOrder",
+      key:OWNER_KEY,
+      invoiceNo:invoice,
+      command:command,
+      method:method
+    });
+
+    if(!success(data)){
+      alert(data.pesan || data.message || "Tindakan gagal.");
+      return;
+    }
+
+    alert(data.pesan || data.message || "Berhasil diperbarui.");
+    loadOrders();
+
+  }catch(error){
+    alert(error.message);
+  }
+}
+
+function chooseMethod(invoice){
+  const method = prompt(
+    "Masukkan metode pelunasan (Transfer / COD):"
+  );
+
+  if(!method) return;
+
+  updateOrder(invoice,"set_balance_method",method);
+}
+
+// Cek sesi sebelumnya
+if(OWNER_KEY){
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("dashboard").classList.remove("hidden");
+  loadOrders();
+}
+</script>
+
+</body>
+  </html>
