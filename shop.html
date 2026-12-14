@@ -149,7 +149,7 @@ footer p{color:#aaa;margin-top:10px;font-size:12px}
 <div class="payment-options">
 <label class="payment-choice">
 <input type="radio" name="paymentMethod" value="dp" checked onchange="updatePaymentPreview()">
-<span>DP 50%</span>
+<span>DP Rp75.000</span>
 </label>
 <label class="payment-choice">
 <input type="radio" name="paymentMethod" value="full" onchange="updatePaymentPreview()">
@@ -480,7 +480,7 @@ function openCheckout(){
 function getPaymentDetails(){
  const method=document.querySelector('input[name="paymentMethod"]:checked')?.value||"dp";
  const total=getCartTotal();
- const firstPayment=method==="full"?total:Math.ceil(total/2);
+ const firstPayment=method==="full"?total:Math.min(75000,total);
  return {method,total,firstPayment,remaining:total-firstPayment};
 }
 
@@ -572,7 +572,7 @@ function showInvoice(data,name,phone,address,note){
   :"MENUNGGU VERIFIKASI PEMBAYARAN";
 
  let message="THE.PHAPHYSCONNECTION\n";
- message+="KODE ORDER: "+data.orderCode+"\n\n";
+ message+="INVOICE: "+(data.invoiceNo||data.orderCode)+"\n\n";
  message+="Nama: "+name+"\n";
  message+="WhatsApp: "+phone+"\n";
  message+="Alamat: "+address+"\n\n";
@@ -591,12 +591,12 @@ function showInvoice(data,name,phone,address,note){
  message+="Sisa: "+formatRupiah(data.remaining)+"\n";
  message+="Status: "+status+"\n";
  message+="Catatan: "+(note||"-")+"\n";
- message+="Link order: "+data.orderUrl;
+ message+="Status: "+status;
 
  currentInvoice=message;
 
  document.getElementById("invoiceContent").innerHTML=`
-  <h2>ORDER CONFIRMED</h2>
+  <h2>INVOICE PESANAN</h2>
   <p>Kode pesanan:</p>
   <h2>${escapeHTML(data.orderCode)}</h2>
 
