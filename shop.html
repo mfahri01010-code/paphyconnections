@@ -426,49 +426,46 @@ header button:hover {
 
 .hero {
     position: relative;
+    isolation: isolate;
     overflow: hidden;
+    width: 100%;
+    min-height: clamp(250px, 43vw, 430px);
     padding: clamp(76px, 12vw, 135px) 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
     text-align: center;
-    background:
-        radial-gradient(ellipse at 50% 120%, rgba(255,255,255,.13), transparent 55%),
-        linear-gradient(135deg, #080808 0%, #202020 52%, #101010 100%);
+    color: #fff;
+    background-color: #171717;
+    background-image:
+        linear-gradient(90deg, rgba(0,0,0,.66), rgba(0,0,0,.48)),
+        var(--hero-image, linear-gradient(135deg, #080808 0%, #292929 52%, #101010 100%));
+    background-size: cover;
+    background-position: center 42%;
 }
 
 .hero::before,
-.hero::after {
-    content: "";
-    position: absolute;
-    width: 190px;
-    height: 190px;
-    border: 1px solid rgba(255,255,255,.09);
-    transform: rotate(45deg);
-    pointer-events: none;
-}
-
-.hero::before {
-    top: -125px;
-    left: 8%;
-}
-
-.hero::after {
-    right: 8%;
-    bottom: -145px;
-}
+.hero::after { display: none; }
 
 .hero h1 {
     position: relative;
+    z-index: 1;
     font-size: clamp(28px, 5vw, 48px);
     font-weight: 800;
     letter-spacing: clamp(3px, .8vw, 7px);
+    text-shadow: 0 2px 18px rgba(0,0,0,.3);
 }
 
 .hero p {
     position: relative;
+    z-index: 1;
     margin-top: 16px;
     font-size: 12px;
     letter-spacing: 2px;
     text-transform: uppercase;
-    color: #c7c7c7;
+    color: #f0f0f0;
+    text-shadow: 0 2px 12px rgba(0,0,0,.5);
 }
 
 .container {
@@ -834,6 +831,27 @@ footer p {
 }
 @media(max-width:360px) { .site-header .logo { font-size:10px; } .icon-button { width:32px;height:32px; } .catalog-count-label { display:none; } }
 
+
+/* FULL-BLEED LAYOUT */
+html, body {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+}
+body { margin: 0; }
+.site-header, .hero, main.container, footer {
+    width: 100%;
+    max-width: 100%;
+}
+main.container {
+    margin-left: auto;
+    margin-right: auto;
+}
+@media (max-width: 600px) {
+    .hero { min-height: 290px; padding: 78px 16px; }
+    main.container { padding-left: 16px; padding-right: 16px; }
+}
+
 </style>
 </head>
 
@@ -904,10 +922,9 @@ footer p {
 
     <div class="catalog-heading" id="catalog">
         <div>
-            <span class="eyebrow">PHAPHY CONNECTION / Halaman 1</span>
-            <h2 class="section-title">Collection ThePhaphyconnections.</h2>
+            <span class="eyebrow">PHAPHY CONNECTION / DROP 001</span>
+            <h2 class="section-title">THE EVERYDAY EDIT</h2>
         </div>
-        <span class="catalog-count-label">WEAR YOUR IDENTITY</span>
     </div>
 
     <div class="toolbar">
@@ -976,7 +993,7 @@ footer p {
     <div class="modal-content">
 
         <button class="close"
-            onclick="closeModal('cartModal')">—</button>
+            onclick="closeModal('cartModal')">Ã—</button>
 
         <h2>KERANJANG</h2>
 
@@ -1001,7 +1018,7 @@ footer p {
     <div class="modal-content">
 
         <button class="close"
-            onclick="closeModal('checkoutModal')">—</button>
+            onclick="closeModal('checkoutModal')">Ã—</button>
 
         <h2>CHECKOUT</h2>
 
@@ -1032,7 +1049,7 @@ footer p {
     <div class="modal-content">
 
         <button class="close"
-            onclick="closeModal('invoiceModal')">—</button>
+            onclick="closeModal('invoiceModal')">Ã—</button>
 
         <div id="invoiceContent"></div>
 
@@ -1499,6 +1516,14 @@ function loadProducts() {
         }
 
         products = groupProducts(data.products);
+
+        const heroProduct = products.find(product => product.image);
+        if (heroProduct) {
+            document.querySelector(".hero").style.setProperty(
+                "--hero-image",
+                `url("${String(heroProduct.image).replace(/"/g, "%22")}")`
+            );
+        }
 
         renderCategories();
 
