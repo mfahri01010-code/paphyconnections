@@ -852,6 +852,21 @@ main.container {
     main.container { padding-left: 16px; padding-right: 16px; }
 }
 
+
+/* PAYMENT / DP */
+.payment-heading { margin-top: 22px !important; }
+.payment-options { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.modal-content .payment-choice { display:flex; align-items:flex-start; gap:9px; margin:0; padding:13px 11px; border:1px solid #ddd; cursor:pointer; min-width:0; }
+.modal-content .payment-choice:has(input:checked) { border:2px solid #111; padding:12px 10px; background:#f7f7f4; }
+.modal-content .payment-choice input { width:auto; margin:2px 0 0; accent-color:#111; }
+.payment-choice span { display:block; }
+.payment-choice strong { display:block; font-size:13px; }
+.payment-choice small { display:block; color:#777; font-size:11px; line-height:1.4; margin-top:5px; font-weight:normal; }
+.payment-preview { background:#f4f4f1; padding:13px; margin-top:12px; font-size:13px; line-height:1.8; }
+.payment-preview .payment-line { display:flex; justify-content:space-between; gap:12px; }
+.payment-preview .payment-due { border-top:1px solid #ddd; margin-top:7px; padding-top:7px; font-weight:bold; }
+@media(max-width:380px){ .payment-options{grid-template-columns:1fr;} }
+
 </style>
 </head>
 
@@ -922,8 +937,8 @@ main.container {
 
     <div class="catalog-heading" id="catalog">
         <div>
-            <span class="eyebrow">PHAPHYS CONNECTION / Halaman 1</span>
-            <h2 class="section-title">Collection Thephaphysconnection</h2>
+            <span class="eyebrow">PHAPHY CONNECTION / Halaman 1</span>
+            <h2 class="section-title">Collection Thephapysconnection</h2>
         </div>
     </div>
 
@@ -932,7 +947,7 @@ main.container {
             <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
             <input type="search" id="searchInput" placeholder="Cari produk..." oninput="renderProducts()">
         </label>
-        <div class="category-pill">T-SHIRT <span></span></div>
+        <div class="category-pill">T-SHIRT <span>01</span></div>
     </div>
 
     <div class="product-grid" id="productGrid">
@@ -1018,7 +1033,7 @@ main.container {
     <div class="modal-content">
 
         <button class="close"
-            onclick="closeModal('checkoutModal')">-</button>
+            onclick="closeModal('checkoutModal')">Ã—</button>
 
         <h2>CHECKOUT</h2>
 
@@ -1033,6 +1048,19 @@ main.container {
 
         <label>Catatan</label>
         <input id="customerNote" placeholder="Catatan tambahan">
+
+        <label class="payment-heading">Metode pembayaran</label>
+        <div class="payment-options">
+            <label class="payment-choice">
+                <input type="radio" name="paymentMethod" value="dp" checked onchange="updatePaymentPreview()">
+                <span><strong>DP 50%</strong><small>Bayar setengah terlebih dahulu</small></span>
+            </label>
+            <label class="payment-choice">
+                <input type="radio" name="paymentMethod" value="full" onchange="updatePaymentPreview()">
+                <span><strong>Bayar penuh</strong><small>Bayar 100% sekaligus</small></span>
+            </label>
+        </div>
+        <div class="payment-preview" id="paymentPreview"></div>
 
         <button class="main-btn" onclick="createInvoice()">
             BUAT PESANAN
@@ -1049,7 +1077,7 @@ main.container {
     <div class="modal-content">
 
         <button class="close"
-            onclick="closeModal('invoiceModal')">-</button>
+            onclick="closeModal('invoiceModal')">Ã—</button>
 
         <div id="invoiceContent"></div>
 
@@ -2045,12 +2073,38 @@ function openCheckout() {
     document.getElementById("checkoutModal").style.display =
         "block";
 
+    updatePaymentPreview();
+
 }
 
 
 /* =================================
    INVOICE
 ================================= */
+
+function getCartTotal() {
+    return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
+}
+
+function getPaymentDetails() {
+    const method = document.querySelector('input[name="paymentMethod"]:checked')?.value || "dp";
+    const total = getCartTotal();
+    const firstPayment = method === "full" ? total : Math.ceil(total / 2);
+    const remaining = total - firstPayment;
+    return { method, total, firstPayment, remaining };
+}
+
+function updatePaymentPreview() {
+    const box = document.getElementById("paymentPreview");
+    if (!box) return;
+    const payment = getPaymentDetails();
+    box.innerHTML = `
+        <div class="payment-line"><span>Total pesanan</span><strong>${formatRupiah(payment.total)}</strong></div>
+        <div class="payment-line"><span>Bayar sekarang</span><strong>${formatRupiah(payment.firstPayment)}</strong></div>
+        <div class="payment-line payment-due"><span>Sisa pelunasan</span><strong>${formatRupiah(payment.remaining)}</strong></div>
+        <div style="font-size:11px;color:#777;margin-top:8px">${payment.method === "dp" ? "Status awal: MENUNGGU PEMBAYARAN DP" : "Status awal: MENUNGGU PEMBAYARAN PENUH"}</div>
+    `;
+}
 
 function createInvoice() {
 
@@ -2076,11 +2130,8 @@ function createInvoice() {
 
     const invoiceNumber = "PHC-" + Date.now();
 
-    const total = cart.reduce((sum, item) => {
-
-        return sum + item.price * item.quantity;
-
-    }, 0);
+    const payment = getPaymentDetails();
+    const total = payment.total;
 
     let message = "THE.PHAPHYSCONNECTION\n";
 
@@ -2108,7 +2159,11 @@ function createInvoice() {
 
     });
 
-    message += "TOTAL: " + formatRupiah(total) + "\n";
+    message += "TOTAL PESANAN: " + formatRupiah(total) + "\n";
+    message += "METODE PEMBAYARAN: " + (payment.method === "dp" ? "DP 50%" : "BAYAR PENUH") + "\n";
+    message += "BAYAR SEKARANG: " + formatRupiah(payment.firstPayment) + "\n";
+    message += "SISA PELUNASAN: " + formatRupiah(payment.remaining) + "\n";
+    message += "STATUS: " + (payment.method === "dp" ? "MENUNGGU PEMBAYARAN DP" : "MENUNGGU PEMBAYARAN PENUH") + "\n";
 
     message += "Catatan: " + (note || "-") + "\n";
 
@@ -2146,7 +2201,13 @@ function createInvoice() {
 
         <hr style="margin:15px 0">
 
-        <h3>Total: ${formatRupiah(total)}</h3>
+        <hr style="margin:15px 0">
+        <h3>Total pesanan: ${formatRupiah(total)}</h3>
+        <p><strong>Metode:</strong> ${payment.method === "dp" ? "DP 50%" : "Bayar penuh"}</p>
+        <p><strong>Bayar sekarang:</strong> ${formatRupiah(payment.firstPayment)}</p>
+        <p><strong>Sisa pelunasan:</strong> ${formatRupiah(payment.remaining)}</p>
+        <p><strong>Status:</strong> ${payment.method === "dp" ? "MENUNGGU PEMBAYARAN DP" : "MENUNGGU PEMBAYARAN PENUH"}</p>
+        <p style="font-size:12px;color:#777">Pembayaran dianggap diterima setelah admin memeriksa bukti transfer.</p>
 
     `;
 
