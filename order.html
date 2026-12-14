@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Verification | THE.PHAPHYSCONNECTION</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4f1;color:#111;font-family:Arial,sans-serif;padding:24px}.card{max-width:520px;margin:35px auto;background:#fff;padding:28px;border:1px solid #e5e5e1;box-shadow:0 12px 35px #0000000d}.brand{font-size:11px;letter-spacing:2px;color:#888}.title{font-size:24px;letter-spacing:1px;margin:14px 0}.status{display:inline-block;padding:9px 12px;background:#fff3d6;color:#9a6800;font-size:11px;font-weight:bold;letter-spacing:1px}.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #eee;padding:13px 0;font-size:13px}.row span:first-child{color:#777}.items{font-size:13px;line-height:1.8;padding:10px 0}.muted{color:#777;font-size:12px;line-height:1.7}.code{font-weight:bold;overflow-wrap:anywhere}.error{color:#b42318}.btn{display:block;text-align:center;padding:14px;background:#111;color:#fff;text-decoration:none;font-size:11px;letter-spacing:1px;margin-top:20px}
+</style></head>
+<body><main class="card">
+<div class="brand">THE.PHAPHYSCONNECTION</div><h1 class="title">ORDER VERIFICATION</h1>
+<div id="content"><p class="muted">Memeriksa kode pesanan...</p></div>
+<a class="btn" href="/index.html">KEMBALI KE WEBSITE</a>
+</main>
+<script>
+const API_URL="https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
+const code=new URLSearchParams(location.search).get("code");
+const box=document.getElementById("content");
+function jsonp(url){return new Promise((resolve,reject)=>{const cb="orderView_"+Date.now();const s=document.createElement("script");const t=setTimeout(()=>{delete window[cb];s.remove();reject(Error("Waktu koneksi habis."));},18000);window[cb]=d=>{clearTimeout(t);delete window[cb];s.remove();resolve(d)};s.onerror=()=>{clearTimeout(t);delete window[cb];s.remove();reject(Error("Tidak dapat terhubung ke server."))};s.src=url+"&callback="+cb;document.body.appendChild(s)})}
+(async()=>{if(!code){box.innerHTML='<p class="error">Kode pesanan tidak ditemukan.</p>';return}try{const d=await jsonp(API_URL+"?action=getOrder&code="+encodeURIComponent(code));if(!d||!d.success||!d.order){box.innerHTML='<p class="error">Pesanan tidak ditemukan atau kode tidak valid.</p>';return}const o=d.order;box.innerHTML=`<div class="status">${String(o.paymentStatus||"ORDER DITERIMA").toUpperCase()}</div><div class="row"><span>Kode pesanan</span><strong class="code">${o.code}</strong></div><div class="row"><span>Tanggal</span><strong>${o.createdAt||"-"}</strong></div><div class="items"><strong>Ringkasan pesanan</strong><br>${(o.items||[]).map(i=>`${i.name} (${i.color||"-"} / ${i.size||"-"}) × ${i.quantity}`).join("<br>")}</div><div class="row"><span>Total</span><strong>${Number(o.total||0).toLocaleString("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0})}</strong></div><div class="row"><span>Metode</span><strong>${o.paymentMethod==="dp"?"DP 50%":"Bayar penuh"}</strong></div><div class="row"><span>Bayar awal</span><strong>${Number(o.firstPayment||0).toLocaleString("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0})}</strong></div><div class="row"><span>Sisa</span><strong>${Number(o.remaining||0).toLocaleString("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0})}</strong></div><p class="muted">Halaman ini menampilkan status pesanan dari database toko. Status pembayaran baru berubah setelah admin melakukan pemeriksaan.</p>`}catch(e){box.innerHTML='<p class="error">'+e.message+'</p>'}})();
+</script></body></html>
