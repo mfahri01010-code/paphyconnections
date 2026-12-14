@@ -2,122 +2,98 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Admin | THE.PHAPHYSCONNECTION</title>
-
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  padding: 25px;
-  background: #111;
-  color: white;
-  font-family: Arial, sans-serif;
-}
-
-.container {
-  max-width: 450px;
-  margin: 40px auto;
-  background: #1d1d1d;
-  padding: 25px;
-  border-radius: 12px;
-}
-
-h2 {
-  margin-top: 0;
-  letter-spacing: 2px;
-}
-
-label {
-  display: block;
-  margin-top: 18px;
-  font-size: 14px;
-}
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin-top: 8px;
-  border: 1px solid #444;
-  background: #292929;
-  color: white;
-  border-radius: 6px;
-}
-
-button {
-  width: 100%;
-  padding: 14px;
-  margin-top: 22px;
-  background: white;
-  color: black;
-  border: none;
-  border-radius: 6px;
-  font-weight: bold;
-}
-
-#result {
-  display: none;
-  margin-top: 25px;
-  padding: 15px;
-  background: #292929;
-  border-radius: 8px;
-  overflow-wrap: anywhere;
-}
-
-#qr {
-  width: 200px;
-  display: block;
-  margin: 20px auto;
-}
+*{box-sizing:border-box}body{margin:0;padding:18px;background:#101010;color:#fff;font-family:Arial,sans-serif}
+.wrap{max-width:900px;margin:25px auto;background:#1c1c1c;padding:22px;border-radius:12px}
+h1{font-size:20px;letter-spacing:2px}p,small{color:#aaa}
+input,textarea{width:100%;padding:12px;margin:6px 0 13px;background:#292929;color:#fff;border:1px solid #444;border-radius:6px}
+button{padding:12px 15px;border:0;background:#fff;color:#111;font-weight:bold;cursor:pointer;border-radius:5px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.product{padding:13px;border:1px solid #444;margin-top:10px;border-radius:7px;overflow-wrap:anywhere}
+.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{padding:8px 10px}
+#dashboard{display:none}.muted{font-size:12px;color:#aaa}
+@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{margin:5px auto;padding:16px}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-<h2>PRODUCT ADMIN</h2>
-<p>THE.PHAPHYSCONNECTION</p>
-
-<form id="productForm">
-
-<label>Nama Produk</label>
-<input
-  type="text"
-  id="product"
-  placeholder="Contoh: Oversized T-Shirt"
-  required
->
-
-<label>Varian Produk</label>
-<input
-  type="text"
-  id="variant"
-  placeholder="Contoh: Black / XL"
-  required
->
-
-<button type="submit">BUAT PRODUK</button>
-
-</form>
-
-<div id="result"></div>
-
+<div class="wrap">
+<h1>THE.PHAPHYSCONNECTION / ADMIN</h1>
+<section id="login">
+<p>Masukkan kunci admin untuk mengelola produk.</p>
+<input id="adminKey" type="password" placeholder="ADMIN KEY">
+<button onclick="login()">MASUK</button>
+</section>
+<section id="dashboard">
+<h2>Tambah / Edit Produk</h2>
+<input id="code" type="hidden">
+<div class="grid">
+<div><label>Nama produk</label><input id="product" placeholder="Nama produk"></div>
+<div><label>Varian</label><input id="variant" placeholder="Contoh: Black / XL"></div>
+<div><label>Harga (angka)</label><input id="price" type="number" min="0" placeholder="155000"></div>
+<div><label>Kategori</label><input id="category" value="T-SHIRT"></div>
+<div><label>URL gambar</label><input id="image" placeholder="https://..."></div>
+<div><label>Warna (pisahkan koma)</label><input id="colors" placeholder="Black, White"></div>
+<div><label>Ukuran (pisahkan koma)</label><input id="sizes" placeholder="S, M, L, XL"></div>
 </div>
-
+<label>Deskripsi</label><textarea id="description" rows="3"></textarea>
+<button onclick="saveProduct()">SIMPAN PRODUK</button>
+<button onclick="resetForm()" style="background:#555;color:white">RESET</button>
+<hr style="border-color:#444;margin:25px 0">
+<h2>Daftar Produk</h2>
+<button onclick="loadProducts()">REFRESH</button>
+<div id="products">Memuat...</div>
+</section>
+<p id="message" class="muted"></p>
+</div>
 <script>
-document.getElementById("productForm")
-.addEventListener("submit", function(e) {
-
-  e.preventDefault();
-
-  alert("Tampilan admin berhasil dibuat. Penghubung database belum dipasang.");
-
-});
+const API_URL="https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
+let key="";
+function request(params,done){
+ const cb="cb_"+Date.now()+"_"+Math.floor(Math.random()*9999),s=document.createElement("script");
+ window[cb]=d=>{delete window[cb];s.remove();done(d)};
+ s.onerror=()=>{delete window[cb];s.remove();done({success:false,message:"Koneksi gagal"})};
+ s.src=API_URL+"?"+new URLSearchParams({...params,callback:cb});document.body.appendChild(s);
+}
+function msg(t){document.getElementById("message").textContent=t}
+function login(){
+ key=document.getElementById("adminKey").value;
+ request({action:"adminLogin",adminKey:key},r=>{
+  if(!r.success){msg(r.message||"Login gagal");return}
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";loadProducts();
+ });
+}
+function val(id){return document.getElementById(id).value.trim()}
+function saveProduct(){
+ const data={adminKey:key,action:val("code")?"update":"create",code:val("code"),product:val("product"),variant:val("variant"),price:val("price"),category:val("category"),image:val("image"),colors:val("colors"),sizes:val("sizes"),description:val("description")};
+ if(!data.product||data.price===""){msg("Nama dan harga wajib diisi.");return}
+ request(data,r=>{msg(r.message||"Selesai");if(r.success){resetForm();loadProducts()}});
+}
+function loadProducts(){
+ request({action:"adminProducts",adminKey:key},r=>{
+  const box=document.getElementById("products");
+  if(!r.success){box.textContent=r.message;return}
+  box.innerHTML="";
+  (r.products||[]).forEach(p=>{
+   const el=document.createElement("div");el.className="product";
+   const title=document.createElement("strong");title.textContent=p.product+" / "+p.code;
+   const info=document.createElement("p");info.textContent="Rp "+Number(p.price).toLocaleString("id-ID")+" | "+p.status;
+   const actions=document.createElement("div");actions.className="actions";
+   const edit=document.createElement("button");edit.textContent="EDIT";edit.onclick=()=>editProduct(p);
+   const toggle=document.createElement("button");toggle.textContent=p.status==="Active"?"NONAKTIFKAN":"AKTIFKAN";toggle.onclick=()=>statusProduct(p.code,p.status==="Active"?"deactivate":"activate");
+   const del=document.createElement("button");del.textContent="HAPUS";del.onclick=()=>deleteProduct(p.code);
+   actions.append(edit,toggle,del);el.append(title,info,actions);box.append(el);
+  });
+ });
+}
+function editProduct(p){
+ ["code","product","variant","price","category","image","colors","sizes","description"].forEach(k=>document.getElementById(k).value=p[k]||"");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+function resetForm(){["code","product","variant","price","image","colors","sizes","description"].forEach(k=>document.getElementById(k).value="");document.getElementById("category").value="T-SHIRT"}
+function statusProduct(code,action){request({action,code,adminKey:key},r=>{msg(r.message);loadProducts()})}
+function deleteProduct(code){if(!confirm("Hapus produk ini?"))return;request({action:"delete",code,adminKey:key},r=>{msg(r.message);loadProducts()})}
 </script>
-
 </body>
 </html>
