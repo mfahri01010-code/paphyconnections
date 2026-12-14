@@ -2,98 +2,441 @@
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin | THE.PHAPHYSCONNECTION</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THE.PHAPHYSCONNECTION ADMIN</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;padding:18px;background:#101010;color:#fff;font-family:Arial,sans-serif}
-.wrap{max-width:900px;margin:25px auto;background:#1c1c1c;padding:22px;border-radius:12px}
-h1{font-size:20px;letter-spacing:2px}p,small{color:#aaa}
-input,textarea{width:100%;padding:12px;margin:6px 0 13px;background:#292929;color:#fff;border:1px solid #444;border-radius:6px}
-button{padding:12px 15px;border:0;background:#fff;color:#111;font-weight:bold;cursor:pointer;border-radius:5px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.product{padding:13px;border:1px solid #444;margin-top:10px;border-radius:7px;overflow-wrap:anywhere}
-.actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}.actions button{padding:8px 10px}
-#dashboard{display:none}.muted{font-size:12px;color:#aaa}
-@media(max-width:600px){.grid{grid-template-columns:1fr}.wrap{margin:5px auto;padding:16px}}
+*{box-sizing:border-box}
+body{
+ margin:0;padding:20px;background:#101010;color:white;
+ font-family:Arial,sans-serif
+}
+.wrap{max-width:1000px;margin:auto}
+header{padding:20px 0;border-bottom:1px solid #333;margin-bottom:25px}
+header h1{font-size:21px;letter-spacing:2px}
+header p{color:#888;font-size:12px}
+.card{
+ background:#191919;border:1px solid #303030;
+ padding:20px;border-radius:12px;margin-bottom:20px
+}
+h2{font-size:17px;margin-top:0}
+input,textarea{
+ width:100%;padding:13px;margin:7px 0 15px;
+ background:#252525;border:1px solid #444;
+ border-radius:7px;color:white;outline:none
+}
+label{font-size:12px;color:#aaa}
+button{
+ border:0;padding:12px 16px;border-radius:7px;
+ background:white;color:#111;font-weight:bold;
+ cursor:pointer
+}
+button:disabled{opacity:.5}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.product{
+ background:#202020;border:1px solid #383838;
+ padding:15px;border-radius:9px;margin-top:12px
+}
+.product strong{font-size:14px}
+.product p{font-size:12px;color:#aaa;line-height:1.6}
+.actions{display:flex;gap:7px;flex-wrap:wrap}
+.actions button{font-size:11px;padding:9px 12px}
+.gray{background:#444;color:white}
+.red{background:#8d2929;color:white}
+.green{background:#286b43;color:white}
+#dashboard{display:none}
+#message{font-size:13px;color:#bbb;white-space:pre-wrap}
+.badge{
+ display:inline-block;padding:5px 9px;border-radius:20px;
+ background:#333;font-size:10px;margin-top:5px
+}
+@media(max-width:600px){
+ body{padding:12px}
+ .grid{grid-template-columns:1fr}
+ .card{padding:15px}
+}
 </style>
 </head>
+
 <body>
 <div class="wrap">
-<h1>THE.PHAPHYSCONNECTION / ADMIN</h1>
-<section id="login">
-<p>Masukkan kunci admin untuk mengelola produk.</p>
+
+<header>
+<h1>THE.PHAPHYSCONNECTION</h1>
+<p>PRODUCT MANAGEMENT SYSTEM / ADMIN V12</p>
+</header>
+
+<section class="card" id="login">
+<h2>ADMIN LOGIN</h2>
+<p style="color:#888;font-size:12px">
+Masukkan ADMIN KEY untuk mengakses dashboard.
+</p>
 <input id="adminKey" type="password" placeholder="ADMIN KEY">
-<button onclick="login()">MASUK</button>
+<button onclick="login()" id="loginBtn">MASUK DASHBOARD</button>
 </section>
+
 <section id="dashboard">
-<h2>Tambah / Edit Produk</h2>
+
+<div class="card">
+<h2 id="formTitle">TAMBAH PRODUK</h2>
+
 <input id="code" type="hidden">
+
 <div class="grid">
-<div><label>Nama produk</label><input id="product" placeholder="Nama produk"></div>
-<div><label>Varian</label><input id="variant" placeholder="Contoh: Black / XL"></div>
-<div><label>Harga (angka)</label><input id="price" type="number" min="0" placeholder="155000"></div>
-<div><label>Kategori</label><input id="category" value="T-SHIRT"></div>
-<div><label>URL gambar</label><input id="image" placeholder="https://..."></div>
-<div><label>Warna (pisahkan koma)</label><input id="colors" placeholder="Black, White"></div>
-<div><label>Ukuran (pisahkan koma)</label><input id="sizes" placeholder="S, M, L, XL"></div>
+
+<div>
+<label>NAMA PRODUK</label>
+<input id="product" placeholder="Nama produk">
 </div>
-<label>Deskripsi</label><textarea id="description" rows="3"></textarea>
-<button onclick="saveProduct()">SIMPAN PRODUK</button>
-<button onclick="resetForm()" style="background:#555;color:white">RESET</button>
-<hr style="border-color:#444;margin:25px 0">
-<h2>Daftar Produk</h2>
-<button onclick="loadProducts()">REFRESH</button>
-<div id="products">Memuat...</div>
+
+<div>
+<label>VARIAN</label>
+<input id="variant" placeholder="Contoh: Black / XL">
+</div>
+
+<div>
+<label>HARGA</label>
+<input id="price" type="number" min="0" placeholder="155000">
+</div>
+
+<div>
+<label>KATEGORI</label>
+<input id="category" placeholder="T-SHIRT">
+</div>
+
+<div>
+<label>URL GAMBAR</label>
+<input id="image" placeholder="https://...">
+</div>
+
+<div>
+<label>WARNA</label>
+<input id="colors" placeholder="Black, White">
+</div>
+
+<div>
+<label>UKURAN</label>
+<input id="sizes" placeholder="S, M, L, XL">
+</div>
+
+<div>
+<label>URL GAMBAR PER WARNA</label>
+<textarea id="colorImages" rows="2"
+placeholder="Masukkan data gambar warna jika tersedia"></textarea>
+</div>
+
+</div>
+
+<label>DESKRIPSI PRODUK</label>
+<textarea id="description" rows="4"></textarea>
+
+<button onclick="saveProduct()" id="saveBtn">
+SIMPAN PRODUK
+</button>
+
+<button class="gray" onclick="resetForm()">RESET</button>
+</div>
+
+<div class="card">
+<h2>DAFTAR PRODUK</h2>
+<button onclick="loadProducts()" class="gray">REFRESH PRODUK</button>
+<div id="products">Memuat produk...</div>
+</div>
+
 </section>
-<p id="message" class="muted"></p>
+
+<p id="message"></p>
+
 </div>
+
 <script>
-const API_URL="https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
-let key="";
-function request(params,done){
- const cb="cb_"+Date.now()+"_"+Math.floor(Math.random()*9999),s=document.createElement("script");
- window[cb]=d=>{delete window[cb];s.remove();done(d)};
- s.onerror=()=>{delete window[cb];s.remove();done({success:false,message:"Koneksi gagal"})};
- s.src=API_URL+"?"+new URLSearchParams({...params,callback:cb});document.body.appendChild(s);
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
+
+let key = "";
+let productList = [];
+
+function msg(text){
+ document.getElementById("message").textContent = text || "";
 }
-function msg(t){document.getElementById("message").textContent=t}
-function login(){
- key=document.getElementById("adminKey").value;
- request({action:"adminLogin",adminKey:key},r=>{
-  if(!r.success){msg(r.message||"Login gagal");return}
-  document.getElementById("login").style.display="none";
-  document.getElementById("dashboard").style.display="block";loadProducts();
- });
+
+function success(r){
+ return r && (r.success === true || r.sukses === true);
 }
-function val(id){return document.getElementById(id).value.trim()}
-function saveProduct(){
- const data={adminKey:key,action:val("code")?"update":"create",code:val("code"),product:val("product"),variant:val("variant"),price:val("price"),category:val("category"),image:val("image"),colors:val("colors"),sizes:val("sizes"),description:val("description")};
- if(!data.product||data.price===""){msg("Nama dan harga wajib diisi.");return}
- request(data,r=>{msg(r.message||"Selesai");if(r.success){resetForm();loadProducts()}});
-}
-function loadProducts(){
- request({action:"adminProducts",adminKey:key},r=>{
-  const box=document.getElementById("products");
-  if(!r.success){box.textContent=r.message;return}
-  box.innerHTML="";
-  (r.products||[]).forEach(p=>{
-   const el=document.createElement("div");el.className="product";
-   const title=document.createElement("strong");title.textContent=p.product+" / "+p.code;
-   const info=document.createElement("p");info.textContent="Rp "+Number(p.price).toLocaleString("id-ID")+" | "+p.status;
-   const actions=document.createElement("div");actions.className="actions";
-   const edit=document.createElement("button");edit.textContent="EDIT";edit.onclick=()=>editProduct(p);
-   const toggle=document.createElement("button");toggle.textContent=p.status==="Active"?"NONAKTIFKAN":"AKTIFKAN";toggle.onclick=()=>statusProduct(p.code,p.status==="Active"?"deactivate":"activate");
-   const del=document.createElement("button");del.textContent="HAPUS";del.onclick=()=>deleteProduct(p.code);
-   actions.append(edit,toggle,del);el.append(title,info,actions);box.append(el);
+
+function request(params, callback){
+ const cb = "adminCB_" + Date.now() + "_" +
+ Math.floor(Math.random()*99999);
+
+ const script = document.createElement("script");
+
+ let finished = false;
+
+ const timer = setTimeout(()=>{
+  if(finished)return;
+  finished=true;
+  delete window[cb];
+  script.remove();
+  callback({
+   success:false,
+   message:"Waktu koneksi habis. Coba refresh."
   });
+ },20000);
+
+ window[cb] = function(data){
+  if(finished)return;
+  finished=true;
+  clearTimeout(timer);
+  delete window[cb];
+  script.remove();
+  callback(data);
+ };
+
+ script.onerror = function(){
+  if(finished)return;
+  finished=true;
+  clearTimeout(timer);
+  delete window[cb];
+  script.remove();
+  callback({
+   success:false,
+   message:"Koneksi ke server gagal."
+  });
+ };
+
+ script.src = API_URL + "?" +
+ new URLSearchParams({
+  ...params,
+  callback:cb,
+  _:Date.now()
+ }).toString();
+
+ document.body.appendChild(script);
+}
+
+function login(){
+ const btn=document.getElementById("loginBtn");
+ key=document.getElementById("adminKey").value.trim();
+
+ if(!key){
+  msg("ADMIN KEY wajib diisi.");
+  return;
+ }
+
+ btn.disabled=true;
+ msg("Memeriksa akses admin...");
+
+ request({
+  action:"adminLogin",
+  adminKey:key
+ },r=>{
+
+  btn.disabled=false;
+
+  if(!success(r)){
+   msg(r.message || r.pesan || "Login gagal.");
+   return;
+  }
+
+  document.getElementById("login").style.display="none";
+  document.getElementById("dashboard").style.display="block";
+
+  msg("Login berhasil.");
+  loadProducts();
  });
 }
+
+function val(id){
+ return document.getElementById(id).value.trim();
+}
+
+function saveProduct(){
+
+ const data={
+  adminKey:key,
+  action:val("code") ? "update" : "create",
+  code:val("code"),
+  product:val("product"),
+  variant:val("variant"),
+  price:val("price"),
+  category:val("category"),
+  image:val("image"),
+  colors:val("colors"),
+  sizes:val("sizes"),
+  colorImages:val("colorImages"),
+  description:val("description")
+ };
+
+ if(!data.product || !data.price){
+  msg("Nama produk dan harga wajib diisi.");
+  return;
+ }
+
+ const btn=document.getElementById("saveBtn");
+ btn.disabled=true;
+ msg("Menyimpan produk...");
+
+ request(data,r=>{
+  btn.disabled=false;
+
+  if(!success(r)){
+   msg(r.message || r.pesan || "Gagal menyimpan produk.");
+   return;
+  }
+
+  msg(r.message || r.pesan || "Produk berhasil disimpan.");
+
+  resetForm();
+  loadProducts();
+ });
+}
+
+function loadProducts(){
+
+ const box=document.getElementById("products");
+ box.textContent="Mengambil data produk...";
+
+ request({
+  action:"adminProducts",
+  adminKey:key
+ },r=>{
+
+  if(!success(r)){
+   box.textContent=r.message || r.pesan || "Gagal mengambil produk.";
+   return;
+  }
+
+  productList=r.products || r.data || [];
+
+  box.innerHTML="";
+
+  if(!productList.length){
+   box.textContent="Belum ada produk.";
+   return;
+  }
+
+  productList.forEach(p=>{
+
+   const code=p.code || "";
+   const name=p.product || p.name || "Produk";
+   const status=String(p.status || "").toLowerCase();
+
+   const active=status==="active" || status==="aktif";
+
+   const item=document.createElement("div");
+   item.className="product";
+
+   const title=document.createElement("strong");
+   title.textContent=name;
+
+   const info=document.createElement("p");
+   info.textContent=
+   "Kode: "+code+
+   "\nHarga: Rp "+Number(p.price || 0).toLocaleString("id-ID")+
+   "\nStatus: "+(p.status || "-");
+
+   const badge=document.createElement("span");
+   badge.className="badge";
+   badge.textContent=active ? "AKTIF" : "NONAKTIF";
+
+   const actions=document.createElement("div");
+   actions.className="actions";
+
+   const edit=document.createElement("button");
+   edit.textContent="EDIT";
+   edit.onclick=()=>editProduct(p);
+
+   const toggle=document.createElement("button");
+   toggle.className=active ? "gray" : "green";
+   toggle.textContent=active ? "NONAKTIFKAN" : "AKTIFKAN";
+   toggle.onclick=()=>changeStatus(
+    code,
+    active ? "deactivate" : "activate"
+   );
+
+   const del=document.createElement("button");
+   del.className="red";
+   del.textContent="HAPUS";
+   del.onclick=()=>deleteProduct(code);
+
+   actions.append(edit,toggle,del);
+
+   item.append(title,document.createElement("br"),badge,info,actions);
+   box.appendChild(item);
+  });
+
+ });
+}
+
 function editProduct(p){
- ["code","product","variant","price","category","image","colors","sizes","description"].forEach(k=>document.getElementById(k).value=p[k]||"");
+
+ document.getElementById("formTitle").textContent="EDIT PRODUK";
+
+ [
+  "code","product","variant","price",
+  "category","image","colors","sizes",
+  "colorImages","description"
+ ].forEach(id=>{
+  const value=p[id] == null ? "" : p[id];
+  document.getElementById(id).value=value;
+ });
+
  window.scrollTo({top:0,behavior:"smooth"});
 }
-function resetForm(){["code","product","variant","price","image","colors","sizes","description"].forEach(k=>document.getElementById(k).value="");document.getElementById("category").value="T-SHIRT"}
-function statusProduct(code,action){request({action,code,adminKey:key},r=>{msg(r.message);loadProducts()})}
-function deleteProduct(code){if(!confirm("Hapus produk ini?"))return;request({action:"delete",code,adminKey:key},r=>{msg(r.message);loadProducts()})}
+
+function resetForm(){
+
+ [
+  "code","product","variant","price","image",
+  "colors","sizes","colorImages","description"
+ ].forEach(id=>{
+  document.getElementById(id).value="";
+ });
+
+ document.getElementById("category").value="T-SHIRT";
+ document.getElementById("formTitle").textContent="TAMBAH PRODUK";
+}
+
+function changeStatus(code,action){
+
+ if(!confirm("Ubah status produk ini?"))return;
+
+ msg("Memperbarui status...");
+
+ request({
+  action:action,
+  code:code,
+  adminKey:key
+ },r=>{
+
+  msg(r.message || r.pesan || "Selesai.");
+
+  if(success(r)){
+   loadProducts();
+  }
+ });
+}
+
+function deleteProduct(code){
+
+ if(!confirm("Yakin ingin menghapus produk "+code+"?"))return;
+
+ msg("Menghapus produk...");
+
+ request({
+  action:"delete",
+  code:code,
+  adminKey:key
+ },r=>{
+
+  msg(r.message || r.pesan || "Selesai.");
+
+  if(success(r)){
+   resetForm();
+   loadProducts();
+  }
+ });
+}
 </script>
 </body>
 </html>
