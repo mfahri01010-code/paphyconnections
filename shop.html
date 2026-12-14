@@ -789,17 +789,76 @@ footer p {
     }
 }
 
+
+/* HEADER ICONS + SINGLE CATEGORY EDITORIAL LAYOUT */
+.site-header { position: sticky; top: 0; z-index: 95; display:flex; align-items:center; justify-content:space-between; gap:18px; }
+.site-header .logo { color:#fff; text-decoration:none; white-space:nowrap; }
+.header-actions { display:flex; align-items:center; gap:8px; }
+.icon-button { position:relative; display:grid; place-items:center; width:42px; height:42px; padding:9px; border:1px solid rgba(255,255,255,.24); background:transparent; color:#fff; cursor:pointer; transition:background .2s ease,border-color .2s ease; }
+.icon-button:hover { background:#fff; color:#111; border-color:#fff; }
+.icon-button svg,.search-box svg { width:21px; height:21px; fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+.cart-count { position:absolute; top:-6px; right:-6px; display:grid; place-items:center; min-width:18px; height:18px; padding:0 4px; border-radius:50%; background:#fff; color:#111; font-size:10px; font-weight:700; }
+.shop-menu { position:absolute; top:100%; right:5%; display:none; min-width:190px; padding:10px 0; background:#111; border:1px solid #333; box-shadow:0 14px 30px rgba(0,0,0,.25); }
+.shop-menu.is-open { display:flex; flex-direction:column; }
+.shop-menu a { padding:13px 18px; color:#fff; text-decoration:none; font-size:11px; letter-spacing:1.5px; }
+.shop-menu a:hover { background:#292929; }
+.catalog-heading { display:flex; align-items:flex-end; justify-content:space-between; gap:15px; margin:0 0 22px; scroll-margin-top:95px; }
+.catalog-heading .section-title { margin:7px 0 0; font-size:clamp(27px,4vw,38px); letter-spacing:3px; }
+.catalog-heading .section-title::after { display:none; }
+.eyebrow,.catalog-count-label { color:#888; font-size:9px; letter-spacing:1.8px; }
+.catalog-count-label { padding-bottom:5px; }
+.toolbar { display:flex; align-items:center; justify-content:space-between; gap:12px; padding:0; margin-bottom:30px; background:transparent; border:0; box-shadow:none; }
+.search-box { display:flex; align-items:center; gap:10px; flex:1; min-height:48px; padding:0 14px; background:#fff; border:1px solid #deded9; color:#777; }
+.search-box input { width:100%; min-width:0; min-height:44px; padding:8px 0; border:0; outline:0; background:transparent; color:#171717; box-shadow:none!important; }
+.category-pill { display:flex; align-items:center; gap:12px; min-height:48px; padding:0 18px; background:#111; color:#fff; font-size:10px; letter-spacing:1.7px; white-space:nowrap; }
+.category-pill span { color:#aaa; font-size:9px; }
+.product-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+@media(max-width:900px) { .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media(max-width:600px) {
+ .site-header { min-height:66px; padding:12px 4%; gap:8px; }
+ .site-header .logo { max-width:none; font-size:11px; letter-spacing:1.1px; }
+ .header-actions { gap:5px; }
+ .icon-button { width:35px; height:35px; padding:7px; }
+ .icon-button svg { width:19px; height:19px; }
+ .shop-menu { right:4%; }
+ .catalog-heading { align-items:flex-end; margin-bottom:17px; }
+ .eyebrow { font-size:8px; letter-spacing:1.1px; }
+ .catalog-heading .section-title { font-size:27px; letter-spacing:2.5px; }
+ .catalog-count-label { font-size:8px; letter-spacing:1px; }
+ .toolbar { gap:8px; margin-bottom:24px; }
+ .search-box { min-height:44px; padding:0 10px; gap:7px; }
+ .search-box svg { width:18px; height:18px; }
+ .search-box input { min-height:40px; font-size:12px; }
+ .category-pill { min-height:44px; padding:0 11px; gap:7px; font-size:9px; letter-spacing:1px; }
+ .product-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:360px) { .site-header .logo { font-size:10px; } .icon-button { width:32px;height:32px; } .catalog-count-label { display:none; } }
+
 </style>
 </head>
 
 <body>
 
-<header>
-    <div class="logo">THE.PHAPHYSCONNECTION</div>
+<header class="site-header">
+    <a class="logo" href="index.html">THE.PHAPHYSCONNECTION</a>
 
-    <button onclick="openCart()">
-        ðŸ›’ KERANJANG (<span id="cartCount">0</span>)
-    </button>
+    <div class="header-actions">
+        <button class="icon-button" type="button" aria-label="Cari produk" onclick="focusProductSearch()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+        </button>
+        <button class="icon-button cart-button" type="button" aria-label="Buka keranjang" onclick="openCart()">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2l2.1 11.1a2 2 0 0 0 2 1.6h8.8a2 2 0 0 0 1.9-1.4L22 8H6"></path><circle cx="10" cy="20" r="1"></circle><circle cx="18" cy="20" r="1"></circle></svg>
+            <span id="cartCount" class="cart-count">0</span>
+        </button>
+        <button class="icon-button menu-button" type="button" aria-label="Buka menu" aria-expanded="false" onclick="toggleShopMenu(this)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"></path></svg>
+        </button>
+    </div>
+    <nav class="shop-menu" id="shopMenu">
+        <a href="index.html">HOME</a>
+        <a href="#catalog">T-SHIRT</a>
+        <a href="index.html#about">ABOUT</a>
+    </nav>
 </header>
 
 <section class="hero">
@@ -843,26 +902,21 @@ footer p {
 
 <main class="container">
 
-    <div class="toolbar">
-
-        <input
-            type="search"
-            id="searchInput"
-            placeholder="Cari produk..."
-            oninput="renderProducts()"
-        >
-
-        <select
-            id="categoryFilter"
-            onchange="renderProducts()">
-
-            <option value="">Semua kategori</option>
-
-        </select>
-
+    <div class="catalog-heading" id="catalog">
+        <div>
+            <span class="eyebrow">THE.PHAPHYSCONNECTION / COLLECTION 01</span>
+            <h2 class="section-title">T-SHIRT</h2>
+        </div>
+        <span class="catalog-count-label">THE COLLECTION</span>
     </div>
 
-    <h2 class="section-title">OUR PRODUCTS</h2>
+    <div class="toolbar">
+        <label class="search-box" for="searchInput">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg>
+            <input type="search" id="searchInput" placeholder="Cari produk..." oninput="renderProducts()">
+        </label>
+        <div class="category-pill">T-SHIRT <span>01</span></div>
+    </div>
 
     <div class="product-grid" id="productGrid">
 
@@ -1390,6 +1444,20 @@ function parseOptions(product, type) {
    DATABASE PRODUK
 ================================= */
 
+function focusProductSearch() {
+    const input = document.getElementById("searchInput");
+    if (input) {
+        document.getElementById("catalog").scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(() => input.focus(), 350);
+    }
+}
+
+function toggleShopMenu(button) {
+    const menu = document.getElementById("shopMenu");
+    const isOpen = menu.classList.toggle("is-open");
+    button.setAttribute("aria-expanded", String(isOpen));
+}
+
 function loadProducts() {
 
     const callbackName =
@@ -1611,31 +1679,7 @@ function groupProducts(data) {
 ================================= */
 
 function renderCategories() {
-
-    const select =
-        document.getElementById("categoryFilter");
-
-    const categories = [
-        ...new Set(
-            products.map(p => p.category).filter(Boolean)
-        )
-    ];
-
-    select.innerHTML =
-        '<option value="">Semua kategori</option>';
-
-    categories.forEach(category => {
-
-        const option = document.createElement("option");
-
-        option.value = category;
-
-        option.textContent = category;
-
-        select.appendChild(option);
-
-    });
-
+    // Katalog ini sengaja memakai satu kategori utama: T-SHIRT.
 }
 
 
@@ -1652,15 +1696,12 @@ function renderProducts() {
         document.getElementById("searchInput")
         .value.toLowerCase();
 
-    const category =
-        document.getElementById("categoryFilter").value;
-
     const filtered = products.filter(product => {
 
-        return (
-            product.name.toLowerCase().includes(search) &&
-            (!category || product.category === category)
-        );
+        const productCategory = String(product.category || "T-SHIRT")
+            .trim().toUpperCase().replace(/[\s_-]/g, "");
+        const isTshirt = !productCategory || productCategory.includes("TSHIRT") || productCategory === "TEE";
+        return product.name.toLowerCase().includes(search) && isTshirt;
 
     });
 
