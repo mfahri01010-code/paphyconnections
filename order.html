@@ -1,20 +1,485 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Order Verification | THE.PHAPHYSCONNECTION</title>
+
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f4f4f1;color:#111;font-family:Arial,sans-serif;padding:24px}.card{max-width:520px;margin:35px auto;background:#fff;padding:28px;border:1px solid #e5e5e1;box-shadow:0 12px 35px #0000000d}.brand{font-size:11px;letter-spacing:2px;color:#888}.title{font-size:24px;letter-spacing:1px;margin:14px 0}.status{display:inline-block;padding:9px 12px;background:#fff3d6;color:#9a6800;font-size:11px;font-weight:bold;letter-spacing:1px}.row{display:flex;justify-content:space-between;gap:16px;border-bottom:1px solid #eee;padding:13px 0;font-size:13px}.row span:first-child{color:#777}.items{font-size:13px;line-height:1.8;padding:10px 0}.muted{color:#777;font-size:12px;line-height:1.7}.code{font-weight:bold;overflow-wrap:anywhere}.error{color:#b42318}.btn{display:block;text-align:center;padding:14px;background:#111;color:#fff;text-decoration:none;font-size:11px;letter-spacing:1px;margin-top:20px}
-</style></head>
-<body><main class="card">
-<div class="brand">THE.PHAPHYSCONNECTION</div><h1 class="title">ORDER VERIFICATION</h1>
-<div id="content"><p class="muted">Memeriksa kode pesanan...</p></div>
-<a class="btn" href="/index.html">KEMBALI KE WEBSITE</a>
-</main>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 25px 15px;
+  background: #f4f4f0;
+  color: #111;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  max-width: 650px;
+  margin: 55px auto;
+  background: white;
+  padding: 35px;
+  border: 1px solid #ddd;
+}
+
+.brand {
+  font-size: 13px;
+  letter-spacing: 3px;
+  color: #777;
+  margin-bottom: 25px;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 0 0 12px;
+  letter-spacing: 1px;
+}
+
+.subtitle {
+  color: #777;
+  font-size: 13px;
+  margin-bottom: 30px;
+}
+
+.loading {
+  padding: 25px 0;
+  text-align: center;
+  color: #777;
+}
+
+.error {
+  color: #a83232;
+  font-size: 17px;
+  line-height: 1.6;
+}
+
+.hidden {
+  display: none;
+}
+
+.status {
+  display: inline-block;
+  padding: 10px 15px;
+  background: #eee;
+  font-size: 12px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin: 15px 0;
+}
+
+.status.paid {
+  background: #dff3e5;
+  color: #176b35;
+}
+
+.status.pending {
+  background: #fff0d5;
+  color: #936000;
+}
+
+.code-box {
+  background: #111;
+  color: white;
+  padding: 20px;
+  margin: 20px 0;
+}
+
+.code-label {
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: #aaa;
+}
+
+.order-code {
+  font-size: 23px;
+  font-weight: bold;
+  margin-top: 10px;
+  word-break: break-word;
+}
+
+.section {
+  border-top: 1px solid #ddd;
+  padding: 22px 0;
+}
+
+.section h3 {
+  font-size: 14px;
+  letter-spacing: 1px;
+  margin: 0 0 18px;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  padding: 12px 0;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+.item-name {
+  font-weight: bold;
+}
+
+.item-detail {
+  color: #777;
+  font-size: 12px;
+  margin-top: 5px;
+}
+
+.item-price {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.summary-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin: 13px 0;
+  font-size: 14px;
+}
+
+.summary-row strong {
+  text-align: right;
+}
+
+.total {
+  font-size: 19px;
+  font-weight: bold;
+  border-top: 1px solid #ddd;
+  padding-top: 18px;
+}
+
+.payment-box {
+  background: #f5f5f5;
+  padding: 18px;
+}
+
+.button {
+  display: block;
+  width: 100%;
+  border: none;
+  padding: 17px;
+  background: #111;
+  color: white;
+  text-align: center;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+  margin-top: 25px;
+  cursor: pointer;
+}
+
+.footer {
+  text-align: center;
+  color: #999;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+
+@media(max-width:480px) {
+  .container {
+    padding: 25px 20px;
+    margin: 25px auto;
+  }
+
+  h1 {
+    font-size: 25px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="brand">THE.PHAPHYSCONNECTION</div>
+
+  <h1>ORDER VERIFICATION</h1>
+
+  <div class="subtitle">
+    OFFICIAL ORDER AUTHENTICATION SYSTEM
+  </div>
+
+  <div id="loading" class="loading">
+    Memeriksa keaslian pesanan...
+  </div>
+
+  <div id="errorBox" class="hidden">
+    <p class="error" id="errorMessage">
+      Pesanan tidak ditemukan atau kode tidak valid.
+    </p>
+
+    <a href="index.html" class="button">
+      KEMBALI KE WEBSITE
+    </a>
+  </div>
+
+  <div id="orderContent" class="hidden">
+
+    <div class="status" id="paymentStatus"></div>
+
+    <div class="code-box">
+      <div class="code-label">OFFICIAL ORDER CODE</div>
+      <div class="order-code" id="orderCode">-</div>
+    </div>
+
+    <div class="section">
+      <h3>ORDER DETAILS</h3>
+      <div id="itemsList"></div>
+    </div>
+
+    <div class="section">
+      <h3>PAYMENT DETAILS</h3>
+
+      <div class="payment-box">
+
+        <div class="summary-row">
+          <span>Metode pembayaran</span>
+          <strong id="paymentMethod">-</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Total pesanan</span>
+          <strong id="total">-</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Pembayaran awal</span>
+          <strong id="firstPayment">-</strong>
+        </div>
+
+        <div class="summary-row">
+          <span>Sisa pembayaran</span>
+          <strong id="remaining">-</strong>
+        </div>
+
+      </div>
+    </div>
+
+    <div class="section">
+      <h3>AUTHENTICATION</h3>
+
+      <div class="summary-row">
+        <span>Status autentikasi</span>
+        <strong style="color:green">VALID</strong>
+      </div>
+
+      <div class="summary-row">
+        <span>Order ID</span>
+        <strong id="orderId">-</strong>
+      </div>
+    </div>
+
+    <a href="index.html" class="button">
+      KEMBALI KE WEBSITE
+    </a>
+
+  </div>
+
+  <div class="footer">
+    THE.PHAPHYSCONNECTION © 2026
+  </div>
+
+</div>
+
 <script>
-const API_URL="https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
-const code=new URLSearchParams(location.search).get("code");
-const box=document.getElementById("content");
-function jsonp(url){return new Promise((resolve,reject)=>{const cb="orderView_"+Date.now();const s=document.createElement("script");const t=setTimeout(()=>{delete window[cb];s.remove();reject(Error("Waktu koneksi habis."));},18000);window[cb]=d=>{clearTimeout(t);delete window[cb];s.remove();resolve(d)};s.onerror=()=>{clearTimeout(t);delete window[cb];s.remove();reject(Error("Tidak dapat terhubung ke server."))};s.src=url+"&callback="+cb;document.body.appendChild(s)})}
-(async()=>{if(!code){box.innerHTML='<p class="error">Kode pesanan tidak ditemukan.</p>';return}try{const d=await jsonp(API_URL+"?action=getOrder&code="+encodeURIComponent(code));if(!d||!d.success||!d.order){box.innerHTML='<p class="error">Pesanan tidak ditemukan atau kode tidak valid.</p>';return}const o=d.order;box.innerHTML=`<div class="status">${String(o.paymentStatus||"ORDER DITERIMA").toUpperCase()}</div><div class="row"><span>Kode pesanan</span><strong class="code">${o.code}</strong></div><div class="row"><span>Tanggal</span><strong>${o.createdAt||"-"}</strong></div><div class="items"><strong>Ringkasan pesanan</strong><br>${(o.items||[]).map(i=>`${i.name} (${i.color||"-"} / ${i.size||"-"}) × ${i.quantity}`).join("<br>")}</div><div class="row"><span>Total</span><strong>${Number(o.total||0).toLocaleString("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0})}</strong></div><div class="row"><span>Metode</span><strong>${o.paymentMethod==="dp"?"DP 50%":"Bayar penuh"}</strong></div><div class="row"><span>Bayar awal</span><strong>${Number(o.firstPayment||0).toLocaleString("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0})}</strong></div><div class="row"><span>Sisa</span><strong>${Number(o.remaining||0).toLocaleString("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0})}</strong></div><p class="muted">Halaman ini menampilkan status pesanan dari database toko. Status pembayaran baru berubah setelah admin melakukan pemeriksaan.</p>`}catch(e){box.innerHTML='<p class="error">'+e.message+'</p>'}})();
-</script></body></html>
+const API_URL =
+"https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
+
+const params = new URLSearchParams(window.location.search);
+const orderCode = params.get("code");
+
+const loading = document.getElementById("loading");
+const errorBox = document.getElementById("errorBox");
+const orderContent = document.getElementById("orderContent");
+
+function rupiah(value) {
+  return "Rp " + Number(value || 0).toLocaleString("id-ID");
+}
+
+function showError(message) {
+  loading.classList.add("hidden");
+  orderContent.classList.add("hidden");
+  errorBox.classList.remove("hidden");
+
+  document.getElementById("errorMessage").textContent =
+    message || "Pesanan tidak ditemukan atau kode tidak valid.";
+}
+
+function getValue(data, keys, fallback = "") {
+  for (const key of keys) {
+    if (data[key] !== undefined && data[key] !== null) {
+      return data[key];
+    }
+  }
+  return fallback;
+}
+
+function verifyOrder(data) {
+
+  loading.classList.add("hidden");
+
+  if (!data || data.success === false || data.valid === false) {
+    showError(data?.message || data?.error);
+    return;
+  }
+
+  // Mendukung respons yang dibungkus dalam data
+  const order = data.data || data.order || data;
+
+  const code = getValue(
+    order,
+    ["orderCode", "code"],
+    orderCode
+  );
+
+  if (!code || String(code) !== String(orderCode)) {
+    showError("Kode pesanan tidak cocok.");
+    return;
+  }
+
+  orderContent.classList.remove("hidden");
+
+  document.getElementById("orderCode").textContent = code;
+  document.getElementById("orderId").textContent = code;
+
+  const status = getValue(
+    order,
+    ["paymentStatus", "status"],
+    "PENDING"
+  );
+
+  const statusElement = document.getElementById("paymentStatus");
+
+  if (status === "PAID") {
+    statusElement.textContent = "PAYMENT PAID";
+    statusElement.classList.add("paid");
+  } else {
+    statusElement.textContent = "PAYMENT PENDING";
+    statusElement.classList.add("pending");
+  }
+
+  const method = getValue(
+    order,
+    ["paymentMethod", "method"],
+    "-"
+  );
+
+  document.getElementById("paymentMethod").textContent =
+    method === "dp" ? "DP" :
+    method === "full" ? "FULL PAYMENT" :
+    String(method).toUpperCase();
+
+  const total = getValue(order, ["total", "totalAmount"], 0);
+  const first = getValue(
+    order,
+    ["firstPayment", "dpAmount"],
+    0
+  );
+  const remaining = getValue(
+    order,
+    ["remaining", "remainingPayment"],
+    0
+  );
+
+  document.getElementById("total").textContent = rupiah(total);
+  document.getElementById("firstPayment").textContent = rupiah(first);
+  document.getElementById("remaining").textContent = rupiah(remaining);
+
+  const items = getValue(order, ["items", "products"], []);
+
+  const itemsList = document.getElementById("itemsList");
+
+  if (!Array.isArray(items) || items.length === 0) {
+    itemsList.innerHTML = "<p>Detail produk tidak tersedia.</p>";
+  } else {
+    itemsList.innerHTML = items.map(item => {
+
+      const name = item.name || item.productName || "Produk";
+      const quantity = Number(item.quantity || 1);
+      const price = Number(item.price || 0);
+
+      return `
+        <div class="item">
+          <div>
+            <div class="item-name">${escapeHTML(name)}</div>
+            <div class="item-detail">
+              ${escapeHTML(item.color || "-")} /
+              ${escapeHTML(item.size || "-")}
+              · ${quantity} pcs
+            </div>
+          </div>
+
+          <div class="item-price">
+            ${rupiah(price * quantity)}
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
+}
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+function loadOrder() {
+
+  if (!orderCode) {
+    showError("Kode pesanan tidak ditemukan di URL.");
+    return;
+  }
+
+  const callbackName =
+    "orderCallback_" + Date.now();
+
+  const script = document.createElement("script");
+
+  const timeout = setTimeout(() => {
+    delete window[callbackName];
+    script.remove();
+    showError("Server tidak merespons. Coba muat ulang halaman.");
+  }, 15000);
+
+  window[callbackName] = function(data) {
+    clearTimeout(timeout);
+    delete window[callbackName];
+    script.remove();
+    verifyOrder(data);
+  };
+
+  script.onerror = function() {
+    clearTimeout(timeout);
+    delete window[callbackName];
+    showError("Gagal menghubungkan ke server.");
+  };
+
+  script.src =
+    API_URL +
+    "?action=getOrder" +
+    "&code=" + encodeURIComponent(orderCode) +
+    "&callback=" + callbackName +
+    "&_=" + Date.now();
+
+  document.body.appendChild(script);
+}
+
+loadOrder();
+</script>
+
+</body>
+</html>
