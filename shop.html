@@ -74,8 +74,8 @@ footer p{color:#aaa;margin-top:10px;font-size:12px}
 <header>
 <a class="logo" href="index.html">THE.PHAPHYSCONNECTION</a>
 <div class="header-actions">
-<button class="icon-button" onclick="focusSearch()">âŒ•</button>
-<button class="icon-button" onclick="openCart()">ðŸ›’ <span id="cartCount">0</span></button>
+<button class="icon-button" onclick="focusSearch()">🛒</button>
+<button class="icon-button" onclick="openCart()">-<span id="cartCount">0</span></button>
 </div>
 </header>
 
@@ -98,7 +98,7 @@ footer p{color:#aaa;margin-top:10px;font-size:12px}
 
 <div class="modal" id="productModal">
 <div class="modal-content">
-<button class="close" onclick="closeModal('productModal')">Ã—</button>
+<button class="close" onclick="closeModal('productModal')">—</button>
 <div class="detail-gallery">
 <img id="detailImage" class="detail-image" alt="Foto produk">
 <div id="thumbnailList" class="thumbnail-list"></div>
@@ -116,7 +116,7 @@ footer p{color:#aaa;margin-top:10px;font-size:12px}
 
 <div class="modal" id="cartModal">
 <div class="modal-content">
-<button class="close" onclick="closeModal('cartModal')">Ã—</button>
+<button class="close" onclick="closeModal('cartModal')">—</button>
 <h2>KERANJANG</h2>
 <div id="cartItems"></div>
 <div class="cart-total" id="cartTotal"></div>
@@ -126,7 +126,7 @@ footer p{color:#aaa;margin-top:10px;font-size:12px}
 
 <div class="modal" id="checkoutModal">
 <div class="modal-content">
-<button class="close" onclick="closeModal('checkoutModal')">Ã—</button>
+<button class="close" onclick="closeModal('checkoutModal')">—</button>
 <h2>CHECKOUT</h2>
 <label>Nama lengkap</label><input id="customerName" placeholder="Nama kamu">
 <label>Nomor WhatsApp</label><input id="customerPhone" placeholder="08xxxxxxxxxx">
@@ -144,7 +144,7 @@ footer p{color:#aaa;margin-top:10px;font-size:12px}
 
 <div class="modal" id="invoiceModal">
 <div class="modal-content">
-<button class="close" onclick="closeModal('invoiceModal')">Ã—</button>
+<button class="close" onclick="closeModal('invoiceModal')">—</button>
 <div id="invoiceContent" class="invoice-box"></div>
 <button class="main-btn" onclick="sendWhatsApp()">KIRIM PESANAN KE WHATSAPP</button>
 </div>
