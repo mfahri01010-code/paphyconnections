@@ -296,34 +296,34 @@ function showInvoice(data,name,phone,address,note){
  const total=Number(data.total)||getCartTotal();
  const firstPayment=Number(data.firstPayment??data.dp)||getPaymentDetails().firstPayment;
  const remaining=Number(data.remaining??data.sisa??(total-firstPayment));
- let textInvoice="THE.PHAPHYSCONNECTION
+ let textInvoice=`THE.PHAPHYSCONNECTION
 PESANAN BERHASIL DICATAT
-INVOICE: "+invoiceNo+"
+INVOICE: ${invoiceNo}
 
-Nama: "+name+"
-WhatsApp: "+phone+"
-Alamat: "+address+"
+Nama: ${name}
+WhatsApp: ${phone}
+Alamat: ${address}
 
 DETAIL PESANAN:
-";
+`;
  items.forEach((x,i)=>{
   const matching=cart.find(c=>(x.productCode&&c.productCode===x.productCode)||c.name===(x.product||x.name));
   const subtotal=Number(x.subtotal)||((Number(x.quantity)||1)*(matching?.price||0));
-  textInvoice+=(i+1)+". "+(x.product||x.name||"Produk")+"
-Warna: "+(x.color||"-")+"
-Ukuran: "+(x.size||"-")+"
-Jumlah: "+(x.quantity||1)+"
-Subtotal: "+formatRupiah(subtotal)+"
+  textInvoice+=`${i+1}. ${x.product||x.name||"Produk"}
+Warna: ${x.color||"-"}
+Ukuran: ${x.size||"-"}
+Jumlah: ${x.quantity||1}
+Subtotal: ${formatRupiah(subtotal)}
 
-";
+`;
  });
- textInvoice+="Total: "+formatRupiah(total)+"
-DP/Pembayaran awal: "+formatRupiah(firstPayment)+"
-Sisa: "+formatRupiah(remaining)+"
-Status: "+status+"
-Catatan: "+(note||"-")+"
+ textInvoice+=`Total: ${formatRupiah(total)}
+DP/Pembayaran awal: ${formatRupiah(firstPayment)}
+Sisa: ${formatRupiah(remaining)}
+Status: ${status}
+Catatan: ${note||"-"}
 
-Mohon konfirmasi pesanan ini melalui WhatsApp. Kode autentikasi dan QR produk akan diproses setelah pesanan diverifikasi owner.";
+Mohon konfirmasi pesanan ini melalui WhatsApp. Kode autentikasi dan QR produk akan diproses setelah pesanan diverifikasi owner.`;
  currentInvoice=textInvoice;
  document.getElementById("invoiceContent").innerHTML=`<div class="section-kicker">Order berhasil dibuat</div><h2>Pesanan berhasil dicatat!</h2><p>Nomor invoice</p><h2>${escapeHTML(invoiceNo)}</h2><p style="font-size:12px;line-height:1.7;margin:12px 0">Pesanan sudah masuk ke sistem. Lanjutkan ke WhatsApp untuk konfirmasi dengan owner.</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><p><strong>Nama:</strong> ${escapeHTML(name)}</p><p><strong>WhatsApp:</strong> ${escapeHTML(phone)}</p><p><strong>Alamat:</strong> ${escapeHTML(address)}</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be">${items.map(x=>{const matching=cart.find(c=>(x.productCode&&c.productCode===x.productCode)||c.name===(x.product||x.name));const subtotal=Number(x.subtotal)||((Number(x.quantity)||1)*(matching?.price||0));return `<p><strong>${escapeHTML(x.product||x.name||"Produk")}</strong><br>Warna: ${escapeHTML(x.color||"-")}<br>Ukuran: ${escapeHTML(x.size||"-")}<br>Jumlah: ${Number(x.quantity)||1}<br>Subtotal: ${formatRupiah(subtotal)}</p>`}).join("")}<hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><h3>Total: ${formatRupiah(total)}</h3><p>Bayar sekarang: ${formatRupiah(firstPayment)}</p><p>Sisa pelunasan: ${formatRupiah(remaining)}</p><p>Status: ${escapeHTML(status)}</p><p style="font-size:10px;color:#777;margin-top:12px">Kode autentikasi dan QR produk diproses setelah pesanan diverifikasi owner.</p>`;
  closeModal("checkoutModal");document.getElementById("invoiceModal").style.display="block";cart=[];updateCart();
