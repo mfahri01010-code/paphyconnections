@@ -286,7 +286,7 @@ footer p {
 
 <footer>
     <h3>THE.PHAPHYSCONNECTION</h3>
-    <p>© 2026 ALL RIGHTS RESERVED.</p>
+    <p>Â© 2026 ALL RIGHTS RESERVED.</p>
 </footer>
 
 <script>
@@ -338,36 +338,35 @@ function showLoading() {
 
 function showSuccess(data) {
 
-    iconBox.className = "icon success";
-    iconBox.textContent = "✓";
+    const product = data.product || data.Product || {};
+    const pending = String(product.status || data.status || "").toUpperCase() === "PENDING";
 
-    statusBox.textContent = "AUTHENTIC PRODUCT";
+    iconBox.className = pending ? "icon warning" : "icon success";
+    iconBox.textContent = pending ? "!" : "âœ“";
 
-    detailBox.textContent =
-        "Produk asli terdaftar dalam sistem autentikasi THE.PHAPHYSCONNECTION.";
+    statusBox.textContent = pending ? "AUTHENTICATION PENDING" : "AUTHENTIC PRODUCT";
 
-    const product =
-        data.product || data.Product || "-";
+    detailBox.textContent = pending
+        ? "Kode produk terdaftar, tetapi pesanan masih menunggu verifikasi owner."
+        : "Produk asli terdaftar dalam sistem autentikasi THE.PHAPHYSCONNECTION.";
 
-    const variant =
-        data.variant || data.Variant || "-";
-
-    const productId =
-        data.code || data.Code || code;
+    const productName = product.product || product.Product || "-";
+    const variant = product.variant || product.Variant || "-";
+    const productId = product.code || product.Code || code;
+    const color = product.color || "-";
+    const size = product.size || "-";
+    const image = product.image || "";
 
     productInfo.innerHTML = `
-        <div><strong>PRODUCT</strong><br>
-        ${escapeHTML(product)}</div>
-
-        <div><strong>VARIANT</strong><br>
-        ${escapeHTML(variant)}</div>
-
-        <div><strong>AUTHENTICATION CODE</strong><br>
-        ${escapeHTML(productId)}</div>
+        ${image ? `<img src="${escapeHTML(image)}" alt="Foto produk" style="display:block;width:100%;max-width:220px;max-height:260px;object-fit:contain;margin:0 auto 20px;background:#fff" onerror="this.style.display='none'">` : ""}
+        <div><strong>PRODUCT</strong><br>${escapeHTML(productName)}</div>
+        <div><strong>VARIANT</strong><br>${escapeHTML(variant)}</div>
+        <div><strong>COLOR</strong><br>${escapeHTML(color)}</div>
+        <div><strong>SIZE</strong><br>${escapeHTML(size)}</div>
+        <div><strong>AUTHENTICATION CODE</strong><br>${escapeHTML(productId)}</div>
+        <div><strong>STATUS</strong><br>${escapeHTML(product.status || data.status || "VERIFIED")}</div>
     `;
-
     productInfo.style.display = "block";
-
 }
 
 function showError(title, message) {
@@ -422,6 +421,11 @@ function checkVerification(data) {
         resultMessage.includes("produk asli terdaftar");
 
     if (isAuthentic) {
+        showSuccess(data);
+        return;
+    }
+
+    if (resultStatus === "pending") {
         showSuccess(data);
         return;
     }
@@ -534,7 +538,7 @@ function verifyProduct() {
 
     script.src =
         SCRIPT_URL +
-        "?code=" + encodeURIComponent(code) +
+        "?action=verify&code=" + encodeURIComponent(code) +
         "&callback=" + encodeURIComponent(callbackName);
 
     document.body.appendChild(script);
