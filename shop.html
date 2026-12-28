@@ -140,7 +140,7 @@ header{height:65px;padding:0 4%}.nav-links{display:none}.logo{font-size:11px;let
 <div class="category-row">
 <a class="category-tile" href="#collection" onclick="setCategory('T-SHIRT')"><span>T-Shirts</span><span>↗</span></a>
 <a class="category-tile" href="#collection" onclick="setCategory('SHIRT')"><span>Shirts</span><span>↗</span></a>
-<a class="category-tile" href="#collection" onclick="setCategory('OUTER')"><span>Scarft</span><span>↗</span></a>
+<a class="category-tile" href="#collection" onclick="setCategory('SCARF')"><span>Scarf</span><span>↗</span></a>
 <a class="category-tile" href="#collection" onclick="setCategory('ALL')"><span>All pieces</span><span>↗</span></a>
 </div>
 </section>
@@ -150,7 +150,7 @@ header{height:65px;padding:0 4%}.nav-links{display:none}.logo{font-size:11px;let
 <div class="toolbar">
 <input id="searchInput" placeholder="Search the collection..." oninput="renderProducts()">
 <select class="category-select" id="categoryFilter" onchange="renderProducts()">
-<option value="ALL">All categories</option><option value="T-SHIRT">T-Shirt</option><option value="SHIRT">Shirt</option><option value="OUTER">Outerwear</option>
+<option value="ALL">All categories</option><option value="T-SHIRT">T-Shirt</option><option value="SHIRT">Shirt</option><option value="SCARF">Scarf</option>
 </select>
 </div>
 <div class="product-grid" id="productGrid"><p>Loading collection...</p></div>
@@ -203,7 +203,7 @@ let products=[],selectedProduct=null,selectedGallery=[],activeImageIndex=0,cart=
 function formatRupiah(value){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(value)||0)}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
 function closeModal(id){document.getElementById(id).style.display="none"}
-function focusSearch(){document.getElementById("searchInput").focus();document.getElementById("searchInput").scrollIntoView({behavior:"smooth",block:"center"})}
+function focusSearch(){const input=document.getElementById("searchInput");if(!input)return;document.getElementById("collection").scrollIntoView({behavior:"smooth",block:"start"});setTimeout(()=>input.focus(),350)}
 function apiRequest(params,callback){
  const callbackName="apiCallback_"+Date.now()+"_"+Math.floor(Math.random()*10000),script=document.createElement("script");let finished=false;
  const timeout=setTimeout(()=>{if(finished)return;finished=true;delete window[callbackName];script.remove();callback({success:false,message:"Koneksi server timeout."})},25000);
@@ -223,23 +223,64 @@ function convertImage(url){let value=String(url||"").trim();if(!value)return "";
 function getColorPhotos(product,color){const key=Object.keys(product.colorImages||{}).find(k=>k.trim().toLowerCase()===String(color||"").trim().toLowerCase());return key?(product.colorImages[key]||[]).map(convertImage).filter(Boolean):[]}
 function getGallery(product,color){const byColor=getColorPhotos(product,color);const photos=byColor.length?byColor:[product.image,product.image2].filter(Boolean).map(convertImage);return [...new Set(photos.filter(Boolean))]}
 function loadProducts(){
+ const CACHE_KEY="phaphy_products_cache_v2";
+ const grid=document.getElementById("productGrid");
+
+ // Tampilkan data terakhir lebih dulu agar katalog tidak blank saat server lambat.
+ try{
+  const cached=JSON.parse(localStorage.getItem(CACHE_KEY)||"null");
+  if(cached&&Array.isArray(cached.products)&&cached.products.length){
+   products=cached.products;
+   renderProducts();
+  }
+ }catch(e){console.warn("Cache produk tidak dapat dibaca.",e)}
+
  apiRequest({action:"products"},data=>{
-  const list=Array.isArray(data.products)?data.products:Array.isArray(data.produk)?data.produk:[];
-  if(!(data.success===true||data.sukses===true||list.length)){document.getElementById("productGrid").innerHTML="<p>Produk gagal dimuat. Periksa koneksi server.</p>";return}
-  products=list.map(item=>({code:String(item.code||item.kode||"").trim(),name:item.product||item.produk||"",price:Number(item.price??item.harga)||0,image:item.image||item.gambar||"",image2:item.image2||item.gambar2||"",description:item.description||item.deskripsi||"",category:item.category||item.kategori||"",colors:parseList(item.colors??item.warna),sizes:parseList(item.sizes??item.ukuran),colorImages:parseColorImages(item.colorImages??item["gambar warna"])})).filter(p=>p.code);
+  const list=Array.isArray(data?.products)?data.products:Array.isArray(data?.produk)?data.produk:[];
+  if(!(data?.success===true||data?.sukses===true||list.length)){
+   if(!products.length)grid.innerHTML="<p>Produk gagal dimuat. Periksa koneksi server, lalu muat ulang halaman.</p>";
+   console.error("Gagal memuat produk:",data);
+   return;
+  }
+
+  const latest=list.map(item=>({
+   code:String(item.code??item.kode??item.productCode??"").trim(),
+   name:String(item.product??item.produk??item.name??item.nama??item.title??"").trim(),
+   price:Number(item.price??item.harga??0)||0,
+   image:item.image??item.gambar??item.photo??item.foto??"",
+   image2:item.image2??item.gambar2??"",
+   description:item.description??item.deskripsi??"",
+   category:String(item.category??item.kategori??"").trim(),
+   colors:parseList(item.colors??item.warna),
+   sizes:parseList(item.sizes??item.ukuran),
+   colorImages:parseColorImages(item.colorImages??item["gambar warna"])
+  })).filter(p=>p.code&&p.name);
+
+  products=latest;
+  try{localStorage.setItem(CACHE_KEY,JSON.stringify({savedAt:Date.now(),products:latest}))}
+  catch(e){console.warn("Cache produk tidak dapat disimpan.",e)}
   renderProducts();
  });
 }
 function setCategory(value){document.getElementById("categoryFilter").value=value;renderProducts()}
 function renderProducts(){
  const grid=document.getElementById("productGrid"),search=document.getElementById("searchInput").value.toLowerCase(),category=document.getElementById("categoryFilter").value;
- const filtered=products.filter(p=>String(p.name).toLowerCase().includes(search)&& (category==="ALL"||String(p.category).toUpperCase().includes(category)));
+ const filtered=products.filter(p=>{
+  const name=String(p.name||"").toLowerCase();
+  const cat=String(p.category||"").toUpperCase().replace(/[^A-Z0-9]/g,"");
+  const categoryMatch=category==="ALL"||
+   (category==="T-SHIRT"&&cat.includes("TSHIRT"))||
+   (category==="SHIRT"&&cat==="SHIRT")||
+   (category==="SCARF"&&(cat.includes("SCARF")||cat.includes("OUTER")));
+  return name.includes(search)&&categoryMatch;
+ });
  document.getElementById("productCount").textContent=filtered.length+" pieces";grid.innerHTML="";
  if(!filtered.length){grid.innerHTML="<p>Produk tidak ditemukan.</p>";return}
  filtered.forEach((p,i)=>{
   const card=document.createElement("article");card.className="product-card";card.onclick=()=>openProduct(p);
-  const image=document.createElement("div");image.className="product-image";const src=convertImage(p.image||Object.values(p.colorImages).flat()[0]||"");
-  if(src){const img=document.createElement("img");img.src=src;img.alt=p.name;img.loading="lazy";img.onerror=()=>img.style.display="none";image.appendChild(img)}
+  const image=document.createElement("div");image.className="product-image";const firstColorImage=Object.values(p.colorImages||{}).flat()[0]||"";
+  const src=convertImage(p.image||firstColorImage||"");
+  if(src){const img=document.createElement("img");img.src=src;img.alt=p.name;img.loading="lazy";img.decoding="async";img.onerror=()=>{img.removeAttribute("src");img.alt="Foto produk tidak tersedia"};image.appendChild(img)}
   const index=document.createElement("span");index.className="product-index";index.textContent="PC / "+String(i+1).padStart(2,"0");image.appendChild(index);
   const info=document.createElement("div");info.className="product-info";
   const meta=document.createElement("div");meta.className="product-meta";meta.innerHTML=`<span>${escapeHTML(p.category||"Collection")}</span><span>Details ↗</span>`;
@@ -278,7 +319,7 @@ function getPaymentDetails(){const method=document.querySelector('input[name="pa
 function updatePaymentPreview(){const p=getPaymentDetails();document.getElementById("paymentPreview").innerHTML=`<div class="payment-line"><span>Total</span><strong>${formatRupiah(p.total)}</strong></div><div class="payment-line"><span>Bayar sekarang</span><strong>${formatRupiah(p.firstPayment)}</strong></div><div class="payment-line"><span>Sisa pelunasan</span><strong>${formatRupiah(p.remaining)}</strong></div>`}
 function createInvoice(){
  if(orderSubmitting)return;const name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),address=document.getElementById("customerAddress").value.trim(),note=document.getElementById("customerNote").value.trim();
- if(!name||!phone||!address){alert("Lengkapi nama, nomor WhatsApp, dan alamat.");return}if(!cart.length){alert("Keranjang kosong.");return}
+ if(!name||!phone||!address){alert("Lengkapi nama, nomor WhatsApp, dan alamat.");return}if(!/^[0-9+()\\s-]{8,20}$/.test(phone)){alert("Periksa kembali nomor WhatsApp kamu.");return}if(!cart.length){alert("Keranjang kosong.");return}
  const payment=getPaymentDetails(),payload={name,phone,address,note,paymentMethod:payment.method,items:cart.map(x=>({productCode:x.productCode,product:x.name,variant:x.color+" / "+x.size,color:x.color,size:x.size,quantity:Number(x.quantity)}))};
  const encoded=btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=+$/,"");
  orderSubmitting=true;const btn=document.getElementById("checkoutButton");btn.disabled=true;btn.textContent="Memproses pesanan...";
@@ -290,7 +331,6 @@ function createInvoice(){
 }
 function showInvoice(data,name,phone,address,note){
  const invoiceNo=data.invoiceNo||data.invoice||data.orderCode||"MENUNGGU NOMOR INVOICE";
- const status=data.paymentStatus||"MENUNGGU VERIFIKASI PEMBAYARAN";
  const fallbackItems=cart.map(x=>({product:x.name,color:x.color,size:x.size,quantity:x.quantity,subtotal:x.price*x.quantity}));
  const items=Array.isArray(data.items)&&data.items.length?data.items:fallbackItems;
  const total=Number(data.total)||getCartTotal();
@@ -320,12 +360,11 @@ Subtotal: ${formatRupiah(subtotal)}
  textInvoice+=`Total: ${formatRupiah(total)}
 DP/Pembayaran awal: ${formatRupiah(firstPayment)}
 Sisa: ${formatRupiah(remaining)}
-Status: ${status}
 Catatan: ${note||"-"}
 
-Mohon konfirmasi pesanan ini melalui WhatsApp. Kode autentikasi dan QR produk akan diproses setelah pesanan diverifikasi owner.`;
+Pesanan telah tercatat. Hubungi admin melalui WhatsApp untuk informasi pembayaran dan pengiriman.`;
  currentInvoice=textInvoice;
- document.getElementById("invoiceContent").innerHTML=`<div class="section-kicker">Order berhasil dibuat</div><h2>Pesanan berhasil dicatat!</h2><p>Nomor invoice</p><h2>${escapeHTML(invoiceNo)}</h2><p style="font-size:12px;line-height:1.7;margin:12px 0">Pesanan sudah masuk ke sistem. Lanjutkan ke WhatsApp untuk konfirmasi dengan owner.</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><p><strong>Nama:</strong> ${escapeHTML(name)}</p><p><strong>WhatsApp:</strong> ${escapeHTML(phone)}</p><p><strong>Alamat:</strong> ${escapeHTML(address)}</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be">${items.map(x=>{const matching=cart.find(c=>(x.productCode&&c.productCode===x.productCode)||c.name===(x.product||x.name));const subtotal=Number(x.subtotal)||((Number(x.quantity)||1)*(matching?.price||0));return `<p><strong>${escapeHTML(x.product||x.name||"Produk")}</strong><br>Warna: ${escapeHTML(x.color||"-")}<br>Ukuran: ${escapeHTML(x.size||"-")}<br>Jumlah: ${Number(x.quantity)||1}<br>Subtotal: ${formatRupiah(subtotal)}</p>`}).join("")}<hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><h3>Total: ${formatRupiah(total)}</h3><p>Bayar sekarang: ${formatRupiah(firstPayment)}</p><p>Sisa pelunasan: ${formatRupiah(remaining)}</p><p>Status: ${escapeHTML(status)}</p><p style="font-size:10px;color:#777;margin-top:12px">Kode autentikasi dan QR produk diproses setelah pesanan diverifikasi owner.</p>`;
+ document.getElementById("invoiceContent").innerHTML=`<div class="section-kicker">Order berhasil dibuat</div><h2>Pesanan berhasil dicatat!</h2><p>Nomor invoice</p><h2>${escapeHTML(invoiceNo)}</h2><p style="font-size:12px;line-height:1.7;margin:12px 0">Pesanan sudah masuk ke sistem. Lanjutkan ke WhatsApp untuk menghubungi admin.</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><p><strong>Nama:</strong> ${escapeHTML(name)}</p><p><strong>WhatsApp:</strong> ${escapeHTML(phone)}</p><p><strong>Alamat:</strong> ${escapeHTML(address)}</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be">${items.map(x=>{const matching=cart.find(c=>(x.productCode&&c.productCode===x.productCode)||c.name===(x.product||x.name));const subtotal=Number(x.subtotal)||((Number(x.quantity)||1)*(matching?.price||0));return `<p><strong>${escapeHTML(x.product||x.name||"Produk")}</strong><br>Warna: ${escapeHTML(x.color||"-")}<br>Ukuran: ${escapeHTML(x.size||"-")}<br>Jumlah: ${Number(x.quantity)||1}<br>Subtotal: ${formatRupiah(subtotal)}</p>`}).join("")}<hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><h3>Total: ${formatRupiah(total)}</h3><p>Bayar sekarang: ${formatRupiah(firstPayment)}</p><p>Sisa pelunasan: ${formatRupiah(remaining)}</p><p style="font-size:10px;color:#777;margin-top:12px">Kode autentikasi produk dan QR sudah dibuat otomatis.</p>`;
  closeModal("checkoutModal");document.getElementById("invoiceModal").style.display="block";cart=[];updateCart();
 }
 function sendWhatsApp(){if(!currentInvoice)return;window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(currentInvoice),"_blank")}
