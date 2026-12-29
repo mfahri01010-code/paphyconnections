@@ -53,6 +53,13 @@ button.secondary{background:#333;color:white}button.danger{background:#9d2929;co
     <section class="card" id="sitePhotoCard">
       <h2>WEBSITE PHOTO MANAGER</h2>
       <p class="muted">Kelola foto banner, kartu kategori, dan gambar promosi halaman toko. Foto produk tetap dikelola dari menu Edit Produk.</p>
+      <div class="site-photo-item" style="margin-bottom:14px">
+        <b>Tambah Hero Banner Baru</b>
+        <p class="muted">Buat banner sebanyak yang diperlukan. Setiap banner bisa diberi nama sendiri.</p>
+        <input id="newHeroLabel" type="text" maxlength="80" placeholder="Nama banner, contoh: Summer Collection">
+        <input id="newHeroFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
+        <div class="actions"><button onclick="addHeroBanner()">+ Tambahkan Banner</button></div>
+      </div>
       <div id="sitePhotoGrid" class="site-photo-grid">
         <p class="muted">Memuat pengaturan foto...</p>
       </div>
@@ -103,8 +110,6 @@ button.secondary{background:#333;color:white}button.danger{background:#9d2929;co
 const API_URL = "https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
 
 const SITE_IMAGE_SLOTS = [
-  {key:"hero_left",label:"Hero Banner â€” Foto Kiri",hint:"Gambar banner pertama di bagian paling atas toko."},
-  {key:"hero_right",label:"Hero Banner â€” Foto Kanan",hint:"Gambar banner kedua di bagian paling atas toko."},
   {key:"category_tshirts",label:"Kategori â€” T-Shirts",hint:"Foto kartu kategori T-Shirts."},
   {key:"category_shirts",label:"Kategori â€” Shirts",hint:"Foto kartu kategori Shirts."},
   {key:"category_scarf",label:"Kategori â€” Scarf",hint:"Foto kartu kategori Scarf."},
@@ -123,7 +128,10 @@ function loadSiteImages(){
 }
 function renderSiteImages(images){
   const grid=document.getElementById("sitePhotoGrid");
-  grid.innerHTML=SITE_IMAGE_SLOTS.map(slot=>{
+  const heroSlots=Object.values(images).filter(item=>String(item.key||"").startsWith("hero_"))
+    .map(item=>({key:item.key,label:item.label||item.key,hint:"Hero banner website."}));
+  const slots=[...heroSlots,...SITE_IMAGE_SLOTS];
+  grid.innerHTML=slots.map(slot=>{
     const item=images[slot.key]||{};
     const preview=item.url
       ? `<img src="${esc(item.url)}" alt="${esc(slot.label)}" onerror="this.style.opacity='.25'">`
@@ -146,17 +154,35 @@ async function saveSitePhoto(key){
   const file=input&&input.files[0];
   if(!file){showMessage("Pilih foto terlebih dahulu.",true);return;}
   try{
-    showMessage("Mengunggah "+slot.label+"...");
+    showMessage("Mengunggah "+(slot?slot.label:key)+"...");
     const url=await uploadOne(file);
-    const r=await api({action:"saveSiteImage",adminKey:ADMIN_KEY,key:key,label:slot.label,url:url});
+    const label=(slot&&slot.label)||input.dataset.label||key;
+    const r=await api({action:"saveSiteImage",adminKey:ADMIN_KEY,key:key,label:label,url:url});
     if(!r.success)throw new Error(r.message||"Gagal menyimpan foto.");
     showMessage(r.message);
     loadSiteImages();
   }catch(e){showMessage(e.message||String(e),true);}
 }
+async function addHeroBanner(){
+  const labelInput=document.getElementById("newHeroLabel");
+  const fileInput=document.getElementById("newHeroFile");
+  const label=(labelInput.value||"Hero Banner").trim();
+  const file=fileInput.files&&fileInput.files[0];
+  if(!file){showMessage("Pilih foto banner terlebih dahulu.",true);return;}
+  const key="hero_custom_"+Date.now();
+  try{
+    showMessage("Mengunggah banner...");
+    const url=await uploadOne(file);
+    const r=await api({action:"saveSiteImage",adminKey:ADMIN_KEY,key:key,label:label,url:url});
+    if(!r.success)throw new Error(r.message||"Gagal menyimpan banner.");
+    labelInput.value="";fileInput.value="";
+    showMessage("Hero banner berhasil ditambahkan.");
+    loadSiteImages();
+  }catch(e){showMessage(e.message||String(e),true);}
+}
 async function removeSitePhoto(key){
   const slot=SITE_IMAGE_SLOTS.find(x=>x.key===key);
-  if(!confirm("Hapus pengaturan foto "+slot.label+"?"))return;
+  if(!confirm("Hapus pengaturan foto "+(slot?slot.label:key)+"?"))return;
   try{
     const r=await api({action:"deleteSiteImage",adminKey:ADMIN_KEY,key:key});
     if(!r.success)throw new Error(r.message||"Gagal menghapus foto.");
