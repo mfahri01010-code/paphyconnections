@@ -179,6 +179,14 @@ footer{margin-top:30px;background:#080808;color:#fff;padding:35px 5% 20px}
 }
 @media(max-width:420px){.hero-visual{height:220px}.section{padding-left:14px;padding-right:14px}.product-grid{gap:17px 12px}}
 
+
+/* Managed images from the Admin Photo Manager */
+.hero-visual.managed-hero{grid-template-columns:1fr 1fr!important}
+.hero-visual.managed-hero .managed-hero-tile{display:block!important;min-width:0;height:100%;background:#eee}
+.hero-visual.managed-hero .managed-hero-tile img{width:100%;height:100%;object-fit:cover;display:block}
+.category-tile.has-managed-image{background-repeat:no-repeat;background-size:cover;background-position:center}
+.category-tile.has-managed-image:before{display:none}
+.story-visual[style*="background-image"]{background-repeat:no-repeat;background-size:cover;background-position:center}
 </style>
 </head>
 <body>
@@ -269,7 +277,7 @@ footer{margin-top:30px;background:#080808;color:#fff;padding:35px 5% 20px}
 <script>
 const API_URL="https://script.google.com/macros/s/AKfycbwGlPr3epyPhp-P-RJLdbluJLsfmWnOs41FKxe_GBcNAIfK-X03rbG-km2f6PeFUsp41g/exec";
 const WHATSAPP_NUMBER="6283152436309";
-let products=[],selectedProduct=null,selectedGallery=[],activeImageIndex=0,cart=[],currentInvoice="",orderSubmitting=false;
+let products=[],selectedProduct=null,selectedGallery=[],activeImageIndex=0,cart=[],currentInvoice="",orderSubmitting=false,siteImages={};
 
 function formatRupiah(value){return new Intl.NumberFormat("id-ID",{style:"currency",currency:"IDR",maximumFractionDigits:0}).format(Number(value)||0)}
 function escapeHTML(value){return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c]))}
@@ -281,6 +289,38 @@ function apiRequest(params,callback){
  window[callbackName]=data=>{if(finished)return;finished=true;clearTimeout(timeout);delete window[callbackName];script.remove();callback(data)};
  script.onerror=()=>{if(finished)return;finished=true;clearTimeout(timeout);delete window[callbackName];script.remove();callback({success:false,message:"Gagal menghubungi server."})};
  script.src=API_URL+"?"+new URLSearchParams({...params,callback:callbackName}).toString();document.body.appendChild(script);
+}
+
+function loadSiteImages(){
+ apiRequest({action:"siteImages"},data=>{
+  if(!data||data.success!==true||!data.images)return;
+  siteImages=data.images||{};
+  applyManagedSiteImages();
+ });
+}
+function managedImage(key){const item=siteImages&&siteImages[key];return item&&item.url?convertImage(item.url):""}
+function applyManagedSiteImages(){
+ const categoryKeys=["category_tshirts","category_shirts","category_scarf","category_all"];
+ document.querySelectorAll(".category-tile").forEach((tile,index)=>{
+  const url=managedImage(categoryKeys[index]);
+  if(url){
+   tile.classList.add("has-managed-image");
+   tile.style.backgroundImage="linear-gradient(0deg,rgba(0,0,0,.58),rgba(0,0,0,.08)),url('"+url.replace(/'/g,"%27")+"')";
+   tile.style.backgroundSize="cover";
+   tile.style.backgroundPosition="center";
+  }else{
+   tile.classList.remove("has-managed-image");
+   tile.style.backgroundImage="";
+  }
+ });
+ const story= document.querySelector(".story-visual");
+ const featured=managedImage("featured_banner");
+ if(story&&featured){
+  story.style.backgroundImage="linear-gradient(0deg,rgba(0,0,0,.2),rgba(0,0,0,.05)),url('"+featured.replace(/'/g,"%27")+"')";
+  story.style.backgroundSize="cover";
+  story.style.backgroundPosition="center";
+ }
+ renderHero();
 }
 function parseColorImages(value){
  if(!value)return {};if(typeof value==="string"){try{value=JSON.parse(value)}catch(e){return {}}}
@@ -335,7 +375,21 @@ function loadProducts(){
 }
 function setCategory(value){document.getElementById("categoryFilter").value=value;renderProducts()}
 function renderHero(){
- const box=document.querySelector(".hero-visual");if(!box||!products.length)return;
+ const box=document.querySelector(".hero-visual");if(!box)return;
+ const left=managedImage("hero_left"),right=managedImage("hero_right");
+ if(left||right){
+  box.classList.add("managed-hero");
+  box.innerHTML="";
+  [left,right].forEach((url,index)=>{
+   if(!url)return;
+   const tile=document.createElement("div");tile.className="hero-product managed-hero-tile";
+   const img=document.createElement("img");img.src=url;img.alt=index===0?"Hero banner kiri":"Hero banner kanan";img.loading="eager";
+   tile.appendChild(img);box.appendChild(tile);
+  });
+  return;
+ }
+ box.classList.remove("managed-hero");
+ if(!products.length)return;
  const picks=products.filter(p=>p.image||Object.values(p.colorImages||{}).flat().length).slice(0,4);
  if(!picks.length)return;
  box.innerHTML="";
@@ -452,7 +506,7 @@ Mohon konfirmasi pesanan ini melalui WhatsApp. Kode autentikasi dan QR produk ak
 }
 function sendWhatsApp(){if(!currentInvoice)return;window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(currentInvoice),"_blank")}
 window.onclick=e=>{if(e.target.classList.contains("modal"))e.target.style.display="none"};
-loadProducts();updateCart();
+loadProducts();loadSiteImages();updateCart();
 </script>
 </body>
 </html>
