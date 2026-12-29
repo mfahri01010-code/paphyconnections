@@ -342,7 +342,7 @@ function showSuccess(data) {
     const pending = String(product.status || data.status || "").toUpperCase() === "PENDING";
 
     iconBox.className = pending ? "icon warning" : "icon success";
-    iconBox.textContent = pending ? "!" : "✔️“";
+    iconBox.textContent = pending ? "!" : ""✔️“";
 
     statusBox.textContent = pending ? "AUTHENTICATION PENDING" : "AUTHENTIC PRODUCT";
 
