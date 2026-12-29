@@ -108,6 +108,77 @@ header{height:65px;padding:0 4%}.nav-links{display:none}.logo{font-size:11px;let
 .detail-image{height:290px}.payment-options{grid-template-columns:1fr}
 }
 @media(min-width:1200px){.product-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* === RED EDITORIAL SHOP THEME === */
+:root{--paper:#b3261e;--ink:#111;--muted:#f0b9b3;--line:#e5aaa3;--olive:#171717;--white:#fff}
+body{background:#b3261e;color:#fff;font-family:Arial,Helvetica,sans-serif}
+.announcement{display:none}
+header{height:64px;background:#080808;color:#fff;border:0;padding:0 18px;position:sticky}
+.logo{position:absolute;left:50%;transform:translateX(-50%);font-size:15px;letter-spacing:1.7px;color:#fff}
+.logo span{font-weight:400}
+.nav-links{display:none}
+.header-actions{margin-left:auto}
+.icon-button{border:0;color:#fff;background:transparent;width:38px;height:38px}
+.icon-button:hover{background:#333;color:#fff}
+.cart-badge{background:#fff;color:#111}
+.hero{display:block;margin:0;background:#b3261e;min-height:0;color:#fff}
+.hero-copy{display:none}
+.hero-visual{min-height:230px;height:230px;background:#b3261e;display:grid;grid-template-columns:1.05fr 1.05fr .42fr;gap:5px;padding:7px 8px;overflow:hidden}
+.hero-visual:before,.hero-visual:after{display:none}
+.hero-visual .hero-note{display:none}
+.hero-product{height:100%;min-width:0;background:#eee;overflow:hidden;display:block}
+.hero-product img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-product:nth-child(3){display:grid;grid-template-rows:1fr 1fr;gap:5px;background:transparent}
+.hero-product:nth-child(3) img{min-height:0}
+.marquee{display:none}
+.section{max-width:1500px;padding:26px 15px 35px}
+.section-head{margin-bottom:15px;align-items:center;border-bottom:1px solid rgba(255,255,255,.8);padding-bottom:8px}
+.section-kicker{font-size:11px;color:#fff;font-weight:bold;letter-spacing:1.5px}
+.section-title{font-size:15px;letter-spacing:.5px;font-weight:bold;margin-top:3px;color:#fff}
+.section-link{color:#fff;border:0}
+#categories{padding-top:25px;padding-bottom:12px}
+.category-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0}
+.category-tile{min-height:112px;padding:15px;background:linear-gradient(135deg,#9e251f,#d34a3f);border:0;color:#fff;font-weight:bold;box-shadow:inset 0 0 0 1px #ffffff12;position:relative;overflow:hidden}
+.category-tile:before{content:'✳';position:absolute;right:14px;top:8px;font-size:42px;color:#ffffff24}
+.category-tile:hover{background:#161616;color:#fff}
+#collection{padding-top:18px}
+.toolbar{gap:7px;margin-bottom:14px}
+.toolbar input,.category-select{background:#fff;color:#222;border:0;padding:12px;font-size:11px}
+.toolbar input::placeholder{color:#777}
+.product-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px}
+.product-card{color:#fff;text-align:center}
+.product-image{height:auto;aspect-ratio:1/1;background:#fff;border:0}
+.product-image img{object-fit:contain;padding:8px}
+.product-index{display:none}
+.product-info{padding:9px 2px 0}
+.product-meta{display:none}
+.product-info h3{font-size:10px;font-weight:bold;letter-spacing:.6px;margin:2px 0 5px;text-transform:uppercase}
+.price{font-size:10px;font-weight:normal;color:#fff}
+.product-info button{display:none}
+.story-band{margin:8px 15px 0;background:#a3231d;color:#fff;grid-template-columns:1fr 1fr;min-height:220px}
+.story-visual{background:linear-gradient(135deg,#222,#555);min-height:180px}
+.story-copy{padding:20px}
+.story-copy p{color:#f4d5d2;font-size:11px}
+.story-copy h2{font-size:22px;color:#fff}
+.story-copy a{color:#fff}
+footer{margin-top:30px;background:#080808;color:#fff;padding:35px 5% 20px}
+.footer-brand p{color:#aaa}
+.footer-bottom{border-color:#444}
+.modal{background:#000c}
+.modal-content{background:#fff;color:#111}
+.modal-content input,.modal-content select{background:#fff;color:#111;border-color:#ccc}
+.detail-image,.thumbnail{background:#f2f2f2}
+.main-btn{background:#111;border-color:#111;color:#fff}
+.payment-preview{background:#f1f1f1}
+@media(min-width:761px){
+ .hero-visual{height:360px;max-width:1200px;margin:auto;padding:12px 5%;grid-template-columns:1fr 1fr .42fr;gap:8px}
+ .section{padding-left:5%;padding-right:5%}
+ .product-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 15px}
+ .product-image{height:auto;aspect-ratio:1/1}
+ .category-row{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:420px){.hero-visual{height:220px}.section{padding-left:14px;padding-right:14px}.product-grid{gap:17px 12px}}
+
 </style>
 </head>
 <body>
@@ -263,7 +334,17 @@ function loadProducts(){
  });
 }
 function setCategory(value){document.getElementById("categoryFilter").value=value;renderProducts()}
+function renderHero(){
+ const box=document.querySelector(".hero-visual");if(!box||!products.length)return;
+ const picks=products.filter(p=>p.image||Object.values(p.colorImages||{}).flat().length).slice(0,4);
+ if(!picks.length)return;
+ box.innerHTML="";
+ const makeTile=(p)=>{const tile=document.createElement("div");tile.className="hero-product";const img=document.createElement("img");img.src=convertImage(p.image||Object.values(p.colorImages||{}).flat()[0]||"");img.alt=p.name||"Collection";img.loading="lazy";tile.appendChild(img);tile.onclick=()=>openProduct(p);tile.style.cursor="pointer";return tile};
+ picks.slice(0,2).forEach(p=>box.appendChild(makeTile(p)));
+ const side=document.createElement("div");side.className="hero-product";picks.slice(2,4).forEach(p=>{const tile=makeTile(p);tile.style.height="100%";side.appendChild(tile)});if(!side.children.length&&picks[0])side.appendChild(makeTile(picks[0]));box.appendChild(side);
+}
 function renderProducts(){
+ renderHero();
  const grid=document.getElementById("productGrid"),search=document.getElementById("searchInput").value.toLowerCase(),category=document.getElementById("categoryFilter").value;
  const filtered=products.filter(p=>{
   const name=String(p.name||"").toLowerCase();
@@ -331,6 +412,7 @@ function createInvoice(){
 }
 function showInvoice(data,name,phone,address,note){
  const invoiceNo=data.invoiceNo||data.invoice||data.orderCode||"MENUNGGU NOMOR INVOICE";
+ const status=data.paymentStatus||"MENUNGGU VERIFIKASI PEMBAYARAN";
  const fallbackItems=cart.map(x=>({product:x.name,color:x.color,size:x.size,quantity:x.quantity,subtotal:x.price*x.quantity}));
  const items=Array.isArray(data.items)&&data.items.length?data.items:fallbackItems;
  const total=Number(data.total)||getCartTotal();
@@ -360,11 +442,12 @@ Subtotal: ${formatRupiah(subtotal)}
  textInvoice+=`Total: ${formatRupiah(total)}
 DP/Pembayaran awal: ${formatRupiah(firstPayment)}
 Sisa: ${formatRupiah(remaining)}
+Status: ${status}
 Catatan: ${note||"-"}
 
-Pesanan telah tercatat. Hubungi admin melalui WhatsApp untuk informasi pembayaran dan pengiriman.`;
+Mohon konfirmasi pesanan ini melalui WhatsApp. Kode autentikasi dan QR produk akan diproses setelah pesanan diverifikasi owner.`;
  currentInvoice=textInvoice;
- document.getElementById("invoiceContent").innerHTML=`<div class="section-kicker">Order berhasil dibuat</div><h2>Pesanan berhasil dicatat!</h2><p>Nomor invoice</p><h2>${escapeHTML(invoiceNo)}</h2><p style="font-size:12px;line-height:1.7;margin:12px 0">Pesanan sudah masuk ke sistem. Lanjutkan ke WhatsApp untuk menghubungi admin.</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><p><strong>Nama:</strong> ${escapeHTML(name)}</p><p><strong>WhatsApp:</strong> ${escapeHTML(phone)}</p><p><strong>Alamat:</strong> ${escapeHTML(address)}</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be">${items.map(x=>{const matching=cart.find(c=>(x.productCode&&c.productCode===x.productCode)||c.name===(x.product||x.name));const subtotal=Number(x.subtotal)||((Number(x.quantity)||1)*(matching?.price||0));return `<p><strong>${escapeHTML(x.product||x.name||"Produk")}</strong><br>Warna: ${escapeHTML(x.color||"-")}<br>Ukuran: ${escapeHTML(x.size||"-")}<br>Jumlah: ${Number(x.quantity)||1}<br>Subtotal: ${formatRupiah(subtotal)}</p>`}).join("")}<hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><h3>Total: ${formatRupiah(total)}</h3><p>Bayar sekarang: ${formatRupiah(firstPayment)}</p><p>Sisa pelunasan: ${formatRupiah(remaining)}</p><p style="font-size:10px;color:#777;margin-top:12px">Kode autentikasi produk dan QR sudah dibuat otomatis.</p>`;
+ document.getElementById("invoiceContent").innerHTML=`<div class="section-kicker">Order berhasil dibuat</div><h2>Pesanan berhasil dicatat!</h2><p>Nomor invoice</p><h2>${escapeHTML(invoiceNo)}</h2><p style="font-size:12px;line-height:1.7;margin:12px 0">Pesanan sudah masuk ke sistem. Lanjutkan ke WhatsApp untuk konfirmasi dengan owner.</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><p><strong>Nama:</strong> ${escapeHTML(name)}</p><p><strong>WhatsApp:</strong> ${escapeHTML(phone)}</p><p><strong>Alamat:</strong> ${escapeHTML(address)}</p><hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be">${items.map(x=>{const matching=cart.find(c=>(x.productCode&&c.productCode===x.productCode)||c.name===(x.product||x.name));const subtotal=Number(x.subtotal)||((Number(x.quantity)||1)*(matching?.price||0));return `<p><strong>${escapeHTML(x.product||x.name||"Produk")}</strong><br>Warna: ${escapeHTML(x.color||"-")}<br>Ukuran: ${escapeHTML(x.size||"-")}<br>Jumlah: ${Number(x.quantity)||1}<br>Subtotal: ${formatRupiah(subtotal)}</p>`}).join("")}<hr style="margin:15px 0;border:0;border-top:1px solid #c9c8be"><h3>Total: ${formatRupiah(total)}</h3><p>Bayar sekarang: ${formatRupiah(firstPayment)}</p><p>Sisa pelunasan: ${formatRupiah(remaining)}</p><p>Status: ${escapeHTML(status)}</p><p style="font-size:10px;color:#777;margin-top:12px">Kode autentikasi dan QR produk diproses setelah pesanan diverifikasi owner.</p>`;
  closeModal("checkoutModal");document.getElementById("invoiceModal").style.display="block";cart=[];updateCart();
 }
 function sendWhatsApp(){if(!currentInvoice)return;window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(currentInvoice),"_blank")}
