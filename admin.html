@@ -57,6 +57,7 @@ button.secondary{background:#333;color:white}button.danger{background:#9d2929;co
         <b>Tambah Hero Banner Baru</b>
         <p class="muted">Buat banner sebanyak yang diperlukan. Setiap banner bisa diberi nama sendiri.</p>
         <input id="newHeroLabel" type="text" maxlength="80" placeholder="Nama banner, contoh: Summer Collection">
+        <select id="newHeroSide"><option value="left">Posisi KIRI</option><option value="right">Posisi KANAN</option></select>
         <input id="newHeroFile" type="file" accept="image/jpeg,image/png,image/webp,image/gif">
         <div class="actions"><button onclick="addHeroBanner()">+ Tambahkan Banner</button></div>
       </div>
@@ -129,9 +130,24 @@ function loadSiteImages(){
 function renderSiteImages(images){
   const grid=document.getElementById("sitePhotoGrid");
   const heroSlots=Object.values(images).filter(item=>String(item.key||"").startsWith("hero_"))
-    .map(item=>({key:item.key,label:item.label||item.key,hint:"Hero banner website."}));
-  const slots=[...heroSlots,...SITE_IMAGE_SLOTS];
-  grid.innerHTML=slots.map(slot=>{
+    .sort((a,b)=>String(a.key).localeCompare(String(b.key)));
+  const left=heroSlots.filter(x=>x.key.startsWith("hero_left_"));
+  const right=heroSlots.filter(x=>x.key.startsWith("hero_right_"));
+  const card=(item)=>`<div class="site-photo-item">
+      <b>${esc(item.label||item.key)}</b><div class="muted">Hero banner ${item.key.startsWith("hero_left_")?"kiri":"kanan"}</div>
+      <img src="${esc(item.url||"")}" alt="${esc(item.label||item.key)}">
+      <div class="actions"><button class="danger" onclick="removeSitePhoto('${item.key}')">Hapus</button></div>
+    </div>`;
+  const fixedSlots=SITE_IMAGE_SLOTS.map(slot=>{
+    const item=images[slot.key]||{};
+    const preview=item.url?`<img src="${esc(item.url)}" alt="${esc(slot.label)}">`:`<div style="height:150px;display:grid;place-items:center;background:#292929;border-radius:8px;margin:8px 0;color:#999">Belum ada foto</div>`;
+    return `<div class="site-photo-item"><b>${esc(slot.label)}</b><div class="muted">${esc(slot.hint)}</div>${preview}
+      <input type="file" accept="image/jpeg,image/png,image/webp,image/gif" id="sitefile_${slot.key}">
+      <div class="actions"><button onclick="saveSitePhoto('${slot.key}')">Upload / Ganti</button><button class="danger" onclick="removeSitePhoto('${slot.key}')">Hapus</button></div></div>`;
+  }).join("");
+  grid.innerHTML=`<div style="grid-column:1/-1"><h3>Hero Banner KIRI (${left.length})</h3><div class="site-photo-grid">${left.map(card).join("")||"<p class='muted'>Belum ada banner kiri.</p>"}</div></div>
+  <div style="grid-column:1/-1"><h3>Hero Banner KANAN (${right.length})</h3><div class="site-photo-grid">${right.map(card).join("")||"<p class='muted'>Belum ada banner kanan.</p>"}</div></div>
+  <div style="grid-column:1/-1"><h3>Foto Website Lainnya</h3><div class="site-photo-grid">${fixedSlots}</div></div>`;
     const item=images[slot.key]||{};
     const preview=item.url
       ? `<img src="${esc(item.url)}" alt="${esc(slot.label)}" onerror="this.style.opacity='.25'">`
@@ -169,7 +185,8 @@ async function addHeroBanner(){
   const label=(labelInput.value||"Hero Banner").trim();
   const file=fileInput.files&&fileInput.files[0];
   if(!file){showMessage("Pilih foto banner terlebih dahulu.",true);return;}
-  const key="hero_custom_"+Date.now();
+  const side=document.getElementById("newHeroSide").value;
+  const key="hero_"+side+"_"+Date.now();
   try{
     showMessage("Mengunggah banner...");
     const url=await uploadOne(file);
