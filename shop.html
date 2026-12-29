@@ -376,26 +376,43 @@ function loadProducts(){
 function setCategory(value){document.getElementById("categoryFilter").value=value;renderProducts()}
 function renderHero(){
  const box=document.querySelector(".hero-visual");if(!box)return;
- const banners=Object.values(siteImages||{})
-  .filter(item=>String(item.key||"").startsWith("hero_")&&item.url)
-  .map(item=>({key:item.key,label:item.label||"Hero banner",url:convertImage(item.url)}));
- if(banners.length){
+ const all=Object.values(siteImages||{}).filter(item=>String(item.key||"").startsWith("hero_")&&item.url);
+ const left=all.filter(x=>String(x.key).startsWith("hero_left_")).sort((a,b)=>String(a.key).localeCompare(String(b.key)));
+ const right=all.filter(x=>String(x.key).startsWith("hero_right_")).sort((a,b)=>String(a.key).localeCompare(String(b.key)));
+ if(left.length||right.length){
   box.classList.add("managed-hero");
   box.innerHTML="";
-  banners.forEach((banner,index)=>{
-   const tile=document.createElement("div");
-   tile.className="hero-product managed-hero-tile";
-   const img=document.createElement("img");
-   img.src=banner.url;img.alt=banner.label;img.loading=index<2?"eager":"lazy";
-   tile.appendChild(img);box.appendChild(tile);
-  });
-  box.style.gridTemplateColumns="repeat("+Math.min(banners.length,4)+",minmax(0,1fr))";
-  box.style.overflowX=banners.length>4?"auto":"hidden";
+  const makeCarousel=(items,side)=>{
+   const wrap=document.createElement("div");wrap.className="hero-side hero-side-"+side;
+   const track=document.createElement("div");track.className="hero-side-track";
+   items.forEach((item,i)=>{
+    const tile=document.createElement("div");tile.className="hero-product managed-hero-tile";
+    const img=document.createElement("img");img.src=convertImage(item.url);img.alt=item.label||"Hero banner";img.loading=i<1?"eager":"lazy";
+    tile.appendChild(img);track.appendChild(tile);
+   });
+   wrap.appendChild(track);
+   if(items.length>1){
+    const prev=document.createElement("button"),next=document.createElement("button");
+    prev.className="hero-slide-btn hero-prev";prev.type=next.type="button";prev.textContent="‹";next.textContent="›";next.className="hero-slide-btn hero-next";
+    let index=0;
+    const go=(n)=>{index=(n+items.length)%items.length;track.style.transform="translateX(-"+(index*100)+"%)";};
+    prev.onclick=()=>go(index-1);next.onclick=()=>go(index+1);
+    wrap.append(prev,next);
+    let touchX=0;
+    wrap.addEventListener("touchstart",e=>touchX=e.touches[0].clientX,{passive:true});
+    wrap.addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-touchX;if(Math.abs(dx)>35)go(index+(dx<0?1:-1));},{passive:true});
+   }
+   return wrap;
+  };
+  if(left.length)box.appendChild(makeCarousel(left,"left"));
+  if(right.length)box.appendChild(makeCarousel(right,"right"));
+  box.style.gridTemplateColumns=left.length&&right.length?"1fr 1fr":"1fr";
+  box.style.overflow="hidden";
   return;
  }
  box.classList.remove("managed-hero");
  box.style.gridTemplateColumns="";
- box.style.overflowX="";
+ box.style.overflow="";
  if(!products.length)return;
  const picks=products.filter(p=>p.image||Object.values(p.colorImages||{}).flat().length).slice(0,4);
  if(!picks.length)return;
@@ -517,3 +534,14 @@ loadProducts();loadSiteImages();updateCart();
 </script>
 </body>
 </html>
+
+<style>
+.hero-visual.managed-hero{display:grid!important;grid-template-columns:1fr 1fr;gap:6px;padding:7px}
+.hero-visual.managed-hero .hero-side{height:100%;min-width:0;position:relative;overflow:hidden;background:#eee}
+.hero-visual.managed-hero .hero-side-track{height:100%;display:flex;transition:transform .35s ease;will-change:transform}
+.hero-visual.managed-hero .hero-side-track .managed-hero-tile{flex:0 0 100%;height:100%;min-width:100%;overflow:hidden}
+.hero-visual.managed-hero .hero-side-track img{width:100%;height:100%;object-fit:cover;display:block}
+.hero-slide-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:32px;height:32px;border:0;border-radius:50%;background:#1119;color:white;font-size:24px;line-height:1;cursor:pointer}
+.hero-prev{left:8px}.hero-next{right:8px}
+@media(max-width:600px){.hero-visual.managed-hero{height:230px!important;min-height:230px!important;grid-template-columns:1fr 1fr!important}.hero-slide-btn{width:27px;height:27px;font-size:20px}}
+</style>
