@@ -376,19 +376,26 @@ function loadProducts(){
 function setCategory(value){document.getElementById("categoryFilter").value=value;renderProducts()}
 function renderHero(){
  const box=document.querySelector(".hero-visual");if(!box)return;
- const left=managedImage("hero_left"),right=managedImage("hero_right");
- if(left||right){
+ const banners=Object.values(siteImages||{})
+  .filter(item=>String(item.key||"").startsWith("hero_")&&item.url)
+  .map(item=>({key:item.key,label:item.label||"Hero banner",url:convertImage(item.url)}));
+ if(banners.length){
   box.classList.add("managed-hero");
   box.innerHTML="";
-  [left,right].forEach((url,index)=>{
-   if(!url)return;
-   const tile=document.createElement("div");tile.className="hero-product managed-hero-tile";
-   const img=document.createElement("img");img.src=url;img.alt=index===0?"Hero banner kiri":"Hero banner kanan";img.loading="eager";
+  banners.forEach((banner,index)=>{
+   const tile=document.createElement("div");
+   tile.className="hero-product managed-hero-tile";
+   const img=document.createElement("img");
+   img.src=banner.url;img.alt=banner.label;img.loading=index<2?"eager":"lazy";
    tile.appendChild(img);box.appendChild(tile);
   });
+  box.style.gridTemplateColumns="repeat("+Math.min(banners.length,4)+",minmax(0,1fr))";
+  box.style.overflowX=banners.length>4?"auto":"hidden";
   return;
  }
  box.classList.remove("managed-hero");
+ box.style.gridTemplateColumns="";
+ box.style.overflowX="";
  if(!products.length)return;
  const picks=products.filter(p=>p.image||Object.values(p.colorImages||{}).flat().length).slice(0,4);
  if(!picks.length)return;
